@@ -54,7 +54,7 @@ nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visibl
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,10,15,.05) 30%,rgba(60,10,15,.8))}
 .hero .in{position:relative;z-index:1}
 .hero p{font-size:clamp(18px,2.4vw,22px)}
-.save{display:inline-grid;gap:2px;background:#b23a3f;border-left:6px solid var(--ye);padding:12px 18px;border-radius:6px;margin:6px 0 4px}.save span{font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ye)}.save b{font:900 clamp(28px,4vw,40px)/1.05 'Londrina Solid',sans-serif;text-transform:uppercase}.save small{font-size:15px;opacity:.9}
+.save{display:inline-grid;gap:2px;background:#5b2a86;border-left:6px solid var(--ye);padding:12px 18px;border-radius:6px;margin:6px 0 4px}.save span{font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ye)}.save b{font:900 clamp(28px,4vw,40px)/1.05 'Londrina Solid',sans-serif;text-transform:uppercase}.save small{font-size:15px;opacity:.9}
 .count{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
 .count div{background:rgba(255,255,255,.14);backdrop-filter:blur(4px);border-radius:14px;padding:8px 14px;text-align:center;min-width:76px}
 .count b{display:block;font:900 34px 'Londrina Solid',sans-serif}
@@ -71,8 +71,8 @@ nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visibl
 .born{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-bottom:28px}.born .card:first-child{grid-column:1/-1}
 .pol{margin:0;background:#fff8f3;padding:8px 8px 4px;border-radius:3px;box-shadow:0 6px 18px rgba(58,15,19,.25);transform:rotate(-2deg)}
 .pol:nth-child(2n){transform:rotate(2.2deg)}.pol:nth-child(3n){transform:rotate(-.8deg)}
-.pol img{width:100%;aspect-ratio:1;object-fit:cover}
-.pol figcaption{font:700 13px 'Josefin Sans',sans-serif;color:#962a36;text-align:center;padding:7px 2px 4px;letter-spacing:.04em}
+.pol img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
+.pol:nth-child(4n+1) figcaption{color:#c2185b!important}.pol:nth-child(4n+2) figcaption{color:#5b2a86!important}.pol:nth-child(4n+3) figcaption{color:#d9731a!important}.pol:nth-child(4n+4) figcaption{color:#1d7f8f!important}#p-home h2::after{content:'';display:block;width:84px;height:6px;margin-top:10px;background:linear-gradient(90deg,#f5c518 0 33%,#2fb4c8 33% 66%,#e8457a 66%)}.count div:nth-child(1){box-shadow:inset 0 4px 0 #e8457a}.count div:nth-child(2){box-shadow:inset 0 4px 0 #f5c518}.count div:nth-child(3){box-shadow:inset 0 4px 0 #2fb4c8}.count div:nth-child(4){box-shadow:inset 0 4px 0 #9ccc3c}.pol figcaption{font:700 13px 'Josefin Sans',sans-serif;color:#962a36;text-align:center;padding:7px 2px 4px;letter-spacing:.04em}
 .album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px;max-width:900px}
 .frame{aspect-ratio:4/5;border-radius:6px;background:var(--sand);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:12px;color:var(--soft);font-size:14px;transform:rotate(-1.5deg)}
 .frame:nth-child(2n){transform:rotate(1.8deg)}
@@ -213,7 +213,7 @@ table.adm{border-collapse:collapse;width:100%;font-size:14px}
 .adm th,.adm td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 #lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#962a36}
 #lock[hidden]{display:none}
-#lock>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;mix-blend-mode:multiply;filter:grayscale(.3)}
+#lock>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#lock::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(236,133,121,.12),rgba(85,16,32,.18))}#lock form{z-index:2}#lock .lkf{height:14px;margin:18px -26px -26px;background:repeating-linear-gradient(90deg,#e8457a 0 26px,#f5c518 26px 38px,#2fb4c8 38px 64px,#9ccc3c 64px 76px,#f28c28 76px 102px,#5b2a86 102px 114px)}#lock .lkdots{display:flex;justify-content:center;gap:8px;margin:2px 0 10px}#lock .lkdots i{width:10px;height:10px;transform:rotate(45deg);display:block}
 #lock form{position:relative;background:#ec8579 var(--tex);color:#551020;border-radius:6px;padding:0 26px 26px;overflow:hidden;width:min(100%,380px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);display:block}
 #lock h1{color:#962a36;font-size:46px;line-height:.95;margin:.1em 0 .25em}.lockz{height:24px;margin:0 -26px 18px;background:inherit}.lockz{background:var(--zz)}#lock .lk{font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:0;color:#962a36}#lock label{color:#551020}#lock .btn.sun{background:#962a36;color:#fff}
 #lock input{text-align:center;font-size:20px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
@@ -232,12 +232,13 @@ footer{background:var(--ind);color:#ffe2da}
 <div id="lock" hidden>
  <img src="img/paracas.jpg" alt="">
  <form id="lockf">
-  <div class="lockz"></div><p class="lk">Explorers only</p><h1>30th Expedition<br>in Peru</h1>
+  <div class="lockz"></div><p class="lk">Explorers only</p><div class="lkdots" aria-hidden="true"><i style="background:#e8457a"></i><i style="background:#f5c518"></i><i style="background:#2fb4c8"></i><i style="background:#9ccc3c"></i><i style="background:#f28c28"></i></div><h1>30th Expedition<br>in Peru</h1>
   <p>Peru, together, at last. Enter the code I sent you.</p>
   <label for="lockc" style="font-weight:700">Access code</label>
   <input id="lockc" autocomplete="off" autocapitalize="characters" placeholder="Code">
   <button class="btn sun" style="width:100%;margin-top:12px">Enter</button>
   <p id="lockm" role="status" style="min-height:1.5em;margin:.6em 0 0"></p>
+  <div class="lkf" aria-hidden="true"></div>
  </form>
 </div>
 <header>
@@ -280,16 +281,16 @@ footer{background:var(--ind);color:#ffe2da}
  <div class="band sand"><div class="wrap story">
   <div>
    <h2>Why Peru?</h2>
-   <p>As you all know I'm half French half Peruvian. I've been going to Peru since I was very little. It's the land of my mom and my grandparents and I'm deeply attached to it. I want to keep coming back all my life and making beautiful memories there. Doing it with my friends who are my extended family would mean the world to me.</p>
-   <p>I spent New Year's Eve 2000, the turn of the millennium, in Cusco and walked through Machu Picchu as a little girl. I've had the chance to go back several times since, but celebrating my 30th in the Sacred Valley would be truly sacred to me.</p>
-   <p>I can't wait to show you the culture, the landscapes, the food and my family there!</p>
+   <p>As you all know I've been going to Peru since I was very little. It's the land of my mom and my grandparents and I'm deeply attached to it. I want to keep coming back all my life and making beautiful memories there. Doing it with my friends who are my extended family would mean the world to me.</p>
+   <p>I spent New Year's Eve 2000, the turn of the millennium, in Cusco and walked through Machu Picchu as a little girl. I've had the chance to go back several times since, but celebrating my 30th near Machu Picchu in the Sacred Valley would be truly special.</p>
+   <p>I can't wait to show you the culture, the landscapes, the food and my family there.</p>
    <p><b>Maya</b></p>
   </div>
   <div>
    <h3>Maya &amp; Peru, since forever</h3>
    <div class="frames">
     <figure class="pol"><img src="img/kid-mp.jpg" alt="Maya as a little girl on the Inca stones of Machu Picchu"><figcaption>Machu Picchu, the first time</figcaption></figure>
-    <figure class="pol"><img src="img/kid-cusco.jpg" alt="Maya with other children, some in red ponchos, in Cusco"><figcaption>Cusco, with new friends</figcaption></figure>
+    <figure class="pol"><img style="object-position:50% 0" src="img/kid-cusco.jpg" alt="Maya with other children, some in red ponchos, in Cusco"><figcaption>Cusco, with new friends</figcaption></figure>
     <figure class="pol"><img src="img/kid-wall.jpg" alt="Maya and two other children cheering in front of Inca walls"><figcaption>Arms up at the Inca walls</figcaption></figure>
     <figure class="pol"><img src="img/kid-smile.jpg" alt="Maya as a little girl, smiling, hair in the wind"><figcaption>Already in love</figcaption></figure>
    </div>
