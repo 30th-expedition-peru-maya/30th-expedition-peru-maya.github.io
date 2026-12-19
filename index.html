@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maya's 30th in Peru</title>
+<meta property="og:title" content="30th Expedition in Peru"><meta property="og:description" content="I'm turning 30. Come discover Peru with me. April 1–5, 2027."><meta property="og:image" content="img/paracas.jpg">
+<meta name="claude:search" content="An invitation website for a 30th birthday trip to Peru, built as an expedition: itinerary timeline, ways to join, budget estimates, a Peruvian food glossary, travel tips by region, practical FAQ, RSVP and flight check-in, a crew page of who is coming, and a Q&amp;A board. Mobile-first, with Andean textile colours, travel photos and a countdown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Josefin+Sans:wght@600;700&family=Outfit:wght@400;600;700&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ec8579,#1e0f24);--ink:light-dark(#551020,#f8ddd6);--soft:light-dark(#7a2a33,#e8b4aa);
+--mag:light-dark(#b23a3f,#f29a8e);--mag2:light-dark(#f6b3a9,#3d1a45);--ind:#962a36;--sun:#fff3ec;--tea:light-dark(#e8457a,#d9665c);
+--card:light-dark(#f5a296,#2e1636);--line:light-dark(#d96a5e,#4a2a55);--sand:light-dark(#f39a8e,#2c1830);--teal:#962a36;--gold:#f5a623;
+--pk:#e8457a;--lm:#9ccc3c;--tq:#2fb4c8;--or:#f28c28;--ye:#f5c518;
+--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .05 0 0 0 0 .08 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg) var(--tex);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2{font-family:'Londrina Solid',Impact,sans-serif;font-weight:900;line-height:1;margin:0 0 .35em;letter-spacing:.01em;text-transform:uppercase}
+h1{font-size:clamp(44px,8vw,78px)}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-family:'Josefin Sans',sans-serif;font-size:17px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;margin:0 0 .5em}
+.mag h1,.mag h2,.ind h1,.ind h2,.hero h1{color:#fff}
+p{margin:0 0 .9em;max-width:68ch}
+a{color:var(--mag)}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.awayu{height:22px;background:repeating-linear-gradient(90deg,var(--pk) 0 26px,var(--ye) 26px 32px,var(--tq) 32px 50px,var(--or) 50px 56px,var(--lm) 56px 74px,#962a36 74px 80px)!important;background:var(--ind);background-image:linear-gradient(135deg,var(--ind) 25%,transparent 25%),linear-gradient(225deg,var(--ind) 25%,transparent 25%),linear-gradient(315deg,#fff3ec 25%,transparent 25%),linear-gradient(45deg,#fff3ec 25%,transparent 25%);background-size:18px 18px;background-position:0 0,0 0,9px 9px,9px 9px}
+header{position:sticky;top:0;z-index:20;background:var(--ind);color:#fff}
+header .bar{display:flex;gap:6px;align-items:center;padding:6px max(3vw,12px)}
+@media(max-width:700px){header .brand{display:none}}
+header .brand{font-family:'Londrina Solid',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;white-space:nowrap;color:#fff;text-decoration:none;margin-right:8px}
+nav.scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#ffe2da;text-decoration:none;padding:12px 10px;border-radius:8px;font-weight:600;font-size:15px}
+nav a[aria-current=page]{background:#ec8579;color:#551020}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.page{display:none}.page.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--mag);color:#fff;font:700 17px Outfit,sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.sun{background:#fff3ec;color:#962a36}
+.btn:disabled{opacity:.5;cursor:default}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fff3ec;color:#962a36;vertical-align:middle;letter-spacing:.06em;text-transform:uppercase;font-family:'Josefin Sans',sans-serif}
+.tag.prov{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.85}
+.guess{font-size:14px;color:var(--soft);font-style:italic}
+.muted{color:var(--soft)}
+/* hero */
+.hero{position:relative;color:#fff;min-height:min(86vh,760px);display:grid;align-items:end;background:#2b1a12}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,10,15,.05) 30%,rgba(60,10,15,.8))}
+.hero .in{position:relative;z-index:1}
+.hero p{font-size:clamp(18px,2.4vw,22px)}
+.save{display:inline-grid;gap:2px;background:#b23a3f;border-left:6px solid var(--ye);padding:12px 18px;border-radius:6px;margin:6px 0 4px}.save span{font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ye)}.save b{font:900 clamp(28px,4vw,40px)/1.05 'Londrina Solid',sans-serif;text-transform:uppercase}.save small{font-size:15px;opacity:.9}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+.count div{background:rgba(255,255,255,.14);backdrop-filter:blur(4px);border-radius:14px;padding:8px 14px;text-align:center;min-width:76px}
+.count b{display:block;font:900 34px 'Londrina Solid',sans-serif}
+.count span{font-size:13px}
+.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.fmt{border-radius:6px;padding:24px;background:#b23a3f var(--tex);color:#fff}
+.fmt.full{background:var(--teal) var(--tex);color:#fff}
+.fmt .tag{background:var(--ye);color:#551020}.fmt.full .tag{background:var(--tq);color:#06272c}
+.fmt .d{font:900 34px 'Londrina Solid',sans-serif;text-transform:uppercase;margin:.2em 0}
+.fmt ul{padding-left:1.1em;margin:.6em 0 0}
+.story{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.born{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-bottom:28px}.born .card:first-child{grid-column:1/-1}
+.pol{margin:0;background:#fff8f3;padding:8px 8px 4px;border-radius:3px;box-shadow:0 6px 18px rgba(58,15,19,.25);transform:rotate(-2deg)}
+.pol:nth-child(2n){transform:rotate(2.2deg)}.pol:nth-child(3n){transform:rotate(-.8deg)}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover}
+.pol figcaption{font:700 13px 'Josefin Sans',sans-serif;color:#962a36;text-align:center;padding:7px 2px 4px;letter-spacing:.04em}
+.album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px;max-width:900px}
+.frame{aspect-ratio:4/5;border-radius:6px;background:var(--sand);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:12px;color:var(--soft);font-size:14px;transform:rotate(-1.5deg)}
+.frame:nth-child(2n){transform:rotate(1.8deg)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,30%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip figure{margin:0;scroll-snap-align:start}
+.strip img{aspect-ratio:3/4;object-fit:cover;border-radius:14px;width:100%}
+.strip figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.mag{background:#b23a3f var(--tex);color:#fff}.mag a{color:#fff}
+.ind{background:var(--ind) var(--tex);color:#fff}.ind a{color:#ffd2c8}
+.sand{background:var(--sand) var(--tex)}
+.wa{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:28px;align-items:center;margin-top:36px;padding:24px;border-radius:12px;background:var(--teal) var(--tex);color:#fff}.wa h2{color:#fff;margin:.3em 0}.wa img{width:100%;border-radius:12px;background:#fff}.wa .btn{background:#25d366;color:#06301a}@media(max-width:640px){.wa{grid-template-columns:1fr}.wa img{max-width:240px}}
+.teal{background:#962a36 var(--tex);color:#fff}.teal a{color:#ffd2c8}.teal h1,.teal h2{color:#fff}.teal .pri a{color:#b23a3f;font-weight:700}.teal .pri h3{color:#b23a3f}.teal .muted{color:#ffe0dc}
+/* timeline */
+.tl{display:grid;gap:22px}
+.sunico{display:inline-block;width:1em;height:1em;vertical-align:-.12em;overflow:visible}footer .sunico{width:1.4em;height:1.4em;vertical-align:-.35em}
+.fmt.full .tag{background:#c2185b!important;color:#fff!important}.pri h3{color:#c2185b!important}.road.now b{background:#c2185b!important}
+.route{overflow-x:auto;margin:18px -8px 0;padding:0 8px}.route svg{display:block;width:100%;min-width:820px;height:auto}
+.route .hand{font-family:Caveat,cursive;font-weight:700}
+.part{border-radius:10px;padding:22px;background:var(--card);border:1px solid var(--line);border-top:10px solid var(--c)}
+.part.core{background:#b23a3f var(--tex);color:#fff;border-color:transparent;border-top-color:var(--c)}.part.core h2{color:#fff}.part.core .muted{color:#ffe0ea}
+.part .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:4px}.part .hd h2{margin:0;font-size:clamp(28px,3.6vw,40px)}
+.part .dt{font:700 26px/1 Caveat,cursive;color:var(--c);filter:brightness(.8)}.part.core .dt{filter:none;color:#ffc4d4}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+.day{border-radius:8px;padding:14px 16px;background:var(--sun);color:#551020;border:2px dashed color-mix(in srgb,var(--c) 70%,transparent)}
+.day .d{font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5b2a86}
+.day h3{font:900 21px/1.15 'Londrina Solid',sans-serif;letter-spacing:0;text-transform:uppercase;margin:.25em 0 .3em}
+.day p{margin:0;font-size:15px;line-height:1.5}
+.part .nt{margin:.9em 0 0;font:700 21px/1.3 Caveat,cursive}
+.stage{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;border-radius:6px;padding:22px;background:var(--card);border:1px solid var(--line)}
+.stage.core{box-shadow:inset 6px 0 0 var(--pk);background:#b23a3f var(--tex);color:#fff;border:0}.stage.core h2{color:#fff}
+.stage.core .muted{color:#ffe0ea}
+.stage .when{font:900 24px 'Londrina Solid',sans-serif;text-transform:uppercase}
+.stage ol{margin:.4em 0 0;padding-left:1.2em}.stage li{margin-bottom:.35em}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}}
+.days{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:3px;margin:18px 0 6px}
+.days div{height:34px;border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+/* cards & grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin-bottom:.3em}
+.ways .card b{color:var(--mag)}
+.flight{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px}
+.flight .city{font:900 38px 'Londrina Solid',sans-serif}
+.flight .mid{text-align:center;font-size:14px;color:var(--soft);border-bottom:2px dashed var(--line);padding-bottom:4px}
+/* budget */
+.brow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 120px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.brow .bars{position:relative;height:16px;background:var(--sand);border-radius:8px}
+.brow .bars span{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--tea)}
+.brow .amt{text-align:right;font-weight:700;white-space:nowrap}
+.brow small{display:block;color:var(--soft);font-size:13px}
+@media(max-width:600px){.brow{grid-template-columns:minmax(0,1fr) auto}.brow .bars{grid-column:1/-1;order:3}}
+.free{background:#fff3ec;color:#962a36;border-radius:18px;padding:18px 22px;font-weight:700}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:18px}
+.tot div{border-radius:18px;padding:20px;background:var(--ind);color:#fff}
+.tot b{display:block;font:900 44px 'Londrina Solid',sans-serif}
+.seg{display:inline-flex;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line);padding:3px;margin-bottom:12px}
+.seg button{min-height:42px;padding:0 16px;border:0;border-radius:999px;background:none;color:inherit;font:700 15px Outfit,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--mag);color:#fff}
+/* food */
+.food{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.dish{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.dish h3{font-size:18px}
+.dish .taste{font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .5em}
+.lvl{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--soft);margin:-2px 0 8px}
+.lvl i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.lvl i.on{background:var(--mag)}
+.dish .where{font-size:14px;color:var(--soft);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:inherit;font:700 15px Outfit,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pk);border-color:var(--pk);color:#fff}
+/* explore */
+.region{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(16px,3vw,36px);padding:28px 0;border-top:1px solid var(--line)}
+.region img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.region ul{padding-left:1.1em;margin:.3em 0 .8em}.region li{margin-bottom:.4em}
+.region h4{margin:.8em 0 .2em;font-size:15px;color:var(--mag)}
+@media(max-width:760px){.region{grid-template-columns:minmax(0,1fr)}}
+.contact{font-size:15px;background:var(--sand);border-radius:12px;padding:10px 14px;margin:.4em 0}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font:700 18px 'Josefin Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--mag);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details>div{padding-bottom:14px}
+.phr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.phr div{background:var(--sand);border-radius:12px;padding:10px 14px}.phr b{display:block}
+/* forms */
+form{display:grid;gap:16px;max-width:760px}
+label{font-weight:700;display:grid;gap:6px}
+input,select,textarea{font:16px Outfit,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px}
+fieldset{border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+legend{font-weight:700;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:center;font-weight:400;min-height:40px}
+.opt input{width:22px;height:22px;min-height:0;accent-color:var(--mag)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.note{padding:14px 18px;border-radius:14px;background:var(--mag2);margin:12px 0}
+.ok{background:#dff3e8;color:#123b25}
+:root[data-theme=dark] .ok{background:#163526;color:#d4f3e1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{background:#163526;color:#d4f3e1}}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+/* crew */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:12px 0 22px}
+.kpis div{border-radius:16px;padding:14px 16px;background:var(--sand)}
+.kpis div:nth-child(5n+1) b{color:var(--pk)}.kpis div:nth-child(5n+2) b{color:#1d7f8f}.kpis div:nth-child(5n+3) b{color:#b65a0c}
+.kpis b{display:block;font:900 42px 'Londrina Solid',sans-serif;color:var(--mag)}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.who .card .st{font-size:14px;font-weight:700}
+.cal{overflow-x:auto}
+.cal table{border-collapse:separate;border-spacing:2px;font-size:13px;min-width:640px}
+.cal th{font-weight:600;color:var(--soft);padding:2px}
+.cal td{height:26px;min-width:26px;border-radius:5px;background:var(--sand)}
+.cal td.in{background:var(--tea)}
+.cal th.core{color:var(--mag);font-weight:800}
+.cal td.name{background:none;padding-right:8px;white-space:nowrap;font-weight:700}
+/* gate & posts */
+.gate{max-width:520px;margin:0 auto;text-align:center}
+.gate form{margin:0 auto}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.post.pin{border:2px solid var(--sun)}
+.post .meta{font-size:14px;color:var(--soft);margin-bottom:6px}
+.reply{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin:8px 0 0}
+.reply.maya{border-color:var(--mag);background:var(--mag2);border-radius:0 10px 10px 0}
+.small{font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lnk{background:none;border:0;color:var(--mag);font:700 15px Outfit,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+table.adm{border-collapse:collapse;width:100%;font-size:14px}
+.adm th,.adm td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+#lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#551020}
+#lock[hidden]{display:none}
+#lock>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+#lock form{position:relative;background:#b23a3f var(--tex);color:#fff;border-radius:8px;padding:28px 24px;width:min(100%,380px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);display:block}
+#lock h1{color:#fff;font-size:52px}
+#lock input{text-align:center;font-size:20px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+html.locked,html.locked body{overflow:hidden}
+.ava{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff3ec;box-shadow:0 2px 8px rgba(58,15,19,.25);flex:none}
+.ava.none{display:grid;place-items:center;background:var(--pk);color:#fff;font:900 28px 'Londrina Solid',sans-serif}
+.song{font-size:14px;margin:.5em 0 0}
+footer{background:var(--ind);color:#ffe2da}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="sung" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe680"/><stop offset=".6" stop-color="#ffc21a"/><stop offset="1" stop-color="#f29b00"/></radialGradient></defs><symbol id="sun" viewBox="-50 -50 100 100"><g fill="#ffb300" stroke="#e08a00" stroke-width="1.5" stroke-linejoin="round"><path d="M0,-48 L7,-33 L-7,-33Z"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(45)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(90)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(135)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(180)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(225)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(270)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(315)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(22.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(67.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(112.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(157.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(202.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(247.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(292.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(337.5)"/></g><circle r="30" fill="url(#sung)" stroke="#e08a00" stroke-width="2"/><circle cx="-16" cy="7" r="5.5" fill="#ff7a59" opacity=".55"/><circle cx="16" cy="7" r="5.5" fill="#ff7a59" opacity=".55"/><g fill="none" stroke="#8a3b00" stroke-width="3.2" stroke-linecap="round"><path d="M-15,-5 q5,-6 10,0"/><path d="M5,-5 q5,-6 10,0"/><path d="M-11,9 q11,12 22,0"/></g></symbol></svg>
+<div id="lock" hidden>
+ <img src="img/paracas.jpg" alt="">
+ <form id="lockf">
+  <h1><svg class="sunico" aria-hidden="true"><use href="#sun"/></svg> 30s in Peru</h1>
+  <p>Peru, together, at last. Enter the code I sent you.</p>
+  <label for="lockc" style="font-weight:700">Access code</label>
+  <input id="lockc" autocomplete="off" autocapitalize="characters" placeholder="Code">
+  <button class="btn sun" style="width:100%;margin-top:12px">Enter</button>
+  <p id="lockm" role="status" style="min-height:1.5em;margin:.6em 0 0"></p>
+ </form>
+</div>
+<header>
+ <div class="bar">
+  <a class="brand" href="#home">30s in Peru</a>
+  <nav class="scroll" id="nav" aria-label="Pages">
+   <a href="#home">Home</a><a href="#itinerary">Itinerary</a><a href="#join">How to join</a><a href="#budget">Budget</a><a href="#food">Food</a><a href="#explore">Explore</a><a href="#faq">Practical</a><a href="#rsvp">RSVP</a><a href="#crew">The Crew</a><a href="#basecamp">Base Camp</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="page" id="p-home">
+ <div class="hero">
+  <img src="img/paracas.jpg" alt="A giant sand dune dropping into the Pacific Ocean at Paracas">
+  <div class="in band"><div class="wrap">
+   <h1>Let's finally<br>do Peru,<br>together.</h1>
+   <p>So many of you have told me you dream of going to Peru, or asked when we could go together. Turning 30 is the perfect excuse. It would make me so happy to share this country with you.</p>
+   <p class="save"><span>Save the date</span><b>April 1 → 5, 2027</b><small>Cusco, the Sacred Valley &amp; Machu Picchu, all together</small></p>
+   <div class="count" id="count" aria-label="Countdown to departure"></div>
+   <div class="row"><a class="btn sun" href="#rsvp">RSVP, I'm in</a><a class="btn alt" href="#itinerary">See the route</a></div>
+  </div></div>
+ </div>
+ <div class="awayu"></div>
+ <div class="band"><div class="wrap">
+  <h2>The dates to remember <svg class="sunico" aria-hidden="true"><use href="#sun"/></svg></h2>
+  <p style="max-width:62ch">The days we spend <b>all together are April 1 to 5</b>: that's the part I'd love everyone to be there for. If you want more of Peru, come earlier: arrive between <b>March 26 and 29</b> for Lima and the desert coast, and stay on for a second adventure until April 9. Dates are approximate for now.</p>
+  <div class="formats">
+   <div class="fmt"><span class="tag">All together</span>
+    <div class="d">Core Celebration</div><b>Thursday April 1 → Monday April 5</b>
+    <ul><li>Cusco, then the Sacred Valley</li><li>The birthday weekend in a house for all of us, my treat</li><li>Machu Picchu to finish</li></ul>
+    <p style="margin-top:.8em">The minimum, and the part where everyone is together.</p></div>
+   <div class="fmt full"><span class="tag">For those who want more</span>
+    <div class="d">Come early, stay longer</div><b>Arrive March 26–29 · stay until April 9</b>
+    <ul><li>Lima and its food</li><li>The desert coast: Paracas, Ica, Huacachina</li><li>The Core Celebration</li><li>A second adventure: Amazon, Arequipa or another option</li></ul></div>
+  </div>
+ </div></div>
+ <div class="band teal" style="text-align:center"><div class="wrap"><p style="max-width:34ch;margin:0 auto;font:700 clamp(19px,2.6vw,26px)/1.45 'Josefin Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase">From the Pacific desert to the Andes and the Amazon, Peru holds about five thousand years of civilizations, dozens of kinds of corn, and the best food on the continent. Come taste it with me.</p></div></div>
+ <div class="band sand"><div class="wrap story">
+  <div>
+   <h2>Why Peru, why now? <svg class="sunico" aria-hidden="true"><use href="#sun"/></svg></h2>
+   <p>Many of you, friends from forever, have told me you dream of going to Peru, or asked when we could finally go together. It was never easy to find the days, or the moment, to do it with each of you. So let's use my 30th as an excuse to finally go, all together, and discover the food, the landscapes and the culture.</p>
+   <p>The birthday is just the pretext. The real plan is a great trip together, and for you to fall in love with this country.</p>
+   <p>I'm French-Peruvian, and I've been going to Peru since I was very little. It's the land of my grandparents. I'm deeply attached to it because of my grandmother, who sadly passed away last year. I want to keep going back and keep making beautiful memories there.</p>
+   <p>Going back with my family, and with you, my friends, who are my extended family, would mean the world to me. And for me, family means Peru. So Peru is what I have to show you.</p>
+   <p>I celebrated New Year's Eve 2000, the turn of the millennium, with my family in Cusco. As a little girl I walked through Machu Picchu with them. That place is sacred to me: it has a very special energy. Going back there with all of you would be wonderful.</p>
+   <p>My roots are in Peru too, and I can't wait to introduce you to my family, and to my grandfather!</p>
+   <p><b>Maya</b></p>
+  </div>
+  <div>
+   <h3>Maya &amp; Peru, since forever</h3>
+   <div class="frames">
+    <figure class="pol"><img src="img/kid-mp.jpg" alt="Maya as a little girl on the Inca stones of Machu Picchu"><figcaption>Machu Picchu, the first time</figcaption></figure>
+    <figure class="pol"><img src="img/kid-cusco.jpg" alt="Maya with other children, some in red ponchos, in Cusco"><figcaption>Cusco, with new friends</figcaption></figure>
+    <figure class="pol"><img src="img/kid-wall.jpg" alt="Maya and two other children cheering in front of Inca walls"><figcaption>Arms up at the Inca walls</figcaption></figure>
+    <figure class="pol"><img src="img/kid-smile.jpg" alt="Maya as a little girl, smiling, hair in the wind"><figcaption>Already in love</figcaption></figure>
+   </div>
+  </div>
+ </div></div>
+ <div class="band ind"><div class="wrap">
+  <h2>Roots in Peru</h2>
+  <p>From the family album.</p>
+  <div class="album">
+   <figure class="pol"><img loading="lazy" src="img/grandma-young.jpg" alt="Black and white photo of a young woman in a ball gown sitting by the sea"><figcaption>My grandmother</figcaption></figure>
+   <figure class="pol"><img loading="lazy" src="img/family-60s.jpg" alt="A family portrait from the 1960s in front of a brick house"><figcaption>The family, a few decades ago</figcaption></figure>
+   <figure class="pol"><img loading="lazy" src="img/family-old.jpg" alt="An old sepia family portrait in a garden"><figcaption>Even further back</figcaption></figure>
+  </div>
+ </div></div>
+ <div class="band mag"><div class="wrap story" style="align-items:center">
+  <div><h2>Road Trip in Pérou</h2><p>I made this playlist for a road trip with my family in Peru a few years ago, and the name stuck. It's not Peruvian music: it's the Latin American songs I've loved since I was little, plus a lot of more recent ones. Don't worry, there's Bad Bunny. Add your favourite travel song in your RSVP and it goes in too.</p></div>
+  <p id="spot"><span class="tag prov" style="color:#fff">Spotify link coming soon</span></p>
+ </div></div>
+ <div class="band sand"><div class="wrap">
+  <h2>A taste of what's waiting</h2>
+  <div class="strip" id="strip"></div>
+ </div></div>
+</section>
+
+<!-- ITINERARY -->
+<section class="page" id="p-itinerary">
+ <div class="band ind"><div class="wrap">
+  <h1>The route <svg class="sunico" aria-hidden="true"><use href="#sun"/></svg></h1>
+  <p>The big blocks are set. Exact days may still move a little depending on how many of us there are. <span class="tag prov">Approximate dates</span></p>
+  <div class="route" id="route" role="img" aria-label="Hand-drawn route map: Lima, Paracas, Huacachina, Cusco, the Sacred Valley, Machu Picchu, the extension, and back to Lima"></div>
+ </div></div>
+ <div class="band"><div class="wrap tl" id="tl"></div></div>
+</section>
+
+<!-- JOIN -->
+<section class="page" id="p-join">
+ <div class="band mag"><div class="wrap">
+  <h1>How to join</h1>
+  <p>Here's my flight from Paris to Lima, just for info. You don't have to take it! A few friends have already booked the same one, so if you can, try to match these dates and times and we'll arrive together.</p>
+  <div class="grid">
+   <div class="flight"><div class="city">CDG</div><div class="mid">Air France AF500 · direct<br>Fri March 26</div><div class="city">LIM</div><div class="muted small">10:10</div><div></div><div class="muted small" style="text-align:right">16:55</div></div>
+   <div class="flight"><div class="city">LIM</div><div class="mid">Air France AF501 · direct<br>Sun April 11 → Mon April 12</div><div class="city">CDG</div><div class="muted small">18:00</div><div></div><div class="muted small" style="text-align:right">13:40 +1</div></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>Pick your way in</h2>
+  <div class="grid ways">
+   <div class="card"><h3>Full expedition</h3><p><b>Fly out Fri March 26</b>, on AF500 with me and a few others if it works for you. You get every stage, from Lima to the extension, until April 9.</p></div>
+   <div class="card"><h3>Late arrival</h3><p><b>Land Sat 27 or Sun 28.</b> Totally fine, you just get less time in Lima. Join us on the South Coast on Monday 29 or in Lima before.</p></div>
+   <div class="card"><h3>Core Celebration only</h3><p><b>Be in Lima by Thu April 1</b> for the flight to Cusco together, or fly straight to Cusco that day. Leave from Lima from the evening of Mon April 5.</p></div>
+   <div class="card"><h3>Staying past the 9th</h3><p><b>Fly home from Sat April 10.</b> Some friends fly back on the 10th, others on the 11th. Maya is with family in Lima on the 9th and 10th, and you're welcome to stay longer and explore on your own.</p></div>
+  </div>
+  <div class="note"><b>Domestic flights:</b> Lima → Cusco on Thu April 1 (arrive by evening) and back to Lima on Mon April 5 (evening). We'll share the exact flights to book once headcount is clearer. Watch Base Camp.</div>
+  <a class="btn" href="#rsvp">Tell me your plan</a>
+ </div></div>
+ <div class="band teal"><div class="wrap">
+  <h2>What to book, and when</h2>
+  <p>Book in this order: what sells out first comes first. Each explorer books their own tickets.</p>
+  <div class="grid" id="book"></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>Countdown to take-off <svg class="sunico" aria-hidden="true"><use href="#sun"/></svg></h2>
+  <div id="road"></div>
+ </div></div>
+</section>
+<style>
+.pri{background:#fff3ec;color:#551020;border-radius:6px;padding:20px}
+.pri h3{color:#b23a3f}.ind .pri a{color:#b23a3f;font-weight:700}.pri ul{margin:0;padding-left:1.1em}.pri li{margin-bottom:.5em}
+.road{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.road b{font:900 22px 'Londrina Solid',sans-serif;text-transform:uppercase}
+.road.now b{color:#fff3ec;background:#b23a3f;padding:2px 8px;border-radius:4px;justify-self:start}
+@media(max-width:520px){.road{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+
+<!-- BUDGET -->
+<section class="page" id="p-budget">
+ <div class="band"><div class="wrap">
+  <h1>What it might cost</h1>
+  <p>Estimates per person in euros, sharing a double room, from prices found online in December 2026 and Maya's own trips. <b>These are not quotes:</b> prices move, especially around Easter. Lines marked <i>to verify</i> are rough guesses.</p>
+  <div class="free">The Sacred Valley house for the birthday weekend is on me. Don't budget for it.</div>
+  <div style="margin-top:22px" class="seg" role="group" aria-label="Comfort level"><button id="b-low" aria-pressed="true">Budget</button><button id="b-high" aria-pressed="false">Comfort</button></div>
+  <div class="tot" id="btot"></div>
+  <h2 style="margin-top:36px">Stage by stage</h2>
+  <div id="brows"></div>
+  <p class="small" style="margin-top:14px">Rates used: 1 € ≈ 3.72 soles. Sources: <a href="https://andina.pe/ingles/noticia-peru-machu-picchu-and-inca-trail-tickets-to-cost-s5-more-for-domestic-tourists-in-2027-1102141.aspx">Andina</a> (Machu Picchu 2027 prices), <a href="https://www.machupicchu.org/train-to-machu-picchu-cost-2026-complete-price-guide.htm">machupicchu.org</a> (trains), <a href="https://www.kayak.com/flight-routes/Lima-J-Chavez-Intl-LIM/Cusco-Alejandro-Velasco-Astete-CUZ">Kayak</a> (flights), <a href="https://busbud.com/en-ca/bus-lima-paracas/r/6mc5rp-6m9c2b">Busbud</a> (buses).</p>
+ </div></div>
+</section>
+
+<!-- FOOD -->
+<section class="page" id="p-food">
+ <div class="band mag"><div class="wrap">
+  <h1>Eat like a Limeña</h1>
+  <p>My guide to Peru's food: what to order, where to try it, and how adventurous it is.</p>
+  <nav class="row small" id="fnav" aria-label="Food sections"><a class="btn sun" style="min-height:44px" href="#food" data-to="fs-classic">Peruvian cuisine</a><a class="btn alt" style="min-height:44px" href="#food" data-to="fs-fusion">Fusion</a><a class="btn alt" style="min-height:44px" href="#food" data-to="fs-drinks">Drinks &amp; sweets</a><a class="btn alt" style="min-height:44px" href="#food" data-to="fs-culture">Food culture</a><a class="btn alt" style="min-height:44px" href="#food" data-to="fs-tables">Maya's tables</a></nav>
+ </div></div>
+ <div class="band" id="fs-classic"><div class="wrap">
+  <h2>Peruvian cuisine</h2>
+  <p>The classics, from the coast to the Andes.</p>
+  <div class="strip" id="ps-classic" style="margin-bottom:22px"></div>
+  <div class="food" id="foodl"></div>
+ </div></div>
+ <div class="band teal" id="fs-fusion"><div class="wrap">
+  <h2>Fusion Peru: Nikkei &amp; Chifa</h2>
+  <p>Peruvian food is a story of migration. Chinese workers arrived from 1849 and Japanese families from 1899, and both cuisines married Peruvian ingredients so well that they're now part of everyday life here.</p>
+  <div class="story" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+   <div class="card" style="background:#fff3ec;color:#551020;border:0;box-shadow:inset 0 6px 0 var(--tq)">
+    <h3 style="color:#b23a3f">Nikkei: Peru × Japan</h3>
+    <div class="strip" style="grid-auto-columns:minmax(160px,46%);margin-bottom:12px"><figure><img loading="lazy" src="img/fu-0.jpg" alt="Maki rolls topped with a creamy ceviche-style sauce"></figure><figure><img loading="lazy" src="img/fu-2.jpg" alt="Seared tuna tiradito in a creamy Nikkei sauce"></figure><figure><img loading="lazy" src="img/fu-1.jpg" alt="Maki rolls with crispy topping"></figure><figure><img loading="lazy" src="img/n-8.jpg" alt="Salmon tiradito"></figure><figure><img loading="lazy" src="img/n-1.jpg" alt="Tuna tartare, Nikkei style"></figure><figure><img loading="lazy" src="img/n-7.jpg" alt="Flambéed scallops"></figure><figure><img loading="lazy" src="img/n-4.jpg" alt="Gyozas with a dark dipping sauce"></figure><figure><img loading="lazy" src="img/n-6.jpg" alt="Dumplings in a golden sauce"></figure><figure><img loading="lazy" src="img/n-5.jpg" alt="A Nikkei-style ceviche"></figure><figure><img loading="lazy" src="img/n-0.jpg" alt="Scallops in a citrus broth"></figure><figure><img loading="lazy" src="img/n-2.jpg" alt="Crispy bites with a dipping sauce"></figure></div>
+    <p>Japanese precision with Peruvian lime, ají chilis and Pacific fish. Order the <b>maki acevichado</b> (rolls under a creamy ceviche sauce), a <b>tiradito Nikkei</b>, and anything with crispy quinoa.</p>
+    <p class="small" style="margin:0"><b>Maya's pick:</b> Osaka in Lima. Book a month ahead.</p>
+   </div>
+   <div class="card" style="background:#fff3ec;color:#551020;border:0;box-shadow:inset 0 6px 0 var(--or)">
+    <h3 style="color:#b23a3f">Chifa: Peru × China</h3>
+    <div class="strip" style="grid-auto-columns:minmax(160px,46%);margin-bottom:12px"><figure><img loading="lazy" src="img/f-chicharron.jpg" alt="Chicharrón de pollo with arroz chaufa"></figure><figure><img loading="lazy" src="img/fu-6.jpg" alt="Lomo saltado with rice and fries"></figure></div>
+    <p>Cantonese wok cooking, Peruvianized. Every neighbourhood has a chifa. Order <b>arroz chaufa</b>, <b>wantán frito</b>, <b>sopa wantán</b>, <b>tallarín saltado</b> and <b>chicharrón de pollo</b>. Even the national favourite, <b>lomo saltado</b>, comes out of the wok.</p>
+    <p class="small" style="margin:0"><b>Tip:</b> chifa portions are huge. Order to share.</p>
+   </div>
+  </div>
+  <h3 style="margin-top:28px;color:#fff">More chifa classics</h3>
+  <div class="food" id="foodc"></div>
+ </div></div>
+ <div class="band" id="fs-drinks"><div class="wrap">
+  <h2>Drinks &amp; sweets</h2>
+  <p>From pisco to purple corn, and two fruits you'll only find here.</p>
+  <div class="strip" id="ps-sweet" style="margin-bottom:22px;grid-auto-columns:minmax(220px,30%)"></div>
+  <div class="food" id="foodd"></div>
+ </div></div>
+ <div class="band sand" id="fs-culture"><div class="wrap">
+  <h2>Food culture</h2>
+  <div class="grid" id="fcult" style="margin-bottom:28px"></div>
+  <h3>Born in the Andes</h3>
+  <div class="born">
+   <div class="card">
+    <h2 style="font-size:clamp(28px,4vw,40px)">The potato</h2>
+    <div class="scroll"><svg id="potatoes" viewBox="0 0 640 230" style="width:100%;min-width:480px;height:auto" role="img" aria-label="Illustration of eight Peruvian potato varieties"></svg></div>
+    <p>The potato was first domesticated around <b>8,000 years ago</b> near Lake Titicaca, on today's border of Peru and Bolivia. More than <b>4,000 native varieties</b> still grow in the high Andes: yellow, purple, red, black, knobbly, long, tiny. Try papa amarilla in causa, and anything "a la huancaína".</p>
+    <p class="small" style="margin:0">Illustration of a few common varieties. Source: <a href="https://cipotato.org/potato/native-potato-varieties/">International Potato Center, Lima</a>.</p>
+   </div>
+   <div class="card">
+    <h2 style="font-size:clamp(28px,4vw,40px)">Corn, in every colour</h2>
+    <div class="strip" style="grid-auto-columns:minmax(150px,32%);margin-bottom:12px"><figure><img loading="lazy" src="img/m-6.jpg" alt="A cob of giant white Andean corn held in a hand"><figcaption>Giant white choclo</figcaption></figure><figure><img loading="lazy" src="img/m-2.jpg" alt="Toasted cancha and boiled corn kernels around a drink"><figcaption>Cancha &amp; mote</figcaption></figure><figure><img loading="lazy" src="img/m-3.jpg" alt="Thousands of corn cobs drying in the sun"><figcaption>Drying in the sun</figcaption></figure></div>
+    <p>Scientists have described <b>52 races of corn</b> in Peru. You'll meet them everywhere:</p>
+    <ul style="margin:0 0 .8em;padding-left:1.1em"><li><b>Choclo</b>: huge, chewy, mild kernels, eaten with fresh cheese or in ceviche.</li><li><b>Cancha</b>: toasted, salted kernels served free in restaurants. Addictive.</li><li><b>Maíz morado</b>: purple corn, for chicha morada and mazamorra.</li><li><b>Mote</b>: boiled, puffy kernels from the Andes.</li></ul>
+    <p class="small" style="margin:0">Source: <a href="https://www.ars.usda.gov/ARSUserFiles/50301000/Races_of_Maize/Diversidad%20y%20razas%20de%20maiz%20en%20Peru.pdf">Races of Maize in Peru, Grobman et al.</a></p>
+   </div>
+   <div class="card">
+    <h2 style="font-size:clamp(28px,4vw,40px)">Quinoa</h2>
+    <p>The "mother grain" of the Incas, also first grown around Lake Titicaca. In Peru it shows up everywhere: in soups, as quinoto risotto, puffed for breakfast, or as the crispy quinoa on top of Nikkei dishes.</p>
+   </div>
+  </div>
+  <h3>From Maya's table</h3>
+  <p>A mix of typical dishes and others that show how creative Peru's food culture is, all from Maya's own meals there.</p>
+  <div class="strip" id="fstrip"></div>
+ </div></div>
+ <div class="band sand" id="fs-tables"><div class="wrap">
+  <h2>Maya's tables in Lima</h2>
+  <div class="grid" id="spots"></div>
+  <p class="small muted" style="margin-top:14px">Maya keeps her addresses on Mapstr: follow @mariana.rose.</p>
+ </div></div>
+</section>
+
+<!-- EXPLORE -->
+<section class="page" id="p-explore">
+ <div class="band ind"><div class="wrap">
+  <h1>Explore on your own</h1>
+  <p>Coming earlier, staying later, or on other dates? Here is Maya's Peru, region by region, from her own trips.</p>
+  <nav class="row small" id="rnav" aria-label="Regions"></nav>
+ </div></div>
+ <div class="awayu"></div>
+ <div class="band" id="r-art"><div class="wrap region" style="border:0;padding:0">
+  <div><img src="img/artesanias.jpg" alt="A craft stall overflowing with colourful pompom garlands, tassels and woven blankets" style="aspect-ratio:3/4"></div>
+  <div>
+   <h2>Artesanías: a festival of colour</h2>
+   <p>Peru is a festival of colours, and its markets are the proof. What to bring home:</p>
+   <div class="grid" id="arts" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"></div>
+   <p class="small" style="margin-top:12px"><b>Where:</b> Mercado Indio in Miraflores (Lima), the Pisac market in the Sacred Valley, Mercado San Camilo in Arequipa. Prices are friendly to negotiate, gently.</p>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap" id="regions"></div></div>
+</section>
+
+<!-- FAQ -->
+<section class="page" id="p-faq">
+ <div class="band"><div class="wrap">
+  <h1>Practical info</h1>
+  <p>The things worth knowing before you book.</p>
+  <div id="faql"></div>
+  <h2 style="margin-top:36px">Phrases to practise</h2>
+  <div class="phr" id="phr"></div>
+ </div></div>
+</section>
+
+<!-- RSVP -->
+<section class="page" id="p-rsvp">
+ <div class="band mag"><div class="wrap">
+  <h1>Join the expedition</h1>
+  <p>Two steps. Answer now, then come back once your ticket is booked. Your answers load again here, so you never fill everything twice.</p>
+  <p><b>Please answer by January 15, 2027, and book your flight as soon as you can.</b> <span class="small">Machu Picchu tickets and Easter buses go early.</span></p>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div id="rsvp-off" class="note">Answers can't be saved from this view yet. <span id="rsvp-alt"></span></div>
+  <div class="steps seg" role="tablist"><button id="t1" aria-pressed="true">1. RSVP</button><button id="t2" aria-pressed="false">2. I've booked my ticket</button></div>
+  <form id="f1" autocomplete="on">
+   <div class="two"><label>Your name<input id="r-name" required autocomplete="name"></label>
+   <label>Email or phone <span class="small muted">(only Maya sees this)</span><input id="r-contact" required></label></div>
+   <fieldset><legend>Are you coming?</legend>
+    <label class="opt"><input type="radio" name="st" id="st-yes" value="yes" required>Yes, I'm in!</label>
+    <label class="opt"><input type="radio" name="st" id="st-maybe" value="maybe">Maybe, to be confirmed</label>
+    <label class="opt"><input type="radio" name="st" id="st-no" value="no">Sadly no, I have other commitments</label></fieldset>
+   <div class="two"><label>Arrival in Peru<input type="date" id="r-arr" min="2027-03-20" max="2027-04-20" value="2027-03-26"></label>
+   <label>Departure from Peru<input type="date" id="r-dep" min="2027-03-20" max="2027-04-30" value="2027-04-10"></label></div>
+   <fieldset><legend>Stages you'll join</legend>
+    <label class="opt"><input type="checkbox" id="sg-lima" value="lima">Lima · Mar 26–29</label>
+    <label class="opt"><input type="checkbox" id="sg-coast" value="coast">South Coast · Mar 29–Apr 1</label>
+    <label class="opt"><input type="checkbox" id="sg-core" value="core" checked>Core Celebration · Apr 1–5</label>
+    <label class="opt"><input type="checkbox" id="sg-ext" value="ext">Extension · Apr 5–9</label></fieldset>
+   <label>Extension preference<select id="r-ext"><option value="none">No preference</option><option value="amazon">Amazon</option><option value="arequipa">Arequipa &amp; Colca</option><option value="other">Something else</option></select></label>
+   <label>Dietary needs or allergies<input id="r-diet"></label>
+   <label>Your favourite travel song <span class="small muted">(it goes in the playlist!)</span><input id="r-song" placeholder="Song – Artist"></label>
+   <div><b>A profile photo</b> <span class="small muted">(optional, shown on The Crew)</span>
+    <div class="row" style="margin-top:8px"><span id="r-ava"></span><label class="btn alt" style="font-size:15px;min-height:44px;cursor:pointer">Choose a photo<input type="file" id="r-photo" accept="image/*" hidden></label><span id="r-pm" class="small" role="status"></span></div></div>
+   <label>A message for Maya<textarea id="r-msg"></textarea></label>
+   <div class="row"><button class="btn" id="s1">Send my RSVP</button><span id="m1" role="status"></span></div>
+  </form>
+  <div id="lock2"></div>
+  <form id="f2" hidden>
+   <fieldset><legend>Ticket status</legend>
+    <label class="opt"><input type="radio" name="tk" id="tk-no" value="no" checked>Not booked yet</label>
+    <label class="opt"><input type="radio" name="tk" id="tk-yes" value="yes">Booked!</label></fieldset>
+   <fieldset><legend>Outbound to Lima</legend><div class="two">
+    <label>Airline<input id="o-air" placeholder="Air France"></label><label>Flight number<input id="o-no" placeholder="AF500"></label>
+    <label>Departure city<input id="o-from" placeholder="Paris"></label><label>Departure date &amp; time<input type="datetime-local" id="o-dep"></label>
+    <label>Arrival in Lima<input type="datetime-local" id="o-arr"></label></div></fieldset>
+   <fieldset><legend>Return</legend><div class="two">
+    <label>Airline<input id="b-air"></label><label>Flight number<input id="b-no"></label>
+    <label>Departure date &amp; time<input type="datetime-local" id="b-dep"></label></div></fieldset>
+   <label>Domestic legs booked <span class="small muted">(e.g. LA2023 Lima → Cusco, Apr 1, 14:05)</span><textarea id="d-legs"></textarea></label>
+   <label class="opt"><input type="checkbox" id="buddy" checked>I'm open to traveling with others on the same flight</label>
+   <div class="row"><button class="btn" id="s2">Save my flights</button><span id="m2" role="status"></span></div>
+  </form>
+  <div id="wa" class="wa" hidden>
+   <img src="img/wa-qr.jpg" alt="QR code to join the WhatsApp group 30th expedition in Peru">
+   <div><span class="tag" style="background:#25d366;color:#06301a">You're in!</span>
+    <h2>Join the WhatsApp group</h2>
+    <p>Everyone who's coming chats in <b>30th expedition in Peru</b>: plans, flights, questions, and the countdown. Scan the code with WhatsApp's camera, or tap the button on your phone.</p>
+    <a class="btn" href="https://chat.whatsapp.com/Fm7genixGlSCgb9Dqc9Dhl" target="_blank" rel="noopener">Open the group in WhatsApp</a></div>
+  </div>
+  <div id="admin" hidden style="margin-top:40px"></div>
+ </div></div>
+</section>
+
+<!-- CREW -->
+<section class="page" id="p-crew">
+ <div class="band teal"><div class="wrap"><h1>The Crew</h1><p>Who's coming, when, and on which flight. Find your flight buddies.</p></div></div>
+ <div class="band"><div class="wrap" id="crewb"></div></div>
+</section>
+
+<!-- BASE CAMP -->
+<section class="page" id="p-basecamp">
+ <div class="band" style="background:var(--tea);color:#fff"><div class="wrap"><h1>Base Camp</h1><p>Questions, ideas and tips for the expedition. Ask anything, Maya answers.</p></div></div>
+ <div class="band"><div class="wrap" id="campb"></div></div>
+</section>
+
+
+</main>
+
+<div class="awayu"></div>
+<footer class="band"><div class="wrap row" style="justify-content:space-between">
+ <span><svg class="sunico" aria-hidden="true"><use href="#sun"/></svg> Made with love · Peru, spring 2027</span>
+ <span class="small">Explorers only: entry with the code. <button class="lnk" style="color:inherit;opacity:.6" onclick="window.mayaLogin&&mayaLogin()">Maya's login</button></span>
+</div></footer>
+
+<script>window.FIREBASE_CONFIG={"apiKey": "AIzaSyCYgB9TpC1ViQODfXK-MjvhKRwX7x21qK4", "authDomain": "expedition-peru-maya.firebaseapp.com", "projectId": "expedition-peru-maya", "storageBucket": "expedition-peru-maya.firebasestorage.app", "messagingSenderId": "463042340213", "appId": "1:463042340213:web:26566bc5e3df4b75ac5f3c"}</script>
+<script src="fb.js"></script>
+<script>
+{
+// ---------- settings Maya can change ----------
+const CODE='PISCO';                 // shared access code
+const RSVP_FORM_URL='';             // optional external form, if used
+const SPOTIFY_URL='https://open.spotify.com/playlist/7jWLjPOrEIpq5XAymhQGjf';               // "Road Trip in Pérou"
+const DEPART=new Date(2027,2,26,10,10);
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// ---------- routing ----------
+const PAGES=['home','itinerary','join','budget','food','explore','faq','rsvp','crew','basecamp'];
+function route(){
+ let h=location.hash.slice(1);if(!PAGES.includes(h))h='home';
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
+ document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+h){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);
+ if(h==='crew')renderCrew();if(h==='basecamp')renderCamp();if(h==='rsvp')renderRsvp();
+}
+addEventListener('hashchange',route);
+
+// ---------- countdown ----------
+function tick(){
+ const ms=Math.max(0,DEPART-new Date()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+ $('count').innerHTML=[[d,'days'],[h,'hours'],[m,'minutes']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')+`<div><b>Apr 1</b><span>Core starts</span></div>`;
+}
+tick();setInterval(tick,30000);
+
+// ---------- photo strip ----------
+const PH=[['l-5','La Rosa Náutica, Lima'],['maya-monkeys','Maya and friends at Isla de los Monos'],['huacachina','Sunset over the Huacachina oasis'],['maya-boat-jorge','On the river with Jorge, our jungle guide'],['aguas-calientes','Breakfast under the peaks, Aguas Calientes'],['paracas-hacienda','The Pacific from La Hacienda, Paracas'],['ica-vines','Pisco vineyards at Viñas Queirolo, Ica'],['amazon-lake','Golden hour in the Amazon, near Iquitos'],['l-10','Bajada de Baños, Barranco'],['chauchilla','Pre-Inca mummies at Chauchilla, Nasca'],['rupa-rupa','Room with a view, Aguas Calientes'],['maya-tree','A giant of the Amazon'],['amazon-river','Swimming the Amazon river']];
+$('strip').innerHTML=PH.map(([f,c])=>`<figure><img loading="lazy" src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
+
+// ---------- itinerary ----------
+const COL={lima:'#f28c28',coast:'#f5c518',core:'#e8457a',ext:'#2fb4c8',fam:'#b99bc4'};
+const DAYS=[];for(let i=0;i<17;i++){const d=new Date(2027,2,26+i);DAYS.push(d)}
+const dayStage=d=>{const t=d.getMonth()*100+d.getDate();return t<229?'lima':t<301?'coast':t<305?'core':t<309?'ext':'fam'};
+const STAGES=[
+ {k:'lima',c:'#f28c28',when:'Mar 26 → 29',t:'Lima',sub:'Arrival, the city, and food. Lots of food.',days:[
+  ['Fri 26 Mar','Hola Lima!','Land at 16:55 on AF500, settle in, and a first pisco sour.'],
+  ['Sat 27 Mar','Barranco & the cliffs','Colonial streets, the Bajada de Baños, and the Costa Verde at sunset.'],
+  ['Sun 28 Mar','Museums & ruins','Museo Larco, then dinner at Huaca Pucllana among pre-Inca ruins.'],
+  ['Mon 29 Mar, morning','Market morning','Mercado Indio for alpaca blankets and souvenirs, then off to the coast.']],
+  note:'Good Friday is March 26: book your airport taxi ahead.'},
+ {k:'coast',c:'#e0a800',when:'Mar 29 → Apr 1',t:'The South Coast',sub:'Where the desert meets the ocean.',days:[
+  ['Mon 29 Mar','Road to Paracas','An easy bus ride south along the Pacific. Sunset by the bay.'],
+  ['Tue 30 Mar','Islas Ballestas','Morning boat trip to see sea lions and penguins, then the desert cliffs of the Paracas Reserve.'],
+  ['Wed 31 Mar','Huacachina','Pisco haciendas around Ica, then dune buggies and sandboarding at sunset.'],
+  ['Thu 1 Apr, early','Back to Lima','Head back in time to fly to Cusco with everyone.']],
+  note:'Nasca Lines flight possible as an add-on.'},
+ {k:'core',c:'#e8457a',when:'Apr 1 → 5',t:'All together: Cusco & Machu Picchu',sub:'Cusco, the Sacred Valley, Machu Picchu. The days to remember.',days:[
+  ['Thu 1 Apr','Up to Cusco','Fly Lima → Cusco, arrive by evening. Coca tea and rest: Cusco sits at about 3,400 m.'],
+  ['Fri 2 Apr','Cusco, slowly','An easy day wandering San Blas, the Plaza de Armas and the markets.'],
+  ['Sat 3 Apr','The Sacred Valley','Ollantaytambo and one house for all of us. The birthday celebration!'],
+  ['Sun 4 Apr','Valley, then train','A slow morning in the valley, then the train to Aguas Calientes, at the foot of the mountain.'],
+  ['Mon 5 Apr','Machu Picchu','In at opening time, then the train back and an evening flight to Lima.']],
+  note:'The exact nights may shift with the group size.'},
+ {k:'ext',c:'#2fb4c8',when:'Apr 5 → 9',t:'The Extension',sub:'A second adventure, chosen by the crew. Vote in your RSVP.',days:[
+  ['Option 1','Amazon from Iquitos','Jungle, pink dolphins, and a real monkey rescue.'],
+  ['Option 2','Arequipa & Colca','The white-stone city and condors over the canyon.'],
+  ['Option 3','Your idea','Another plan the group prefers.']],
+  note:'Decided by headcount.'},
+ {k:'fam',c:'#9c7f8a',when:'Apr 9 → 11',t:'Lima, the end',sub:'The trip together ends on the 9th.',days:[
+  ['Fri 9 Apr','Back in Lima','A last ceviche together. I stay with my family on the 9th and 10th.'],
+  ['Sat 10 Apr →','Flights home','Fly home from Saturday, or stay longer and explore on your own.']],
+  note:''}];
+$('tl').innerHTML=STAGES.map(s=>`<article class="part ${s.k==='core'?'core':''}" style="--c:${s.c}"><div class="hd"><h2>${s.t}</h2><span class="dt">${s.when}</span>${s.k==='core'?'<span class="tag">Must-attend</span>':''}<span class="tag prov">Approximate</span></div><p class="muted" style="margin:0">${s.sub}</p><div class="dgrid">${s.days.map(([d,h,p])=>`<div class="day"><div class="d">${d}</div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>${s.note?`<p class="nt">✎ ${s.note}</p>`:''}</article>`).join('');
+// hand-drawn route map
+(function(){
+ const P=[[60,195,'Lima','Mar 26','#f28c28',1],[170,260,'Paracas','Mar 29','#f5c518',0],[265,210,'Huacachina','Mar 31','#f5c518',1],[390,155,'Cusco','Apr 1','#e8457a',0],[480,105,'Sacred Valley','Apr 3','#e8457a',1],[560,165,'Machu Picchu','Apr 5','#e8457a',0],[690,105,'Amazon or Arequipa?','Apr 5–9','#2fb4c8',1],[800,220,'Lima','Apr 9','#c9b3bb',0]];
+ let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[x,y]=P[i],mx=(a+x)/2,my=(b+y)/2+(i%2?38:-38);d+=` Q${mx},${my} ${x},${y}`}
+ const lab=([x,y,n,dt,c,up])=>{const ty=up?y-36:y+48;return `<text x="${x}" y="${ty}" text-anchor="middle" class="hand" font-size="25" fill="#fff">${n}</text><text x="${x}" y="${ty+(up?-24:22)}" text-anchor="middle" font-family="Josefin Sans" font-weight="700" font-size="12" letter-spacing="2" fill="${c}">${dt.toUpperCase()}</text>`};
+ $('route').innerHTML=`<svg viewBox="0 0 870 345" xmlns="http://www.w3.org/2000/svg"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+ <g filter="url(#rough)"><path d="${d}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 11" opacity=".95"/>
+ <g transform="translate(842,80)" stroke="#fff" stroke-width="2" fill="none" opacity=".85"><circle r="18"/><path d="M0,-26 L5,0 L0,26 L-5,0 Z" fill="#fff"/></g></g>
+ <text x="842" y="50" text-anchor="middle" class="hand" font-size="18" fill="#fff">N</text>
+ <text x="512" y="100" text-anchor="middle" font-size="20">🎂</text>
+ ${P.map(([x,y],i)=>{const w=i>=3&&i<=5?50:38;return `<use href="#sun" x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}"/>`}).join('')}
+ ${P.map(lab).join('')}</svg>`;
+})();
+
+// ---------- bookings ----------
+const BK=[['Right now','Before Christmas',['<b>Machu Picchu ticket</b> for Mon April 5, early entry. On sale since December 18 on the official site <a href="https://tuboleto.cultura.pe/">tuboleto.cultura.pe</a>. You need your passport details and must pay within 15 minutes.','<b>Your Paris ↔ Lima flight</b>, ideally AF500 on March 26 and a return from April 10.']],
+ ['By mid-January','',['<b>Lima → Cusco</b>, Thu April 1, mid-afternoon or later.','<b>Cusco → Lima</b>, Mon April 5, evening.','<b>Train</b> Ollantaytambo ↔ Aguas Calientes, around April 4 and 5. Fares are better 2–3 months ahead.']],
+ ['By mid-February','',['Hotels in Aguas Calientes, Cusco and on the South Coast. Maya will suggest where we stay together.','Cruz del Sur buses for the coast.','Big tables in Lima: Osaka and Huaca Pucllana.']],
+ ['By early March','',['The extension, once the crew has voted.','Drivers and guides from Maya\'s contacts.']]];
+$('book').innerHTML=BK.map(([t,s,l])=>`<div class="pri"><h3>${t}</h3>${s?`<p class="small" style="margin:-.3em 0 .6em">${s}</p>`:''}<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const RD=[['Dec 2026','The site opens. Start looking at flights and Machu Picchu tickets.'],['Jan 15, 2027','RSVP deadline for everyone.'],['Jan 31','Extension vote closes. Paris–Lima flights booked and added to your RSVP.'],['Feb 1–15','Domestic flights, trains, Cusco and Aguas Calientes hotels.'],['Feb 15–28','Coast hotels, buses, Lima restaurant bookings.'],['Mar 1','Final headcount and the extension booked.'],['Mar 15','Practical briefing: altitude, packing, money, safety.'],['Mar 26','AF500, Paris → Lima. ¡Vamos!']];
+{const now=new Date(),mi=now.getFullYear()*12+now.getMonth();$('road').innerHTML=RD.map(([w,t],i)=>`<div class="road ${i===0&&mi<=2026*12+11?'now':''}"><b>${w}</b><span>${t}</span></div>`).join('')}
+
+// ---------- budget ----------
+const ST=[
+ {n:'Lima',d:'Mar 26–29 · 3 nights',f:1,it:[['Hotel, 3 nights',100,300,1],['Food, 4 days',120,250,1],['Taxis and visits (Larco, Huaca Pucllana)',30,60,1]]},
+ {n:'South Coast',d:'Mar 29–Apr 1 · 3 nights',f:1,it:[['Buses Lima → Ica → Paracas → Lima',40,75],['Hotels, 3 nights',90,330,1],['Ballestas boat + Huacachina buggy & sandboard',50,90],['Food, 3 days',80,200,1]]},
+ {n:'Core Celebration',d:'Apr 1–5 · 4 nights',c:1,f:1,it:[['Flights Lima ↔ Cusco',80,180],['Cusco hotel, 2 nights',50,180,1],['Sacred Valley house',0,0,0,'On Maya'],['Aguas Calientes hotel, 1 night',20,120],['Train Ollantaytambo ↔ Aguas Calientes',80,160],['Machu Picchu ticket',44,57],['Bus up to Machu Picchu and back',22,22],['Guides, Sacred Valley tour, site pass',40,100,1],['Shared van transfers',15,30,1],['Food, 5 days',100,250,1]]},
+ {n:'Extension',d:'Apr 5–9 · 4 nights · optional',x:1,it:[['Amazon (Iquitos), flights + jungle tour + stays',300,650],['or Arequipa & Colca Canyon',300,600,1]]},
+ {n:'After April 9',d:'1–2 nights in Lima before your flight',it:[['Hotel and food',40,200,1]]}];
+const r50=v=>Math.round(v/50)*50,eur=v=>'€'+v.toLocaleString('en');
+const stTot=(st,h)=>st.x?st.it[0][h?2:1]:st.it.reduce((t,i)=>t+i[h?2:1],0);
+let hi=false;
+function drawBudget(){
+ $('b-low').setAttribute('aria-pressed',!hi);$('b-high').setAttribute('aria-pressed',hi);
+ const core=stTot(ST[2],hi),full=ST.slice(0,3).reduce((t,x)=>t+stTot(x,hi),0),ext=full+stTot(ST[3],hi),fl=hi?1000:700;
+ $('btot').innerHTML=`<div style="background:#b23a3f">Core Celebration only<b>≈ ${eur(r50(core))}</b><span class="small">Apr 1–5, plus your Paris–Lima flight</span></div><div>Full Expedition<b>≈ ${eur(r50(full))}</b><span class="small">Mar 26–Apr 9 without the extension, plus your flight</span></div><div>Full Expedition + extension<b>≈ ${eur(r50(ext))}</b><span class="small">plus your flight</span></div><div style="background:#fff3ec;color:#962a36">Paris ↔ Lima flight<b>≈ ${eur(fl)}</b><span class="small">About €700–800 with one stop, about €1,000 direct on Air France. A backpack is plenty.</span></div>`;
+ const max=Math.max(...ST.map(x=>stTot(x,true)));
+ $('brows').innerHTML=ST.map(x=>{const t=stTot(x,hi);return `<div class="card" style="margin-bottom:14px;${x.c?'background:#b23a3f;color:#fff;border:0':''}"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${x.n}</h3><span class="small">${x.d}</span></div><b style="font:900 34px 'Londrina Solid',sans-serif">${x.x?'≈ '+eur(t):'≈ '+eur(r50(t))}</b></div><div style="height:10px;border-radius:5px;margin:10px 0;background:${x.c?'#ec8579':'var(--mag)'};width:${Math.max(3,t/max*100)}%"></div>${x.it.map(([n,lo,h,v,note])=>`<div class="brow" style="grid-template-columns:minmax(0,1fr) auto;padding:6px 0;border-color:${x.c?'rgba(255,255,255,.2)':'var(--line)'}"><div>${n}${v?' <i class="small" style="opacity:.8">to verify</i>':''}</div><div class="amt">${note?note:eur(hi?h:lo)}<small style="color:inherit;opacity:.75">${note?'':eur(lo)+'–'+eur(h)}</small></div></div>`).join('')}</div>`}).join('');
+}
+$('b-low').onclick=()=>{hi=false;drawBudget()};$('b-high').onclick=()=>{hi=true;drawBudget()};drawBudget();
+
+// ---------- food ----------
+const F=[
+ ['Ceviche','dish','Raw fish "cooked" in lime juice with onion, chili, sweet potato and big Andean corn. Classic, mixed seafood, octopus, or verde with coriander.',2,'Restaurants only, never street stands. Amor a Mar, José Antonio.'],
+ ['Leche de tigre','dish','The ceviche marinade served on its own in a glass, with onion and corn. Maya\'s favourite.',3,'Any good cevichería. Try the pisco version: leche de pantera.'],
+ ['Tiradito','dish','Fish sliced thin like sashimi under a spicy citrus sauce. No onion, no corn.',2,'Osaka, cevicherías in Lima.'],
+ ['Choritos a la chalaca','dish','Cold mussels topped with corn, onion, chili and lots of lime. Not to be missed: it made Maya love mussels.',3,'José Antonio, cevicherías.'],
+ ['Lomo saltado','dish','Stir-fried beef with red onion, tomato and a savoury sauce, with fries and rice.',1,'Everywhere. Tanta, Lamar.'],
+ ['Ají de gallina','dish','Shredded chicken in a creamy yellow-chili sauce, with rice. A little spicy.',1,'José Antonio, criollo restaurants.'],
+ ['Papa a la huancaína','dish','Cold potatoes under a cheesy yellow-chili sauce. A classic starter.',1,'Any criollo menu.'],
+ ['Causa limeña','dish','Chilled lemony mashed potato layered with shrimp, tuna or crab and avocado.',1,'Huaca Pucllana, Tanta.'],
+ ['Anticuchos','dish','Grilled skewers of marinated beef heart. Smoky, tender, surprising.',3,'Street grills at night, José Antonio.'],
+ ['Rocoto relleno','dish','A red Andean pepper stuffed with meat and baked with cheese. Can be fiery.',3,'Arequipa\'s picanterías: La Nueva Palomino.'],
+ ['Arroz con pollo','dish','Chicken rice cooked green with coriander and beer, with a lime-onion salsa.',1,'Criollo spots.'],
+ ['Chupe de camarones','dish','A rich shrimp soup with milk, egg and corn. Perfect when it\'s cold.',2,'Arequipa: Chicha by Gastón Acurio.'],
+ ['Pachamanca','dish','Meat and vegetables cooked under the earth on hot stones, a tribute to the Pachamama.',2,'Outside Lima, in the countryside.'],
+ ['Tamales','dish','Corn dough parcels stuffed with chicken or pork, steamed in a leaf.',1,'Breakfasts and markets.'],
+ ['Quinoto','dish','Quinoa risotto with parmesan and mushrooms. Quinoa comes from here.',1,'Modern Lima restaurants.'],
+ ['Arroz chaufa','chifa','Cantonese-style fried rice with a Peruvian twist. The star of chifa, Peru\'s Chinese-Peruvian cuisine.',1,'Any chifa.'],
+ ['Wantán frito & sopa wantán','chifa','Fried dumplings with sweet and sour sauce, and a comforting wonton soup.',1,'Any chifa.'],
+ ['Chicharrón de pollo','chifa','Fried chicken with lemon sauce and Chinese cinnamon. "Never had anything like it in France or China."',1,'Any chifa.'],
+ ['Pisco sour','drink','Peru\'s cocktail: pisco, lime, sugar, egg white. Made with quebranta or acholado pisco.',2,'Everywhere. Bring back a bottle of Queirolo.'],
+ ['Chicha morada','drink','A sweet, spiced juice made from purple corn. No alcohol, and everyone loves it.',1,'Any restaurant.'],
+ ['Chicha de jora','drink','The ancient fermented corn drink, lightly alcoholic.',3,'Chicha, Arequipa.'],
+ ['Inca Kola','drink','The golden national soda. Tastes like bubblegum. Most foreigners don\'t love it, but try it once.',2,'Any shop.'],
+ ['Mate de coca','drink','Coca-leaf tea that helps with altitude.',1,'Every hotel in Cusco.'],
+ ['Lúcuma & chirimoya','sweet','Two fruits you can only find in Peru. Order them as a milkshake, ice cream or cheesecake.',1,'Tanta at Larcomar: get the milkshake.'],
+ ['Suspiro a la limeña','sweet','Dulce de leche cream under a port meringue. Very sweet.',1,'Criollo restaurants.'],
+ ['Mazamorra morada','sweet','A purple-corn pudding with fruit. A bit jelly-like, very good.',1,'Markets, criollo spots.'],
+ ['Picarones','sweet','Squash and sweet-potato doughnut rings with fig syrup.',1,'Street stands and markets at night.'],
+ ['Arroz con leche','sweet','Rice pudding. Everywhere in Latin America, "but we know how to make it in Peru".',1,'Everywhere.']];
+const TASTE={"Ceviche": "Sour & fresh", "Leche de tigre": "Zesty & punchy", "Tiradito": "Silky & sharp", "Choritos a la chalaca": "Briny & bright", "Lomo saltado": "Savoury & smoky", "Ají de gallina": "Creamy & gently hot", "Papa a la huancaína": "Cheesy & mild", "Causa limeña": "Lemony & cool", "Anticuchos": "Smoky & rich", "Rocoto relleno": "Fiery & cheesy", "Arroz con pollo": "Herby & hearty", "Chupe de camarones": "Rich & warming", "Pachamanca": "Earthy & smoky", "Tamales": "Soft & comforting", "Quinoto": "Creamy & nutty", "Arroz chaufa": "Savoury & smoky", "Wantán frito & sopa wantán": "Crispy & sweet-sour", "Chicharrón de pollo": "Crispy & lemony", "Pisco sour": "Sour & silky", "Chicha morada": "Sweet & spiced", "Chicha de jora": "Funky & tart", "Inca Kola": "Sweet & bubblegum", "Mate de coca": "Grassy & soothing", "Lúcuma & chirimoya": "Caramel & tropical", "Suspiro a la limeña": "Very sweet", "Mazamorra morada": "Fruity & spiced", "Picarones": "Warm & syrupy", "Arroz con leche": "Creamy & cinnamon"};
+const FIMG={'Papa a la huancaína':'o-15','Leche de tigre':'n-10','Ají de gallina':'o-2','Pisco sour':'o-6','Choritos a la chalaca':'m-8','Lomo saltado':'m-9','Causa limeña':'m-11','Inca Kola':'fu-5','Ceviche':'f-ceviche','Tiradito':'f-tiradito','Chicharrón de pollo':'f-chicharron','Tamales':'f-tamal'};
+const dishCard=([n,c,d,l,w])=>`<div class="dish">${FIMG[n]?`<img loading="lazy" src="img/${FIMG[n]}.jpg" alt="${n}, photographed by Maya" style="max-width:none;width:calc(100% + 36px);margin:-18px -18px 14px;aspect-ratio:4/3;object-fit:cover;border-radius:18px 18px 0 0">`:''}<h3>${n}</h3><p class="taste">Taste: ${TASTE[n]||''}</p><div class="lvl">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}<span>${['','Easy start','Curious','Brave'][l]}</span></div><p>${esc(d)}</p><p class="where"><b>Try it:</b> ${esc(w)}</p></div>`;
+const pstrip=(id,l)=>{$(id).innerHTML=l.map(([f,c])=>`<figure><img loading="lazy" src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('')};
+pstrip('ps-classic',[['n-9','Classic ceviche with big Andean corn'],['n-3','Ceviche served in scallop shells'],['n-14','Fried fish with yuca and salsa criolla'],['n-11','A tamal and a Peruvian sandwich'],['o-5','Ceviche with sweet potato and choclo'],['o-11','Ceviche bites on spoons'],['o-10','Leche de tigre, served in a glass'],['o-3','Causa rellena'],['o-12','Shrimp and avocado in salsa golf'],['o-8','Pasta in a creamy ají amarillo sauce']]);
+pstrip('ps-sweet',[['o-13','A passion fruit sour'],['o-9','A frozen fruit cocktail'],['o-4','Meringue dessert with spun sugar'],['n-13','A slice of flan with caramel']]);
+$('foodl').innerHTML=F.filter(f=>f[1]==='dish').map(dishCard).join('');
+$('foodc').innerHTML=F.filter(f=>f[1]==='chifa').map(dishCard).join('');
+$('foodd').innerHTML=F.filter(f=>f[1]==='drink'||f[1]==='sweet').map(dishCard).join('');
+$('fcult').innerHTML=[['Finish the leche de tigre','In Peru there\'s no shame in drinking the ceviche juice straight from the bowl. It even has its own name, and its own glass.'],['Ceviche is a lunch thing','Fish is freshest in the morning, so locals eat ceviche at lunch. Cevicherías often close by late afternoon.'],['Pachamama on the plate','Pachamanca is cooked under the earth on hot stones, an ancient way of honouring Mother Earth.'],['The menú del día','At lunch, small restaurants serve a starter, a main and a drink for a few soles. The best value in Peru.'],['A country of migrations','Spanish, African, Chinese, Japanese and Italian influences all met Andean and Amazonian ingredients. That mix is why Lima is a world food capital.']].map(([t,d])=>`<div class="card"><h3>${t}</h3><p style="margin:0">${d}</p></div>`).join('');
+{const P=[['Amarilla','#e9c44f',1,0],['Huayro','#7d3a3a',1.1,-12],['Peruanita','#f1d36a',0.9,8,'#c8473f'],['Canchán','#cf5d70',1,-6],['Morada','#5e2b62',0.85,10],['Huamantanga','#9c6b8e',1.15,-4],['Tomasa','#f3dc9a',0.8,6],['Negra andina','#2f2230',0.95,-10]];
+ const svg=$('potatoes');const ns='http://www.w3.org/2000/svg';let h='';
+ P.forEach(([n,c,k,r,spot],i)=>{const x=40+i*80,y=95,w=32*k,hh=44*k;
+  h+=`<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x+4}" cy="${y+hh+10}" rx="${w*.9}" ry="6" fill="rgba(58,15,19,.18)" transform="rotate(${-r} ${x} ${y})"/><path d="M${x-w},${y} C${x-w},${y-hh*1.1} ${x+w*1.05},${y-hh*1.05} ${x+w},${y-hh*.1} C${x+w*1.1},${y+hh*.9} ${x-w*.9},${y+hh*1.1} ${x-w},${y} Z" fill="${c}" stroke="#551020" stroke-width="2"/>${spot?`<path d="M${x-w*.3},${y-hh*.5} q${w*.4},-6 ${w*.6},${hh*.3} q-${w*.3},${hh*.3} -${w*.6},${hh*.1}z" fill="${spot}" opacity=".85"/>`:''}<ellipse cx="${x-w*.35}" cy="${y-hh*.45}" rx="${w*.28}" ry="${hh*.18}" fill="#fff" opacity=".28"/>${[[.2,-.1],[-.3,.35],[.45,.4],[0,.6]].map(([a,b])=>`<circle cx="${x+a*w}" cy="${y+b*hh}" r="2.2" fill="#551020" opacity=".55"/>`).join('')}</g><text x="${x}" y="205" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-weight="700" font-size="13" fill="currentColor">${n}</text>`});
+ svg.innerHTML=h;}
+$('fnav').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();$(a.dataset.to).scrollIntoView({behavior:'smooth'})}};
+$('fstrip').innerHTML=[['f-ceviche','Ceviche with big Andean corn and sweet potato'],['m-0','A tasting board of causitas'],['m-10','A modern causa with grilled shrimp'],['fu-3','Bite-size causitas'],['m-12','Crispy rounds topped with a creamy seafood mix'],['m-1','Ceviche with yuca, sweet potato and choclo'],['m-4','Ceviche with a side of cancha'],['m-7','Tequeños with guacamole, a Lima bar favourite'],['n-12','A creative dish from Lima\'s new cuisine'],['fu-4','Lomo saltado, straight from the wok'],['m-5','A beach lunch: ceviche and juices'],['f-seafood','Seafood rice and grilled octopus'],['f-octopus','Octopus and a bright green Andean sauce'],['f-chicharron','Chicharrón de pollo and arroz chaufa at a chifa'],['f-extra1','Scallops on the half shell, Peruvian style'],['f-salad','A fresh Andean salad with fava beans and cheese'],['f-extra2','A dessert under a cloud of cotton candy'],['f-tamal','A tamal with salsa criolla'],['f-fine','Fine dining, Lima style'],['f-tiradito','Tiradito in a creamy sauce'],['f-dessert','A chocolate dessert with nuts and ice cream']].map(([f,c])=>`<figure><img loading="lazy" src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
+
+const SP=[['Huaca Pucllana','Dinner on the edge of a pre-Inca pyramid, in the middle of Lima. A must. Book ahead, and visit the site too.'],['Osaka','Japanese-Peruvian Nikkei. Book a month ahead. Order the carpassion, balsámico truffle, ceviche Osaka, crispy quinoa, Inca gyoza, and the camu camu and lúcuma desserts.'],['José Antonio, Magdalena','Traditional criollo: ceviche, ají de gallina, anticuchos, pisco sour.'],['Amor a Mar, San Isidro','Seafood.'],['Tanta, Larcomar','Sunset over the ocean, and the lúcuma or chirimoya milkshake.'],['Siete, Barranco','Peruvian-fusion food, amazing cocktails, great music. For a night out.'],['Lamar','By Gastón Acurio, one of Peru\'s top chefs, and surprisingly affordable.'],['La Rosa Náutica','A bit pricier, traditional, on a pier over the sea.'],['Mercado San Ramón','A food court like Time Out Market, great for watching a match.']];
+$('spots').innerHTML=SP.map(([n,d])=>`<div class="card"><h3>${n}</h3><p style="margin:0">${d}</p></div>`).join('');
+
+// ---------- explore ----------
+const ART=[['Alpaca blankets','Soft throws in every colour. Around S/60–65 at Mercado Indio.','var(--pk)'],['Pompom & tassel garlands','The rainbow strings that hang over every stall. Instant joy at home.','var(--lm)'],['Woven mantas','Andean textiles with geometric patterns. In Arequipa, stand 10 at San Camilo sews them into a tablecloth or anything you like in minutes.','var(--tq)'],['Chullos & ponchos','The knitted hat with ear flaps, and the real thing for cold Andean nights.','var(--or)'],['Toritos de Pucará','Ceramic bulls set on rooftops for protection and luck.','var(--ye)'],['Wooden utensils','Beautiful, good quality spoons and boards from Mercado San Camilo.','var(--pk)'],['Made to measure in Lima','A bikini or sandals made for you at Mercado El Edén, or your jewellery gold-plated.','var(--tq)'],['A bottle of pisco','Queirolo is Maya\'s pick. Pack it well.','var(--lm)']];
+$('arts').innerHTML=ART.map(([n,d,c])=>`<div class="card" style="box-shadow:inset 0 6px 0 ${c}"><h3>${n}</h3><p class="small" style="margin:0">${d}</p></div>`).join('');
+const R=[
+ {id:'r-lima',n:'Lima',d:'2–3 days',img:'l-10',alt:'The Bajada de Baños walkway in Barranco at sunset',gal:[['l-0','The Costa Verde from the Miraflores cliffs'],['l-3','Paragliding over Miraflores'],['l-5','La Rosa Náutica, on its pier'],['l-9','Street art in Barranco'],['l-11','Murals and bougainvillea, Barranco'],['l-8','Sunset from the cliffs'],['l-7','A paraglider over the Costa Verde'],['l-1','The Costa Verde by night']],see:['Barranco: colonial district with pretty houses, bars and restaurants','Costa Verde: walk the cliffs and catch the sunset at Larcomar','Museo Larco: a must, in a colonial house. Understand the dozens of civilizations before the Incas','Huaca Pucllana, and Pachacamac just outside the city','Paragliding with Condor Xtreme: about S/170 vs. S/300 in Miraflores'],shop:['Mercado Indio in Miraflores, next to Hiraoka: alpaca blankets at around S/60–65','Mercado El Edén: made-to-measure bikinis (2nd floor), sandals (1st floor), jewellery repair and gold-plating, clothes repair','Tomyko spa: facials and massages, about €30–50, plus a hair salon','Gamarra: 40 blocks of garment galleries. Go by taxi and keep it simple'],eat:['See Maya\'s tables on the Food page'],safe:'Never take a random street taxi: many are fake. Use the Satelital app, or Cabify/Uber after checking the driver\'s rating and plate.',c:[['Jonny','+51 931 527 612','Met on Uber, professional, very good prices'],['Juber','+51 982 821 402','Great car with room for 7–8 people']]},
+ {id:'r-coast',n:'Paracas, Ica & Nasca',d:'4–5 days',img:'huacachina',alt:'Huacachina sunset',see:['Hike the Paracas National Reserve with a guide: desert cliffs over the sea','Boat to Islas Ballestas, "the Galápagos of Peru": sea lions, penguins','Kitesurf in Paracas','Huacachina: buggies, sandboarding (belly-down counts), even sand skiing','Less touristy: hike Cerro Blanco near Nasca (5–6 h) and sandboard down','Fly over the Nasca Lines: about $100, small 5-seat planes, skip if you fear heights','Cementerio de Chauchilla: pre-Inca mummies in the middle of nowhere, few visitors. Look, never take anything','Pisco haciendas near Pisco and Ica: colonial houses and tastings'],stay:['Hotel La Hacienda, Paracas: beautiful, on the sea, 100% recommended','Hotel Viñas Queirolo, Ica: 5-star among pisco vineyards, tasting and bikes included','DM Hotel, Nasca: patio pool, 5 min from the airstrip. Bring earplugs'],eat:['La Encantada, Nasca: Peruvian and international'],safe:'Buses: always Cruz del Sur. Safe, comfortable, not too expensive. Nasca is 4–5 h by car from Paracas.',c:[['Rafael, taxi Paracas','+51 935 826 735','Very nice and professional'],['Sergio, desert activities','+51 924 010 721',''],['Elvis, taxi Ica & Huacachina','+51 938 885 989','About S/30 bus station → Queirolo, S/45 to Huacachina. Super nice, punctual']]},
+ {id:'r-cusco',n:'Cusco, Sacred Valley & Machu Picchu',d:'6–7 days, more with the Inca Trail',img:'aguas-calientes',alt:'Mountains over Aguas Calientes',see:['Take 1–2 days for the Sacred Valley: Pisac is incredible','Salineras de Maras: terraces of salt on the mountainside','Go to Aguas Calientes the day before and enter Machu Picchu at opening: fewer crowds, better weather odds','Train: PeruRail Expedition is perfect and cheaper. Taxi to Poroy station about S/35'],stay:['Union Hotel, Cusco: very comfy, two steps from the Plaza de Armas','Rupa Rupa High Jungle Hotel, Aguas Calientes: about $40/night, great location, amazing view and breakfast'],eat:[],safe:'Cusco is at about 3,400 m. Take it slow on day one and drink mate de coca.',c:[['Allo Cusco taxis','084 222 222',''],['Jesús Manuel, taxi','928 735 338','Really nice']]},
+ {id:'r-amazon',n:'Iquitos & the Amazon',d:'3–4 days',img:'maya-monkey-selfie',alt:'Maya with a woolly monkey at Isla de los Monos',see:['A 3-day jungle tour: Yakumama Amazon Tours, about $120–140 all included for 3 days, 2 nights. Negotiate the program to avoid tourist traps','Isla de los Monos: the only true monkey rescue in the region. Others are more like zoos','Pink river dolphins, and a swim in the Amazon if you dare'],stay:['Casa Morey, Iquitos: amazing hotel'],eat:['Casa de Hierro on the Plaza de Armas: Peruvian and Amazonian food'],safe:'',c:[['Jorge, jungle guide','+51 959 498 523','Tailored tours. Maya\'s guide, better booked directly']]},
+ {id:'r-areq',n:'Arequipa & Colca Canyon',d:'3–4 days',img:'ica-vines',alt:'Vineyard pergola',see:['A guided visit of the Santa Catalina convent: a dreamy city within the city','Mercado San Camilo, built by the Eiffel company: wooden utensils, hats, fruit. Textiles upstairs, then stand 10 sews them into anything for a few soles','Trek the Colca Canyon from Cabanaconde'],stay:['La Hostería Boutique Hotel: colonial, cosy, about $65/night, private pool and hammam hour','Hostal Malata (Casa de Modesto) in the canyon: simple, lovely hosts'],eat:['Chicha by Gastón Acurio: chicha de jora, chupe de camarones','La Nueva Palomino: a must, the classic picantería','El Buda Profano: vegan Japanese, fair prices','Oui Simon: all-day brunch, a minute from La Hostería'],safe:'',c:[['Clorinda, Colca guide','+51 959 725 677','Custom tours and hikes, speaks French']]}];
+$('rnav').innerHTML=`<a class="btn sun" style="min-height:44px" href="#explore" data-to="r-art">Artesanías</a>`+R.map(r=>`<a class="btn alt" style="min-height:44px;color:#fff" href="#explore" data-to="${r.id}">${r.n.split(' ')[0].replace(',','')}</a>`).join('');
+$('rnav').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();$(a.dataset.to).scrollIntoView({behavior:'smooth'})}};
+function drawRegions(){
+ const open=unlocked();
+ const li=(t,a)=>a&&a.length?`<h4>${t}</h4><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+ $('regions').innerHTML=R.map(r=>`<article class="region" id="${r.id}"><div><img loading="lazy" src="img/${r.img}.jpg" alt="${r.alt}"></div><div><h2>${r.n}</h2><p class="muted">${r.d}</p>${li('See & do',r.see)}${li('Shop',r.shop)}${li('Stay',r.stay)}${li('Eat',r.eat)}${r.safe?`<p class="note small"><b>Good to know:</b> ${esc(r.safe)}</p>`:''}${r.gal?`<div class="strip" style="grid-auto-columns:minmax(170px,40%);margin:14px 0">${r.gal.map(([f,c])=>`<figure><img loading="lazy" src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('')}</div>`:''}<h4>Maya's contacts</h4>${open?r.c.map(([n,p,d])=>`<div class="contact"><b>${esc(n)}</b> · ${esc(p)}${d?`<br><span class="muted">${esc(d)}</span>`:''}</div>`).join(''):`<p class="small"><a href="#crew">Enter the access code</a> to see Maya's trusted guides and drivers.</p>`}</div></article>`).join('');
+}
+
+// ---------- FAQ ----------
+const Q=[
+ ['Altitude: how bad is it?','<p>Cusco is at about 3,400 m. Many people feel headaches or shortness of breath on the first day. That\'s why April 1 is a rest evening and April 2 an easy day. Walk slowly, drink lots of water and mate de coca, go easy on alcohol the first night. Ollantaytambo (about 2,800 m) and Aguas Calientes (about 2,000 m) are lower and easier. If you have health concerns, ask your doctor about altitude medication before the trip.</p>'],
+ ['What\'s the weather like?','<p>Late March and early April is the end of the Andean rainy season. In Cusco and the Sacred Valley, expect sunny mornings, possible afternoon showers, and cold nights. Lima and the South Coast are at the end of summer: warm, dry, sunny in the desert.</p><p>Pack layers, a rain jacket, sunscreen and a hat.</p>'],
+ ['Semana Santa: why book early?','<p>Easter 2027 is Sunday March 28. Holy Thursday (March 25) and Good Friday (March 26, our arrival day) are public holidays in Peru, and many Peruvians travel. Buses, hotels and domestic flights fill up and get pricier. Book as early as you can.</p>'],
+ ['Machu Picchu tickets','<p>Entry is limited per day and per circuit, and sells out weeks or months ahead in busy periods. Maya will coordinate the group\'s tickets once we know who\'s coming, so <b>RSVP early</b>. The 2027 price for foreign adults is S/163 for the regular routes.</p>'],
+ ['Passport & visa','<p>French and most EU citizens don\'t need a visa for a tourist stay. Your passport should be valid for at least 6 months after arrival. Check your own nationality\'s rules on your government\'s travel advice site before booking.</p>'],
+ ['Money','<p>The currency is the sol (S/, PEN). Cards work in most restaurants and hotels in cities. Carry cash for markets, taxis, tips and small towns. Withdraw from ATMs inside banks or malls.</p>'],
+ ['Getting around safely','<ul><li>Never take a random street taxi in Lima. Use the Satelital app, or Cabify/Uber after checking the driver and plate.</li><li>Long-distance buses: Cruz del Sur.</li><li>Keep your phone out of reach in crowds and markets.</li><li>Eat ceviche in restaurants, not from street stands.</li><li>Drink bottled or filtered water.</li></ul>'],
+ ['Packing list','<ul><li>Layers for 5 °C nights and 28 °C days</li><li>Rain jacket or poncho</li><li>Comfortable walking shoes</li><li>Sunscreen, hat, sunglasses: the sun is strong at altitude</li><li>Swimsuit for the coast</li><li>A travel backpack is plenty for the whole trip, plus a small daypack (max 20 L) for Machu Picchu</li><li>Passport copies, travel insurance</li><li>Earplugs, a reusable water bottle, any personal medication</li></ul>']];
+$('faql').innerHTML=Q.map(([q,a])=>`<details><summary>${q}</summary><div>${a}</div></details>`).join('');
+const PHR=[['Hola, ¿cómo estás?','Hi, how are you?'],['Una mesa para diez, por favor','A table for ten, please'],['¿Cuánto cuesta?','How much is it?'],['Sin picante, por favor','Not spicy, please'],['La cuenta, por favor','The bill, please'],['¡Salud!','Cheers!'],['¡Qué rico!','So delicious!'],['¡Feliz cumpleaños, Maya!','Happy birthday, Maya!'],['Allillanchu (Quechua)','Hello, how are you?'],['Sulpayki (Quechua)','Thank you']];
+$('phr').innerHTML=PHR.map(([s,e])=>`<div><b>${s}</b>${e}</div>`).join('');
+
+// ---------- access code ----------
+function unlocked(){return store.get('peru30-code')===CODE}
+function gate(el,after){
+ el.innerHTML=`<div class="gate"><h2>Explorers only</h2><p>Enter the access code Maya sent you.</p><form id="gf"><label>Access code<input id="gcode" autocomplete="off" autocapitalize="characters"></label><button class="btn">Unlock</button><p id="gm" role="status"></p></form></div>`;
+ $('gf').onsubmit=e=>{e.preventDefault();if($('gcode').value.trim().toUpperCase()===CODE){store.set('peru30-code',CODE);drawRegions();after()}else $('gm').textContent='That code doesn\'t match. Check Maya\'s message.'};
+}
+drawRegions();
+
+// ---------- data (db) ----------
+// ---------- site lock ----------
+if(!unlocked()){document.documentElement.classList.add('locked');$('lock').hidden=false;setTimeout(()=>$('lockc').focus(),50)}
+$('lockf').onsubmit=e=>{e.preventDefault();if($('lockc').value.trim().toUpperCase()===CODE){store.set('peru30-code',CODE);$('lock').hidden=true;document.documentElement.classList.remove('locked');drawRegions();route()}else $('lockm').textContent='That code doesn\'t match. Check Maya\'s message.'};
+const okId=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{8,80}$/.test(v);
+const imgSrc=v=>okId(v)?'/_blob/'+v:(typeof v==='string'&&v.length<300000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)?v:'');
+const avatar=(id,name)=>imgSrc(id)?`<img class="ava" src="${imgSrc(id)}" alt="${esc(name)}">`:`<span class="ava none">${esc((name||'?').trim()[0]||'?')}</span>`;
+let assets=null,photoId=null;
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85);URL.revokeObjectURL(img.src)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+function showAva(){$('r-ava').innerHTML=photoId?avatar(photoId,$('r-name').value):''}
+$('r-photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!assets){$('r-pm').textContent='Photos can\'t be added from this view.';return}
+ $('r-pm').textContent='Uploading…';try{const b=await shrink(f);const r=await assets.upload(b,{type:'image/jpeg'});photoId=r.id;showAva();$('r-pm').textContent='Looking good! It saves with your RSVP.'}catch(x){$('r-pm').textContent=x?.code==='unsupported_type'?x.message:'Couldn\'t upload this photo. Try another one.'}};
+let db=null,user=null,me=null,isOwner=false,canWrite=null,crew=[],posts=[],replies=[],mine=null,all=[];
+const STG={lima:'Lima',coast:'South Coast',core:'Core',ext:'Extension'};
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const fmtT=s=>s&&s.length>10?s.slice(11,16):'';
+
+async function boot(){
+ try{
+  [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+  assets=await window.claude?.use?.('assets').catch(()=>null);
+  if(user){isOwner=(await user.isOwner().catch(()=>false))||false;canWrite=await user.can?.('data.write').catch(()=>null);me=await user.id?.().catch(()=>null)}
+ }catch(e){db=null}
+ if(!db)return;
+ db.collection('crew').onSnapshot(s=>{crew=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='crew')renderCrew()},()=>{});
+ db.collection('posts').onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='basecamp')renderCamp()},()=>{});
+ db.collection('replies').onSnapshot(s=>{replies=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='basecamp')renderCamp()},()=>{});
+ if(me)db.doc('rsvp/'+me).onSnapshot(s=>{mine=s.exists?s.data():null;fillMine()},()=>{});
+ if(isOwner)db.collection('rsvp').onSnapshot(s=>{all=s.docs.map(d=>({id:d.id,...d.data()}));renderAdmin()},()=>{});
+ renderRsvp();
+}
+const cur=()=>location.hash.slice(1)||'home';
+
+// ---------- RSVP ----------
+let tab=1;
+function setTab(n){tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('f1').hidden=n!==1;$('f2').hidden=n!==2;$('lock2').innerHTML='';if(n===2&&!unlocked()){$('f2').hidden=true;gate($('lock2'),()=>setTab(2))}}
+$('t1').onclick=()=>setTab(1);$('t2').onclick=()=>setTab(2);
+function renderRsvp(){
+ const ok=db&&me&&canWrite!==false;
+ $('rsvp-off').hidden=!!ok;
+ $('rsvp-alt').innerHTML=RSVP_FORM_URL?`<a href="${RSVP_FORM_URL}">Answer with the RSVP form instead</a>.`:'To answer here, sign in to claude.ai (a free account works) with the email Maya invited.';
+ $('s1').disabled=$('s2').disabled=!ok;
+ $('admin').hidden=!isOwner;
+}
+let filled=false;
+function fillMine(){
+ if(!mine||filled)return;filled=true;const m=mine;
+ const set=(i,v)=>{if(v!=null&&$(i))$(i).value=v};
+ set('r-name',m.name);set('r-song',m.song);if(imgSrc(m.photo)){photoId=m.photo;showAva()}set('r-contact',m.contact);set('r-arr',m.arrive);set('r-dep',m.depart);set('r-ext',m.ext);set('r-diet',m.diet);set('r-msg',m.message);
+ if(m.status)$('st-'+m.status).checked=true;
+ ['lima','coast','core','ext'].forEach(k=>$('sg-'+k).checked=(m.stages||[]).includes(k));
+ $(m.booked?'tk-yes':'tk-no').checked=true;
+ const o=m.out||{},b=m.ret||{};set('o-air',o.airline);set('o-no',o.flight);set('o-from',o.from);set('o-dep',o.dep);set('o-arr',o.arr);set('b-air',b.airline);set('b-no',b.flight);set('b-dep',b.dep);set('d-legs',m.domestic);
+ if(m.buddy!=null)$('buddy').checked=m.buddy;
+ $('m1').textContent='Welcome back! Your answers are loaded.';
+ if(m.status&&m.status!=='no')$('wa').hidden=false;
+}
+function gather(){
+ const st=document.querySelector('input[name=st]:checked')?.value||'';
+ return{name:$('r-name').value.trim(),contact:$('r-contact').value.trim(),status:st,arrive:$('r-arr').value,depart:$('r-dep').value,
+  stages:['lima','coast','core','ext'].filter(k=>$('sg-'+k).checked),ext:$('r-ext').value,diet:$('r-diet').value.trim(),message:$('r-msg').value.trim(),song:$('r-song').value.trim(),photo:photoId||'',
+  booked:$('tk-yes').checked,out:{airline:$('o-air').value.trim(),flight:$('o-no').value.trim().toUpperCase(),from:$('o-from').value.trim(),dep:$('o-dep').value,arr:$('o-arr').value},
+  ret:{airline:$('b-air').value.trim(),flight:$('b-no').value.trim().toUpperCase(),dep:$('b-dep').value},domestic:$('d-legs').value.trim(),buddy:$('buddy').checked}
+}
+async function save(msgEl){
+ const r=gather();
+ if(!r.name||!r.status){$(msgEl).textContent='Please add your name and whether you\'re coming.';setTab(1);return}
+ r.updated=Date.now();$(msgEl).textContent='Saving…';
+ try{
+  await db.doc('rsvp/'+me).set(r);
+  if(r.status==='no')await db.doc('crew/'+me).delete();
+  else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,name:r.name,status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated});
+  $(msgEl).textContent=r.status==='no'?'Thank you for letting Maya know. You\'ll be missed!':'Saved! Welcome to the expedition. Now join the WhatsApp group below.';
+  $('wa').hidden=r.status==='no';if(r.status!=='no')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(e){$(msgEl).textContent='Couldn\'t save just now. Please try again in a moment.'}
+}
+$('f1').onsubmit=e=>{e.preventDefault();save('m1')};
+$('f2').onsubmit=e=>{e.preventDefault();save('m2')};
+
+function renderAdmin(){
+ if(!isOwner)return;
+ const cnt=s=>all.filter(r=>r.status!=='no'&&(r.stages||[]).includes(s)).length;
+ const by=s=>all.filter(r=>r.status===s);
+ const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.booked?' · booked':''}</td><td>${fmtD(r.arrive)} → ${fmtD(r.depart)}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)} ${esc(r.ret?.flight)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td></tr>`;
+ $('admin').innerHTML=`<h2>Maya's admin view</h2><p class="small muted">Only you see this.</p><div class="kpis"><div><b>${by('yes').length}</b>Yes</div><div><b>${by('maybe').length}</b>Maybe</div><div><b>${by('no').length}</b>Sadly no</div><div><b>${all.filter(r=>r.booked).length}</b>Booked</div>${Object.keys(STG).map(s=>`<div><b>${cnt(s)}</b>${STG[s]}</div>`).join('')}</div>
+ <p><b>Still maybe:</b> ${by('maybe').map(r=>esc(r.name)).join(', ')||'nobody'}</p>
+ <div class="scroll"><table class="adm stack"><thead><tr><th>Name</th><th>Contact</th><th>Status</th><th>Dates</th><th>Stages</th><th>Extension</th><th>Diet</th><th>Flights</th><th>Song</th><th>Message</th></tr></thead><tbody>${all.sort((a,b)=>(b.updated||0)-(a.updated||0)).map(row).join('')||'<tr><td colspan="10">No answers yet.</td></tr>'}</tbody></table></div>`;
+}
+
+// ---------- CREW ----------
+function renderCrew(){
+ const el=$('crewb');
+ if(!unlocked())return gate(el,renderCrew);
+ if(!db){el.innerHTML='<div class="note">The crew list appears here as soon as RSVPs start coming in.</div>';return}
+ const c=crew.slice().sort((a,b)=>(a.arrive||'').localeCompare(b.arrive||''));
+ if(!c.length){el.innerHTML='<div class="gate"><h2>Be the first explorer</h2><p>Nobody has answered yet. Your name could open the list.</p><a class="btn" href="#rsvp">RSVP now</a></div>';return}
+ const yes=c.filter(x=>x.status==='yes'),bk=c.filter(x=>x.booked);
+ const per=s=>c.filter(x=>(x.stages||[]).includes(s)).length;
+ const status=x=>x.status==='yes'?(x.booked?'Confirmed ✈ booked':'Confirmed, not booked yet'):'Maybe';
+ // flight buddies
+ const g={};c.forEach(x=>{const k=x.out?.flight?x.out.flight+' · '+fmtD(x.out.dep||x.arrive):'Arriving '+fmtD(x.arrive);(g[k]=g[k]||[]).push(x.name)});
+ const buddies=Object.entries(g).filter(([,n])=>n.length>1);
+ const inn=(x,d)=>{const t=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),n=s=>s?Number(s.slice(0,10).replace(/-/g,'')):0;return t>=n(x.arrive)&&t<=n(x.depart)};
+ el.innerHTML=`<div class="kpis"><div><b>${yes.length}</b>Confirmed explorers</div><div><b>${bk.length}</b>Tickets booked</div>${Object.keys(STG).map(s=>`<div><b>${per(s)}</b>${STG[s]}</div>`).join('')}</div>
+ <h2>Who's there when</h2><div class="cal"><table><thead><tr><th></th>${DAYS.map(d=>`<th class="${dayStage(d)==='core'?'core':''}">${d.getDate()}</th>`).join('')}</tr></thead><tbody>${c.map(x=>`<tr><td class="name">${esc(x.name)}</td>${DAYS.map(d=>`<td class="${inn(x,d)?'in':''}" style="${inn(x,d)&&dayStage(d)==='core'?'background:var(--mag)':''}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="small muted">Pink: the Core Celebration, April 1–5.</p>
+ <h2 style="margin-top:28px">Flight buddies</h2>${buddies.length?`<div class="grid">${buddies.map(([k,n])=>`<div class="card"><h3>${esc(k)}</h3><p style="margin:0">${n.map(esc).join(', ')}</p></div>`).join('')}</div>`:'<p class="muted">No shared flights yet. Add yours in step 2 of the RSVP.</p>'}
+ <h2 style="margin-top:28px">The explorers</h2><div class="who">${c.map(x=>`<div class="card"><div class="row" style="margin-bottom:8px">${avatar(x.photo,x.name)}<h3 style="margin:0">${esc(x.name)}</h3></div><div class="st" style="color:${x.status==='yes'?'var(--tea)':'var(--soft)'}">${status(x)}</div><p class="small" style="margin:.4em 0">${fmtD(x.arrive)} → ${fmtD(x.depart)}<br>${(x.stages||[]).map(s=>STG[s]).join(' · ')}</p>${x.booked&&x.out?.flight?`<p class="small" style="margin:0">Out: ${esc(x.out.airline)} ${esc(x.out.flight)} from ${esc(x.out.from)}, ${fmtD(x.out.dep)} ${fmtT(x.out.dep)}<br>${x.ret?.flight?`Back: ${esc(x.ret.airline)} ${esc(x.ret.flight)}, ${fmtD(x.ret.dep)} ${fmtT(x.ret.dep)}`:''}</p>`:''}${x.song?`<p class="song">♪ ${esc(x.song)}</p>`:''}${x.buddy?'<p class="small muted" style="margin:.4em 0 0">Happy to travel together</p>':''}</div>`).join('')}</div>
+ ${c.some(x=>x.song)?`<h2 style="margin-top:28px">The crew's travel songs</h2><p>Every explorer's pick, headed for the "Road Trip in Pérou" playlist.</p><ol>${c.filter(x=>x.song).map(x=>`<li><b>${esc(x.song)}</b> · ${esc(x.name)}</li>`).join('')}</ol>`:''}`;
+}
+
+// ---------- BASE CAMP ----------
+function renderCamp(){
+ const el=$('campb');
+ if(!unlocked())return gate(el,renderCamp);
+ if(!db){el.innerHTML='<div class="note">Base Camp opens very soon.</div>';return}
+ const focus=document.activeElement?.id;const draft={};el.querySelectorAll('textarea,input').forEach(i=>{if(i.id)draft[i.id]=i.value});
+ const ps=posts.slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.t||0)-(a.t||0));
+ const when=t=>t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+ el.innerHTML=`<form id="pf"><div class="two"><label>Your name<input id="p-name"></label></div><label>Your question, idea or tip<textarea id="p-msg"></textarea></label><div class="row"><button class="btn">Post to Base Camp</button><span id="pm" role="status"></span></div></form>
+ <div style="margin-top:28px">${ps.map(p=>{const rs=replies.filter(r=>r.post===p.id).sort((a,b)=>(a.t||0)-(b.t||0));return `<div class="post ${p.pinned?'pin':''}"><div class="meta">${p.pinned?'<span class="tag">Pinned</span> ':''}${p.answered?'<span class="tag prov">Answered</span> ':''}<b>${esc(p.name)}</b> · ${when(p.t)}</div><p style="margin:0;white-space:pre-wrap">${esc(p.msg)}</p>${rs.map(r=>`<div class="reply ${r.maya?'maya':''}"><div class="meta">${r.maya?'<b style="color:var(--mag)">From Maya</b>':'<b>'+esc(r.name)+'</b>'} · ${when(r.t)}</div><div style="white-space:pre-wrap">${esc(r.msg)}</div></div>`).join('')}
+ <div class="row" style="margin-top:8px"><input id="rp-${p.id}" placeholder="Reply…" style="flex:1 1 200px"><button class="lnk" data-r="${p.id}">Reply</button>${isOwner?`<button class="lnk" data-pin="${p.id}">${p.pinned?'Unpin':'Pin'}</button><button class="lnk" data-ans="${p.id}">${p.answered?'Reopen':'Mark answered'}</button>`:''}</div></div>`}).join('')||'<p class="muted">No posts yet. Ask the first question!</p>'}</div>`;
+ Object.entries(draft).forEach(([k,v])=>{if($(k))$(k).value=v});if(focus&&$(focus))$(focus).focus();
+ if(!$('p-name').value)$('p-name').value=store.get('peru30-name')||(isOwner?'Maya':'');
+ $('pf').onsubmit=async e=>{e.preventDefault();const n=$('p-name').value.trim(),m=$('p-msg').value.trim();if(!n||!m){$('pm').textContent='Add your name and a message.';return}store.set('peru30-name',n);$('pm').textContent='Posting…';try{await db.collection('posts').add({name:n,msg:m,t:Date.now(),pinned:false,answered:false,maya:isOwner});$('p-msg').value='';$('pm').textContent=''}catch(x){$('pm').textContent='Couldn\'t post right now. Your access may not allow posting yet.'}};
+ el.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r){const i=$('rp-'+b.dataset.r),m=i.value.trim();if(!m)return;const n=isOwner?'Maya':($('p-name').value.trim()||store.get('peru30-name')||'An explorer');try{await db.collection('replies').add({post:b.dataset.r,name:n,msg:m,t:Date.now(),maya:isOwner});i.value=''}catch(x){}}
+  if(b.dataset.pin){const p=posts.find(x=>x.id===b.dataset.pin);await db.doc('posts/'+p.id).update({pinned:!p.pinned}).catch(()=>{})}
+  if(b.dataset.ans){const p=posts.find(x=>x.id===b.dataset.ans);await db.doc('posts/'+p.id).update({answered:!p.answered}).catch(()=>{})}};
+}
+
+// ---------- playlist ----------
+if(SPOTIFY_URL)$('spot').innerHTML=`<a class="btn sun" href="${SPOTIFY_URL}" target="_blank" rel="noopener">Open the playlist on Spotify</a>`;
+
+route();boot();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f1 input,#f1 textarea,#f1 select,#f2 input,#f2 textarea,#f2 select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
