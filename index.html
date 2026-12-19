@@ -306,7 +306,7 @@ footer{background:var(--ind);color:#ffe2da}
   <p id="spot"><span class="tag prov" style="color:#fff">Spotify link coming soon</span></p>
  </div></div>
  <div class="band sand"><div class="wrap">
-  <h2>A taste of what's waiting</h2>
+  <h2>Glimpses of Peru</h2>
   <div class="strip" id="strip"></div>
  </div></div>
 </section>
@@ -597,7 +597,7 @@ function tick(){
 tick();setInterval(tick,30000);
 
 // ---------- photo strip ----------
-const PH=[['l-5','La Rosa Náutica, Lima'],['maya-monkeys','Maya and friends at Isla de los Monos'],['huacachina','Sunset over the Huacachina oasis'],['maya-boat-jorge','On the river with Jorge, our jungle guide'],['aguas-calientes','Breakfast under the peaks, Aguas Calientes'],['paracas-hacienda','The Pacific from La Hacienda, Paracas'],['ica-vines','Pisco vineyards at Viñas Queirolo, Ica'],['amazon-lake','Golden hour in the Amazon, near Iquitos'],['l-10','Bajada de Baños, Barranco'],['chauchilla','Pre-Inca mummies at Chauchilla, Nasca'],['rupa-rupa','Room with a view, Aguas Calientes'],['maya-tree','A giant of the Amazon'],['amazon-river','Swimming the Amazon river']];
+const PH=[['l-5','La Rosa Náutica, Lima'],['maya-monkeys','Maya and friends at Isla de los Monos'],['huacachina','Sunset over the Huacachina oasis'],['maya-boat-jorge','On the river with Jorge, our jungle guide'],['aguas-calientes','Breakfast under the peaks, Aguas Calientes'],['paracas-hacienda','The Pacific from La Hacienda, Paracas'],['ica-vines','Pisco vineyards at Viñas Queirolo, Ica'],['amazon-lake','Golden hour in the Amazon, near Iquitos'],['l-10','Bajada de Baños, Barranco'],['chauchilla','Pre-Inca mummies at Chauchilla, Nasca'],['rupa-rupa','Room with a view, Aguas Calientes'],['amazon-river','Swimming the Amazon river']];
 $('strip').innerHTML=PH.map(([f,c])=>`<figure><img loading="lazy" src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
 
 // ---------- itinerary ----------
