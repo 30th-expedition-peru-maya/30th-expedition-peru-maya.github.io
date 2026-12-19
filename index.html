@@ -181,6 +181,7 @@ legend{font-weight:700;padding:0 6px}
 :root[data-theme=dark] .ok{background:#163526;color:#d4f3e1}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{background:#163526;color:#d4f3e1}}
 .steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.ways2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:8px 0 12px}.wayb{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border:0;border-radius:14px;background:#fff3ec;color:#551020;box-shadow:inset 0 0 0 3px var(--c),inset 10px 0 0 var(--c);padding-left:24px;cursor:pointer;font:inherit}.wayb b{font:900 22px/1.05 'Londrina Solid',sans-serif;text-transform:uppercase;color:var(--c)}.wayb span{font-size:14px}.wayb[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:none}.wayb[aria-pressed=true] b{color:#fff}.wayp{background:#fff3ec;color:#551020;border-radius:14px;padding:18px 22px;border-left:10px solid var(--c);margin-bottom:18px}.wayp h3{color:var(--c);margin-top:0}
 /* crew */
 #ftab th{vertical-align:bottom}#ftab .up::after{content:' ▲'}#ftab .dn::after{content:' ▼'}#ftab th .lnk{padding:0;min-height:0;font:inherit;color:inherit;text-decoration:underline dotted;cursor:pointer}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:12px 0 22px}
@@ -226,7 +227,7 @@ footer{background:var(--ind);color:#ffe2da}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="sung" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe680"/><stop offset=".6" stop-color="#ffc21a"/><stop offset="1" stop-color="#f29b00"/></radialGradient></defs><symbol id="sun" viewBox="-50 -50 100 100"><g fill="#ffb300" stroke="#e08a00" stroke-width="1.5" stroke-linejoin="round"><path d="M0,-48 L7,-33 L-7,-33Z"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(45)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(90)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(135)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(180)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(225)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(270)"/><path d="M0,-48 L7,-33 L-7,-33Z" transform="rotate(315)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(22.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(67.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(112.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(157.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(202.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(247.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(292.5)"/><path d="M0,-41 L5,-32 L-5,-32Z" transform="rotate(337.5)"/></g><circle r="30" fill="url(#sung)" stroke="#e08a00" stroke-width="2"/><circle cx="-16" cy="7" r="5.5" fill="#ff7a59" opacity=".55"/><circle cx="16" cy="7" r="5.5" fill="#ff7a59" opacity=".55"/><g fill="none" stroke="#8a3b00" stroke-width="3.2" stroke-linecap="round"><path d="M-15,-5 q5,-6 10,0"/><path d="M5,-5 q5,-6 10,0"/><path d="M-11,9 q11,12 22,0"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sun" viewBox="-50 -50 100 100"><g fill="#e6a817" stroke="#8c4f00" stroke-width="1.6" stroke-linejoin="round"><path d="M-5.5,-30 L0,-48 L5.5,-30Z" transform="rotate(0)"/><path d="M-5.5,-30 L0,-48 L5.5,-30Z" transform="rotate(45)"/><path d="M-5.5,-30 L0,-48 L5.5,-30Z" transform="rotate(90)"/><path d="M-5.5,-30 L0,-48 L5.5,-30Z" transform="rotate(135)"/><path d="M-5.5,-30 L0,-48 L5.5,-30Z" transform="rotate(180)"/><path d="M-5.5,-30 L0,-48 L5.5,-30Z" transform="rotate(225)"/><path d="M-5.5,-30 L0,-48 L5.5,-30Z" transform="rotate(270)"/><path d="M-5.5,-30 L0,-48 L5.5,-30Z" transform="rotate(315)"/></g><g fill="none" stroke="#e6a817" stroke-width="3.8" stroke-linecap="round"><path d="M0,-30 C6,-34 -6,-39 0,-43" transform="rotate(22.5)"/><path d="M0,-30 C6,-34 -6,-39 0,-43" transform="rotate(67.5)"/><path d="M0,-30 C6,-34 -6,-39 0,-43" transform="rotate(112.5)"/><path d="M0,-30 C6,-34 -6,-39 0,-43" transform="rotate(157.5)"/><path d="M0,-30 C6,-34 -6,-39 0,-43" transform="rotate(202.5)"/><path d="M0,-30 C6,-34 -6,-39 0,-43" transform="rotate(247.5)"/><path d="M0,-30 C6,-34 -6,-39 0,-43" transform="rotate(292.5)"/><path d="M0,-30 C6,-34 -6,-39 0,-43" transform="rotate(337.5)"/></g><circle r="29" fill="#e6a817" stroke="#8c4f00" stroke-width="2"/><circle r="23" fill="none" stroke="#8c4f00" stroke-width="1.6" stroke-dasharray="3 2.6"/><path d="M-4,-14 H4 V-9 H9 V-4 H14 V4 H9 V9 H4 V14 H-4 V9 H-9 V4 H-14 V-4 H-9 V-9 H-4Z" fill="#8c4f00"/><circle r="3.4" fill="#e6a817"/></symbol></svg>
 <div id="lock" hidden>
  <img src="img/paracas.jpg" alt="">
  <form id="lockf">
@@ -334,12 +335,9 @@ footer{background:var(--ind);color:#ffe2da}
  </div></div>
  <div class="band"><div class="wrap">
   <h2>Pick your way in</h2>
-  <div class="grid ways">
-   <div class="card"><h3>Full expedition</h3><p><b>Fly out Fri March 26</b>, on AF500 with me and a few others if it works for you. You get every stage, from Lima to the extension, until April 9.</p></div>
-   <div class="card"><h3>Late arrival</h3><p><b>Land Sat 27 or Sun 28.</b> Totally fine, you just get less time in Lima. Join us on the South Coast on Monday 29 or in Lima before.</p></div>
-   <div class="card"><h3>Core Celebration only</h3><p><b>Be in Lima by Thu April 1</b> for the flight to Cusco together, or fly straight to Cusco that day. Leave from Lima from the evening of Mon April 5.</p></div>
-   <div class="card"><h3>Staying past the 9th</h3><p><b>Fly home from Sat April 10.</b> Some friends fly back on the 10th, others on the 11th. I'm with my family in Lima on the 9th and 10th and you're welcome to stay longer and explore on your own.</p></div>
-  </div>
+  <p class="muted" style="margin-top:-.4em">Tap an option to see how it works.</p>
+  <div class="ways2"><button type="button" class="wayb" style="--c:#b23a3f" aria-pressed="true" data-w="0"><b>Full expedition</b><span>March 26 → April 9</span></button><button type="button" class="wayb" style="--c:#c2185b" aria-pressed="false" data-w="1"><b>Late arrival</b><span>March 27 or 28 → April 9</span></button><button type="button" class="wayb" style="--c:#5b2a86" aria-pressed="false" data-w="2"><b>Core Celebration only</b><span>April 1 → 5</span></button><button type="button" class="wayb" style="--c:#d9731a" aria-pressed="false" data-w="3"><b>Leaving on the 9th or later</b><span>April 9 → 10 or more</span></button></div>
+  <div id="wayps"><div class="wayp" style="--c:#b23a3f" data-w="0" ><h3>Full expedition</h3><p style="margin:0"><b>Fly out Fri March 26</b>, on AF500 with me and a few others if it works for you. You get every stage, from Lima to the extension, until April 9.</p></div><div class="wayp" style="--c:#c2185b" data-w="1" hidden><h3>Late arrival</h3><p style="margin:0"><b>Land Sat 27 or Sun 28.</b> Totally fine, you just get less time in Lima. Join us on the South Coast on Monday 29 or in Lima before.</p></div><div class="wayp" style="--c:#5b2a86" data-w="2" hidden><h3>Core Celebration only</h3><p style="margin:0"><b>Be in Lima by Thu April 1</b> for the flight to Cusco together, or fly straight to Cusco that day. Leave from Lima from the evening of Mon April 5.</p></div><div class="wayp" style="--c:#d9731a" data-w="3" hidden><h3>Leaving on the 9th or later</h3><p style="margin:0"><b>We all head back to Lima on Fri April 9.</b> Fly home that evening or on the 10th. Or stay longer and explore Peru on your own.</p></div></div>
   <div class="note"><b>Domestic flights:</b> Lima → Cusco on Thu April 1 (arrive by evening) and back to Lima on Mon April 5 (evening). We'll share the exact flights to book once headcount is clearer. Watch Base Camp.</div>
   <a class="btn" href="#rsvp">Tell me your plan</a>
  </div></div>
@@ -630,9 +628,9 @@ const STAGES=[
   ['Option 2','Arequipa & Colca','The white-stone city and condors over the canyon.'],
   ['Option 3','Your idea','Another plan the group prefers.']],
   note:'Decided by headcount.'},
- {k:'fam',c:'#9c7f8a',when:'Apr 9 → 11',t:'Lima, the end',sub:'The trip together ends on the 9th.',days:[
-  ['Fri 9 Apr','Back in Lima','A last ceviche together. I stay with my family on the 9th and 10th.'],
-  ['Sat 10 Apr →','Flights home','Fly home from Saturday, or stay longer and explore on your own.']],
+ {k:'fam',c:'#9c7f8a',when:'Apr 9 → 10',t:'Lima, the end',sub:'Back to Lima together on the 9th.',days:[
+  ['Fri 9 Apr','Back in Lima','A last ceviche together. Fly home that evening if you need to.'],
+  ['Sat 10 Apr →','Flights home','Fly home on the 10th or stay longer and explore Peru on your own.']],
   note:''}];
 $('tl').innerHTML=STAGES.map(s=>`<article class="part ${s.k==='core'?'core':''}" style="--c:${s.c}"><div class="hd"><h2>${s.t}</h2><span class="dt">${s.when}</span>${s.k==='core'?'<span class="tag">Must-attend</span>':''}<span class="tag prov">Approximate</span></div><p class="muted" style="margin:0">${s.sub}</p><div class="dgrid">${s.days.map(([d,h,p])=>`<div class="day"><div class="d">${d}</div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>${s.note?`<p class="nt">✎ ${s.note}</p>`:''}</article>`).join('');
 // hand-drawn route map
@@ -869,6 +867,7 @@ function renderAdmin(){
  <div class="scroll"><table class="adm stack"><thead><tr><th>Name</th><th>Contact</th><th>Status</th><th>Dates</th><th>Stages</th><th>Extension</th><th>Diet</th><th>Flights</th><th>Song</th><th>Message</th><th></th></tr></thead><tbody>${all.sort((a,b)=>(b.updated||0)-(a.updated||0)).map(row).join('')||'<tr><td colspan="10">No answers yet.</td></tr>'}</tbody></table></div>`;
 }
 
+document.querySelector('.ways2').onclick=e=>{const b=e.target.closest('.wayb');if(!b)return;document.querySelectorAll('.wayb').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.wayp').forEach(x=>x.hidden=x.dataset.w!==b.dataset.w)};
 // ---------- CREW ----------
 let fSort='arr',fDir=1,fDay='';
 function renderCrew(){
