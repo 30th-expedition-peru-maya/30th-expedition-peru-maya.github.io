@@ -280,7 +280,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
 .mysum{background:#fff3ec;color:#551020;border-radius:18px;padding:20px 22px;margin-bottom:18px;border-top:6px solid var(--pc)}.sumdl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:14px 0 16px}.sumdl dt{font-weight:700}.sumdl dd{margin:0}@media(max-width:520px){.sumdl{grid-template-columns:1fr}.sumdl dd{margin-bottom:6px}}.okmsg{background:#e3f6ee;border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 12px}
 .locknote{background:#fff3ec;color:#551020;border-left:5px solid #f5c518;border-radius:10px;padding:10px 14px;font-size:15px;margin:14px 0}
 [hidden]{display:none!important}
-.glist{display:grid;gap:10px;margin-top:14px}.grow{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto minmax(0,1.6fr);gap:10px 14px;align-items:center;background:var(--ptl,#fff);border-radius:14px;padding:12px 14px;color:#551020}.grow .pill{display:inline-block;color:#fff;border-radius:99px;padding:1px 9px;font-weight:700;font-size:13px}.gt2{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-weight:700}.gt2 input{width:22px;height:22px;min-height:0;accent-color:#b23a3f}.grow select{max-width:180px;min-height:40px}.gwa{min-height:40px!important;padding:6px 12px!important;color:#fff!important}@media(max-width:760px){.grow{grid-template-columns:1fr 1fr}.grow .gn,.grow .row{grid-column:1/-1}}
+.glist{display:grid;gap:10px;margin-top:14px}.grow{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto minmax(0,1.6fr);gap:10px 14px;align-items:center;background:var(--ptl,#fff);border-radius:14px;padding:12px 14px;color:#551020}.grow.gsent{background:rgba(255,247,239,.45);box-shadow:none}.grow.gsent .gn b{font-weight:600}.gsep{margin:18px 0 0;font-size:18px}.grow .pill{display:inline-block;color:#fff;border-radius:99px;padding:1px 9px;font-weight:700;font-size:13px}.gt2{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-weight:700}.gt2 input{width:22px;height:22px;min-height:0;accent-color:#b23a3f}.grow select{max-width:180px;min-height:40px}.gwa{min-height:40px!important;padding:6px 14px!important;color:#fff!important;background:#1a8f4c!important;border:0!important}.grow button[data-del]{background:transparent;border:2px solid #b23a3f;color:#962a36;border-radius:99px;padding:4px 14px;font-weight:700}@media(max-width:760px){.grow{grid-template-columns:1fr 1fr}.grow .gn,.grow .row{grid-column:1/-1}}
 #p-guests{--pc:#5b2a86;--pt:#efe6f7;--ptl:#efe6f7}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -915,12 +915,12 @@ function renderGuests(){
  const rows=guests.map(g=>({g,r:gMatch(g)}));
  const n=k=>rows.filter(k).length;
  const F={'':['Everyone',()=>1],talk:['Talked, no link yet',x=>x.g.talked&&!x.g.sent],nosend:['Link not sent',x=>!x.g.sent],wait:['Link sent, no answer',x=>x.g.sent&&!x.r],ans:['Answered',x=>x.r]};
- const L=rows.filter(F[glF][1]);
+ const L=rows.filter(F[glF][1]).sort((x,y)=>(!!x.g.sent)-(!!y.g.sent));const firstSent=L.findIndex(x=>x.g.sent);
  const used=new Set(rows.map(x=>x.r&&x.r.id).filter(Boolean));
  const extra=all.filter(r=>!used.has(r.id));
  el.innerHTML=`<div class="kpis"><div><b>${guests.length}</b>On the list</div><div><b>${n(x=>x.g.talked)}</b>💬 Talked about it</div><div><b>${n(x=>x.g.sent)}</b>📨 Link sent</div><div><b>${n(x=>x.r)}</b>Answered</div><div><b>${n(x=>x.r&&x.r.status==='yes')}</b>Coming</div></div>
  <div class="chips" id="gl-f">${Object.entries(F).map(([k,[t]])=>`<button data-f="${k}" aria-pressed="${k===glF}">${t} (${n(F[k][1])})</button>`).join('')}</div>
- <div class="glist">${L.map(({g,r})=>`<div class="grow" data-id="${g.id}">
+ <div class="glist">${L.map(({g,r},i)=>`${i===firstSent&&i>0?'<h3 class="gsep">📨 Link already sent</h3>':''}<div class="grow${g.sent?' gsent':''}" data-id="${g.id}">
   <div class="gn"><b>${esc(g.n)}</b>${g.a?`<span class="small muted"> · ${esc(g.a)}</span>`:''}${r?`<div class="small"><span class="pill" style="background:${ANS[r.status]?.[1]||'#551020'}">${ANS[r.status]?.[0]||r.status}</span> ${esc(r.first)} ${esc(r.last||'')}</div>`:''}</div>
   <label class="gt2"><input type="checkbox" data-k="talked" ${g.talked?'checked':''}> 💬 Talked</label>
   <label class="gt2"><input type="checkbox" data-k="sent" ${g.sent?'checked':''}> 📨 Link sent${g.sent?`<span class="small muted"> ${fmtD(g.sent)}</span>`:''}</label>
