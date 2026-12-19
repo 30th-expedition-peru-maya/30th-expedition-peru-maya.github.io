@@ -632,6 +632,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
      <label class="opt"><input type="checkbox" id="cs-core">Core Celebration (Cusco, Sacred Valley, Machu Picchu) · Apr 1–5</label>
      <label class="opt"><input type="checkbox" id="cs-ext">Extension (Amazon or Arequipa) · Apr 5–9</label></fieldset>
     <label>Extension vote<select id="r-ext"><option value="none">No preference</option><option value="amazon">Amazon</option><option value="arequipa">Arequipa &amp; Colca</option><option value="other">Something else</option></select></label>
+    <label id="r-exto-l" hidden>Which extension would you like? *<input id="r-exto" placeholder="e.g. Lake Titicaca, Huaraz, Máncora…" maxlength="80"></label>
    <label>Food allergies or diet<input id="r-diet"></label>
    <label class="opt"><input type="checkbox" id="buddy" checked>I'm happy to travel with others on the same flight</label>
    <div class="row"><button class="btn" id="s2">Save my flights</button><span id="m2" role="status"></span></div>
@@ -908,6 +909,8 @@ let db=null,user=null,me=null,isOwner=false,canWrite=null,crew=[],posts=[],repli
 const FMT={trip:'Entire trip',core:'Just Cusco',limacusco:'Lima, coast & Cusco',cuscoext:'Cusco + extension',unsure:'Not sure yet'};
 const STG={lima:'Lima',coast:'South Coast',core:'Core',ext:'Extension'};
 const FST={trip:['lima','coast','core','ext'],core:['core'],limacusco:['lima','coast','core'],cuscoext:['core','ext']};
+function extUI(){const o=$('r-ext').value==='other';$('r-exto-l').hidden=!o;$('r-exto').required=o}
+$('r-ext').addEventListener('change',()=>{extUI();if(!$('r-exto-l').hidden)$('r-exto').focus()});
 const csel=()=>Object.keys(STG).filter(k=>$('cs-'+k).checked);
 function cfill(list){Object.keys(STG).forEach(k=>$('cs-'+k).checked=(list||[]).includes(k))}
 function cprefill(){if(csel().length)return;const f=document.querySelector('input[name=fm]:checked')?.value;if(FST[f])cfill(FST[f])}
@@ -951,7 +954,7 @@ function fillMine(){
  if(!filled){filled=true;
  const set=(i,v)=>{if(v!=null&&$(i))$(i).value=v};
  const nm=(m.name||'').split(' ');set('r-first',m.first??nm[0]);set('r-last',m.last??nm.slice(1).join(' '));set('r-email',m.email??m.contact);
- set('r-song',m.song);if(imgSrc(m.photo)){photoId=m.photo;showAva()}set('r-ext',m.ext);set('r-diet',m.diet);set('r-msg',m.message);
+ set('r-song',m.song);if(imgSrc(m.photo)){photoId=m.photo;showAva()}set('r-ext',m.ext);set('r-exto',m.extOther);extUI();set('r-diet',m.diet);set('r-msg',m.message);
  if(m.status)$('st-'+m.status).checked=true;if(m.format&&$('fm-'+m.format))$('fm-'+m.format).checked=true;if(m.ain)$('r-ain').value=m.ain;if(m.confirmed&&m.stages)cfill(m.stages);if(m.aout)$('r-aout').value=m.aout;yesMode();
  const o=m.out||{},b=m.ret||{};set('o-no',o.flight);set('o-from',o.from);set('o-dep',o.dep);set('o-arr',o.arr);set('b-no',b.flight);set('b-dep',b.dep);set('d-legs',m.domestic);
  if(m.buddy!=null)$('buddy').checked=m.buddy;
@@ -967,7 +970,7 @@ function gather(){
  const booked=st==='yes'&&!!(out.flight&&out.arr&&ret.flight&&ret.dep);
  const arrive=booked?out.arr.slice(0,10):'',depart=booked?ret.dep.slice(0,10):'';
  return{first,last,name:(first+' '+last).trim(),email:$('r-email').value.trim(),contact:$('r-email').value.trim(),status:st,message:$('r-msg').value.trim(),
-  song:st!=='no'?$('r-song').value.trim():'',format:st!=='no'?(document.querySelector('input[name=fm]:checked')?.value||''):'',ain:st!=='no'?$('r-ain').value:'',aout:st!=='no'?$('r-aout').value:'',photo:st!=='no'?(photoId||''):'',ext:$('r-ext').value,diet:$('r-diet').value.trim(),
+  song:st!=='no'?$('r-song').value.trim():'',format:st!=='no'?(document.querySelector('input[name=fm]:checked')?.value||''):'',ain:st!=='no'?$('r-ain').value:'',aout:st!=='no'?$('r-aout').value:'',photo:st!=='no'?(photoId||''):'',ext:$('r-ext').value,extOther:$('r-ext').value==='other'?$('r-exto').value.trim():'',diet:$('r-diet').value.trim(),
   booked,arrive,depart,stages:(booked&&csel().length)?csel():booked?stagesFrom(arrive,depart):(st==='yes'?['core']:[]),confirmed:booked&&csel().length>0,out:st==='yes'?out:{},ret:st==='yes'?ret:{},domestic:st==='yes'?$('d-legs').value.trim():'',buddy:$('buddy').checked}
 }
 async function save(msgEl){
@@ -1009,7 +1012,7 @@ function renderAdmin(){
   b.textContent='Deleting…';try{await db.doc('crew/'+b.dataset.del).delete();await db.doc('rsvp/'+b.dataset.del).delete()}catch(x){b.textContent='Could not delete'}};
  const cnt=s=>all.filter(r=>r.status!=='no'&&(r.stages||[]).includes(s)).length;
  const by=s=>all.filter(r=>r.status===s);
- const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.format?' · '+FMT[r.format]:''}${r.booked?' · booked':''}</td><td>${r.arrive?fmtD(r.arrive)+' → '+fmtD(r.depart):(r.ain||r.aout?'~'+(r.ain||'?')+' → ~'+(r.aout||'?'):'')}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)} ${esc(r.ret?.flight)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td><td><button class="lnk" data-del="${esc(r.id)}">Delete</button></td></tr>`;
+ const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.format?' · '+FMT[r.format]:''}${r.booked?' · booked':''}</td><td>${r.arrive?fmtD(r.arrive)+' → '+fmtD(r.depart):(r.ain||r.aout?'~'+(r.ain||'?')+' → ~'+(r.aout||'?'):'')}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}${r.extOther?': '+esc(r.extOther):''}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)} ${esc(r.ret?.flight)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td><td><button class="lnk" data-del="${esc(r.id)}">Delete</button></td></tr>`;
  $('admin').innerHTML=`<h2>Maya's admin view</h2><p class="small muted">Only you see this.</p><div class="kpis"><div><b>${by('yes').length}</b>Yes</div><div><b>${by('maybe').length}</b>Maybe</div><div><b>${by('no').length}</b>Sadly no</div><div><b>${all.filter(r=>r.booked).length}</b>Booked</div>${Object.keys(FMT).map(k=>`<div><b>${all.filter(r=>r.status!=='no'&&r.format===k).length}</b>${FMT[k]}</div>`).join('')}${Object.keys(STG).map(s=>`<div><b>${cnt(s)}</b>${STG[s]}</div>`).join('')}</div>
  <p><b>Still maybe:</b> ${by('maybe').map(r=>esc(r.name)).join(', ')||'nobody'}</p>
  <div class="scroll"><table class="adm stack"><thead><tr><th>Name</th><th>Contact</th><th>Status</th><th>Dates</th><th>Stages</th><th>Extension</th><th>Diet</th><th>Flights</th><th>Song</th><th>Message</th><th></th></tr></thead><tbody>${all.sort((a,b)=>(b.updated||0)-(a.updated||0)).map(row).join('')||'<tr><td colspan="10">No answers yet.</td></tr>'}</tbody></table></div>`;
