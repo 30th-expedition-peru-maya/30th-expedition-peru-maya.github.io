@@ -485,48 +485,45 @@ footer{background:var(--ind);color:#ffe2da}
 <section class="page" id="p-rsvp">
  <div class="band mag"><div class="wrap">
   <h1>Join the expedition</h1>
-  <p>Two steps. Answer now, then come back once your ticket is booked. Your answers load again here, so you never fill everything twice.</p>
+  <p>Just tell me if you're coming: it takes one minute. If it's a yes, come back to this page once your flights are booked to add them. Your answers load again here.</p>
   <p><b>Please answer by January 15, 2027, and book your flight as soon as you can.</b> <span class="small">Machu Picchu tickets and Easter buses go early.</span></p>
  </div></div>
  <div class="band"><div class="wrap">
   <div id="rsvp-off" class="note">Answers can't be saved from this view yet. <span id="rsvp-alt"></span></div>
-  <div class="steps seg" role="tablist"><button id="t1" aria-pressed="true">1. RSVP</button><button id="t2" aria-pressed="false">2. I've booked my ticket</button></div>
+  <div class="steps seg" role="tablist" id="tabs" hidden><button id="t1" aria-pressed="true">1. My RSVP</button><button id="t2" aria-pressed="false">2. My flights ✈️</button></div>
   <form id="f1" autocomplete="on">
-   <div class="two"><label>Your name<input id="r-name" required autocomplete="name"></label>
-   <label>Email or phone <span class="small muted">(only Maya sees this)</span><input id="r-contact" required></label></div>
-   <fieldset><legend>Are you coming?</legend>
-    <label class="opt"><input type="radio" name="st" id="st-yes" value="yes" required>Yes, I'm in!</label>
-    <label class="opt"><input type="radio" name="st" id="st-maybe" value="maybe">Maybe, to be confirmed</label>
-    <label class="opt"><input type="radio" name="st" id="st-no" value="no">Sadly no, I have other commitments</label></fieldset>
-   <div class="two"><label>Arrival in Peru<input type="date" id="r-arr" min="2027-03-20" max="2027-04-20" value="2027-03-26"></label>
-   <label>Departure from Peru<input type="date" id="r-dep" min="2027-03-20" max="2027-04-30" value="2027-04-10"></label></div>
-   <fieldset><legend>Stages you'll join</legend>
-    <label class="opt"><input type="checkbox" id="sg-lima" value="lima">Lima · Mar 26–29</label>
-    <label class="opt"><input type="checkbox" id="sg-coast" value="coast">South Coast · Mar 29–Apr 1</label>
-    <label class="opt"><input type="checkbox" id="sg-core" value="core" checked>Core Celebration · Apr 1–5</label>
-    <label class="opt"><input type="checkbox" id="sg-ext" value="ext">Extension · Apr 5–9</label></fieldset>
-   <label>Extension preference<select id="r-ext"><option value="none">No preference</option><option value="amazon">Amazon</option><option value="arequipa">Arequipa &amp; Colca</option><option value="other">Something else</option></select></label>
-   <label>Dietary needs or allergies<input id="r-diet"></label>
-   <label>Your favourite travel song <span class="small muted">(it goes in the playlist!)</span><input id="r-song" placeholder="Song – Artist"></label>
-   <div><b>A profile photo</b> <span class="small muted">(optional, shown on The Crew)</span>
-    <div class="row" style="margin-top:8px"><span id="r-ava"></span><label class="btn alt" style="font-size:15px;min-height:44px;cursor:pointer">Choose a photo<input type="file" id="r-photo" accept="image/*" hidden></label><span id="r-pm" class="small" role="status"></span></div></div>
-   <label>A message for Maya<textarea id="r-msg"></textarea></label>
+   <p class="small muted" style="margin-top:0">* required</p>
+   <div class="two"><label>First name *<input id="r-first" required autocomplete="given-name"></label>
+   <label>Last name *<input id="r-last" required autocomplete="family-name"></label></div>
+   <label>Email * <span class="small muted">(only Maya sees it)</span><input id="r-email" type="email" required autocomplete="email"></label>
+   <fieldset><legend>Are you coming? *</legend>
+    <label class="opt"><input type="radio" name="st" id="st-yes" value="yes" required>Yes, I'm in! 🎉</label>
+    <label class="opt"><input type="radio" name="st" id="st-maybe" value="maybe">Maybe, not sure yet</label>
+    <label class="opt"><input type="radio" name="st" id="st-no" value="no">Sadly no</label></fieldset>
+   <div id="yesx" hidden>
+    <p class="small muted" style="margin:.2em 0 .6em">Optional, just for fun:</p>
+    <div><b>A profile photo</b> <span class="small muted">(shown on The Crew)</span>
+     <div class="row" style="margin-top:8px"><span id="r-ava"></span><label class="btn alt" style="font-size:15px;min-height:44px;cursor:pointer">Choose a photo<input type="file" id="r-photo" accept="image/*" hidden></label><span id="r-pm" class="small" role="status"></span></div></div>
+    <label>Your favourite travel song <span class="small muted">(it goes in the playlist!)</span><input id="r-song" placeholder="Song – Artist"></label>
+   </div>
+   <label>A message for Maya <span class="small muted">(optional)</span><textarea id="r-msg" rows="2"></textarea></label>
    <div class="row"><button class="btn" id="s1">Send my RSVP</button><span id="m1" role="status"></span></div>
   </form>
   <div id="lock2"></div>
   <form id="f2" hidden>
-   <fieldset><legend>Ticket status</legend>
-    <label class="opt"><input type="radio" name="tk" id="tk-no" value="no" checked>Not booked yet</label>
-    <label class="opt"><input type="radio" name="tk" id="tk-yes" value="yes">Booked!</label></fieldset>
-   <fieldset><legend>Outbound to Lima</legend><div class="two">
-    <label>Airline<input id="o-air" placeholder="Air France"></label><label>Flight number<input id="o-no" placeholder="AF500"></label>
-    <label>Departure city<input id="o-from" placeholder="Paris"></label><label>Departure date &amp; time<input type="datetime-local" id="o-dep"></label>
-    <label>Arrival in Lima<input type="datetime-local" id="o-arr"></label></div></fieldset>
-   <fieldset><legend>Return</legend><div class="two">
-    <label>Airline<input id="b-air"></label><label>Flight number<input id="b-no"></label>
-    <label>Departure date &amp; time<input type="datetime-local" id="b-dep"></label></div></fieldset>
-   <label>Domestic legs booked <span class="small muted">(e.g. LA2023 Lima → Cusco, Apr 1, 14:05)</span><textarea id="d-legs"></textarea></label>
-   <label class="opt"><input type="checkbox" id="buddy" checked>I'm open to traveling with others on the same flight</label>
+   <p style="margin-top:0">Booked your flights? Add them here so we can plan pick-ups and find flight buddies. <span class="small muted">* required</span></p>
+   <fieldset><legend>Flight to Lima</legend><div class="two">
+    <label>Flight number *<input id="o-no" placeholder="AF500" required></label>
+    <label>Leaving from<input id="o-from" placeholder="Paris"></label>
+    <label>Departure date &amp; time *<input type="datetime-local" id="o-dep" required></label>
+    <label>Arrival in Lima, date &amp; time *<input type="datetime-local" id="o-arr" required></label></div></fieldset>
+   <fieldset><legend>Flight home</legend><div class="two">
+    <label>Flight number *<input id="b-no" placeholder="AF501" required></label>
+    <label>Departure date &amp; time *<input type="datetime-local" id="b-dep" required></label></div></fieldset>
+   <label>Flights inside Peru, if booked <span class="small muted">(e.g. LA2023 Lima → Cusco, Apr 1, 14:05)</span><textarea id="d-legs" rows="2"></textarea></label>
+   <label>Extension vote<select id="r-ext"><option value="none">No preference</option><option value="amazon">Amazon</option><option value="arequipa">Arequipa &amp; Colca</option><option value="other">Something else</option></select></label>
+   <label>Food allergies or diet<input id="r-diet"></label>
+   <label class="opt"><input type="checkbox" id="buddy" checked>I'm happy to travel with others on the same flight</label>
    <div class="row"><button class="btn" id="s2">Save my flights</button><span id="m2" role="status"></span></div>
   </form>
   <div id="wa" class="wa" hidden>
@@ -780,7 +777,7 @@ const imgSrc=v=>okId(v)?'/_blob/'+v:(typeof v==='string'&&v.length<300000&&/^dat
 const avatar=(id,name)=>imgSrc(id)?`<img class="ava" src="${imgSrc(id)}" alt="${esc(name)}">`:`<span class="ava none">${esc((name||'?').trim()[0]||'?')}</span>`;
 let assets=null,photoId=null;
 function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85);URL.revokeObjectURL(img.src)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
-function showAva(){$('r-ava').innerHTML=photoId?avatar(photoId,$('r-name').value):''}
+function showAva(){$('r-ava').innerHTML=photoId?avatar(photoId,$('r-first').value):''}
 $('r-photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!assets){$('r-pm').textContent='Photos can\'t be added from this view.';return}
  $('r-pm').textContent='Uploading…';try{const b=await shrink(f);const r=await assets.upload(b,{type:'image/jpeg'});photoId=r.id;showAva();$('r-pm').textContent='Looking good! It saves with your RSVP.'}catch(x){$('r-pm').textContent=x?.code==='unsupported_type'?x.message:'Couldn\'t upload this photo. Try another one.'}};
 let db=null,user=null,me=null,isOwner=false,canWrite=null,crew=[],posts=[],replies=[],mine=null,all=[];
@@ -807,7 +804,10 @@ const cur=()=>location.hash.slice(1)||'home';
 
 // ---------- RSVP ----------
 let tab=1;
-function setTab(n){tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('f1').hidden=n!==1;$('f2').hidden=n!==2;$('lock2').innerHTML='';if(n===2&&!unlocked()){$('f2').hidden=true;gate($('lock2'),()=>setTab(2))}}
+function yesMode(){const y=$('st-yes').checked;$('yesx').hidden=!y}
+document.querySelectorAll('input[name=st]').forEach(x=>x.addEventListener('change',yesMode));
+function canFlights(){return mine&&mine.status==='yes'}
+function setTab(n){if(n===2&&!canFlights())n=1;$('tabs').hidden=!canFlights();tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('f1').hidden=n!==1;$('f2').hidden=n!==2;$('lock2').innerHTML='';if(n===2&&!unlocked()){$('f2').hidden=true;gate($('lock2'),()=>setTab(2))}}
 $('t1').onclick=()=>setTab(1);$('t2').onclick=()=>setTab(2);
 function renderRsvp(){
  const ok=db&&me&&canWrite!==false;
@@ -818,34 +818,40 @@ function renderRsvp(){
 }
 let filled=false;
 function fillMine(){
- if(!mine||filled)return;filled=true;const m=mine;
+ if(!mine)return;const m=mine;
+ if(!filled){filled=true;
  const set=(i,v)=>{if(v!=null&&$(i))$(i).value=v};
- set('r-name',m.name);set('r-song',m.song);if(imgSrc(m.photo)){photoId=m.photo;showAva()}set('r-contact',m.contact);set('r-arr',m.arrive);set('r-dep',m.depart);set('r-ext',m.ext);set('r-diet',m.diet);set('r-msg',m.message);
- if(m.status)$('st-'+m.status).checked=true;
- ['lima','coast','core','ext'].forEach(k=>$('sg-'+k).checked=(m.stages||[]).includes(k));
- $(m.booked?'tk-yes':'tk-no').checked=true;
- const o=m.out||{},b=m.ret||{};set('o-air',o.airline);set('o-no',o.flight);set('o-from',o.from);set('o-dep',o.dep);set('o-arr',o.arr);set('b-air',b.airline);set('b-no',b.flight);set('b-dep',b.dep);set('d-legs',m.domestic);
+ const nm=(m.name||'').split(' ');set('r-first',m.first??nm[0]);set('r-last',m.last??nm.slice(1).join(' '));set('r-email',m.email??m.contact);
+ set('r-song',m.song);if(imgSrc(m.photo)){photoId=m.photo;showAva()}set('r-ext',m.ext);set('r-diet',m.diet);set('r-msg',m.message);
+ if(m.status)$('st-'+m.status).checked=true;yesMode();
+ const o=m.out||{},b=m.ret||{};set('o-no',o.flight);set('o-from',o.from);set('o-dep',o.dep);set('o-arr',o.arr);set('b-no',b.flight);set('b-dep',b.dep);set('d-legs',m.domestic);
  if(m.buddy!=null)$('buddy').checked=m.buddy;
- $('m1').textContent='Welcome back! Your answers are loaded.';
- if(m.status&&m.status!=='no')$('wa').hidden=false;
+ $('m1').textContent='Welcome back! Your answers are loaded.';}
+ $('tabs').hidden=!canFlights();
+ if(m.status==='yes')$('wa').hidden=false;
 }
+function stagesFrom(a,d){const n=x=>x?Number(x.slice(0,10).replace(/-/g,'')):0,A=n(a),D=n(d);if(!A||!D)return[];const st=[];
+ if(A<=20270329)st.push('lima');if(A<=20270331&&D>=20270331)st.push('coast');if(A<=20270402&&D>=20270405)st.push('core');if(D>=20270408)st.push('ext');return st}
 function gather(){
- const st=document.querySelector('input[name=st]:checked')?.value||'';
- return{name:$('r-name').value.trim(),contact:$('r-contact').value.trim(),status:st,arrive:$('r-arr').value,depart:$('r-dep').value,
-  stages:['lima','coast','core','ext'].filter(k=>$('sg-'+k).checked),ext:$('r-ext').value,diet:$('r-diet').value.trim(),message:$('r-msg').value.trim(),song:$('r-song').value.trim(),photo:photoId||'',
-  booked:$('tk-yes').checked,out:{airline:$('o-air').value.trim(),flight:$('o-no').value.trim().toUpperCase(),from:$('o-from').value.trim(),dep:$('o-dep').value,arr:$('o-arr').value},
-  ret:{airline:$('b-air').value.trim(),flight:$('b-no').value.trim().toUpperCase(),dep:$('b-dep').value},domestic:$('d-legs').value.trim(),buddy:$('buddy').checked}
+ const st=document.querySelector('input[name=st]:checked')?.value||'';const first=$('r-first').value.trim(),last=$('r-last').value.trim();
+ const out={flight:$('o-no').value.trim().toUpperCase(),from:$('o-from').value.trim(),dep:$('o-dep').value,arr:$('o-arr').value},ret={flight:$('b-no').value.trim().toUpperCase(),dep:$('b-dep').value};
+ const booked=st==='yes'&&!!(out.flight&&out.arr&&ret.flight&&ret.dep);
+ const arrive=booked?out.arr.slice(0,10):'',depart=booked?ret.dep.slice(0,10):'';
+ return{first,last,name:(first+' '+last).trim(),email:$('r-email').value.trim(),contact:$('r-email').value.trim(),status:st,message:$('r-msg').value.trim(),
+  song:st==='yes'?$('r-song').value.trim():'',photo:st==='yes'?(photoId||''):'',ext:$('r-ext').value,diet:$('r-diet').value.trim(),
+  booked,arrive,depart,stages:booked?stagesFrom(arrive,depart):(st==='yes'?['core']:[]),out:st==='yes'?out:{},ret:st==='yes'?ret:{},domestic:st==='yes'?$('d-legs').value.trim():'',buddy:$('buddy').checked}
 }
 async function save(msgEl){
  const r=gather();
- if(!r.name||!r.status){$(msgEl).textContent='Please add your name and whether you\'re coming.';setTab(1);return}
+ if(!r.first||!r.last||!r.email||!r.status){$(msgEl).textContent='Please fill in the fields marked *.';setTab(1);return}
+ if(msgEl==='m2'&&!r.booked){$(msgEl).textContent='Please fill in the flight fields marked *.';return}
  r.updated=Date.now();$(msgEl).textContent='Saving…';
  try{
   await db.doc('rsvp/'+me).set(r);
   if(r.status==='no')await db.doc('crew/'+me).delete();
-  else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,name:r.name,status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated});
-  $(msgEl).textContent=r.status==='no'?'Thank you for letting Maya know. You\'ll be missed!':'Saved! Welcome to the expedition. Now join the WhatsApp group below.';
-  $('wa').hidden=r.status==='no';notifyMaya('rsvp',r);if(r.status!=='no')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
+  else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated});
+  $(msgEl).textContent=msgEl==='m2'?'Flights saved, thank you! ✈️':r.status==='no'?'Thank you for letting me know. You\'ll be missed!':r.status==='maybe'?'Got it! Come back and update your answer whenever you know.':'You\'re in! 🎉 Join the WhatsApp group below, and come back here once your flights are booked to add them (tab 2, My flights).';
+  $('wa').hidden=r.status!=='yes';$('tabs').hidden=r.status!=='yes';notifyMaya('rsvp',r);if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$(msgEl).textContent='Couldn\'t save just now. Please try again in a moment.'}
 }
 $('f1').onsubmit=e=>{e.preventDefault();save('m1')};
@@ -853,12 +859,15 @@ $('f2').onsubmit=e=>{e.preventDefault();save('m2')};
 
 function renderAdmin(){
  if(!isOwner)return;
+ $('admin').onclick=async e=>{const b=e.target.closest('button[data-del]');if(!b)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return}
+  b.textContent='Deleting…';try{await db.doc('crew/'+b.dataset.del).delete();await db.doc('rsvp/'+b.dataset.del).delete()}catch(x){b.textContent='Could not delete'}};
  const cnt=s=>all.filter(r=>r.status!=='no'&&(r.stages||[]).includes(s)).length;
  const by=s=>all.filter(r=>r.status===s);
- const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.booked?' · booked':''}</td><td>${fmtD(r.arrive)} → ${fmtD(r.depart)}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)} ${esc(r.ret?.flight)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td></tr>`;
+ const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.booked?' · booked':''}</td><td>${fmtD(r.arrive)} → ${fmtD(r.depart)}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)} ${esc(r.ret?.flight)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td><td><button class="lnk" data-del="${esc(r.id)}">Delete</button></td></tr>`;
  $('admin').innerHTML=`<h2>Maya's admin view</h2><p class="small muted">Only you see this.</p><div class="kpis"><div><b>${by('yes').length}</b>Yes</div><div><b>${by('maybe').length}</b>Maybe</div><div><b>${by('no').length}</b>Sadly no</div><div><b>${all.filter(r=>r.booked).length}</b>Booked</div>${Object.keys(STG).map(s=>`<div><b>${cnt(s)}</b>${STG[s]}</div>`).join('')}</div>
  <p><b>Still maybe:</b> ${by('maybe').map(r=>esc(r.name)).join(', ')||'nobody'}</p>
- <div class="scroll"><table class="adm stack"><thead><tr><th>Name</th><th>Contact</th><th>Status</th><th>Dates</th><th>Stages</th><th>Extension</th><th>Diet</th><th>Flights</th><th>Song</th><th>Message</th></tr></thead><tbody>${all.sort((a,b)=>(b.updated||0)-(a.updated||0)).map(row).join('')||'<tr><td colspan="10">No answers yet.</td></tr>'}</tbody></table></div>`;
+ <div class="scroll"><table class="adm stack"><thead><tr><th>Name</th><th>Contact</th><th>Status</th><th>Dates</th><th>Stages</th><th>Extension</th><th>Diet</th><th>Flights</th><th>Song</th><th>Message</th><th></th></tr></thead><tbody>${all.sort((a,b)=>(b.updated||0)-(a.updated||0)).map(row).join('')||'<tr><td colspan="10">No answers yet.</td></tr>'}</tbody></table></div>`;
 }
 
 // ---------- CREW ----------
