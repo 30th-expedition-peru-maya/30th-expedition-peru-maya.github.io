@@ -664,10 +664,10 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
 </main>
 
 <div class="awayu"></div>
-<button id="maiab" class="maiab" hidden aria-expanded="false" aria-controls="maia"><svg class="sunico" aria-hidden="true"><use href="#sun"/></svg> Ask Maia</button>
-<section id="maia" class="maia" hidden aria-label="Ask Maia, the trip assistant">
- <div class="mh"><div><svg class="sunico" aria-hidden="true"><use href="#sun"/></svg> <b>Maia</b><span>Ask me anything about the trip</span></div><button id="maiax" class="lnk" aria-label="Close">✕</button></div>
- <div id="maial" class="ml" aria-live="polite"><div class="mm bot">Hola! I'm Maia, the trip assistant. I only answer with what Maya wrote on this site. If I don't know, I'll pass your question on to her.</div></div>
+<button id="maiab" class="maiab" hidden aria-expanded="false" aria-controls="maia"><svg class="sunico" aria-hidden="true"><use href="#sun"/></svg> Ask Ma-IA</button>
+<section id="maia" class="maia" hidden aria-label="Ask Ma-IA, the trip assistant">
+ <div class="mh"><div><svg class="sunico" aria-hidden="true"><use href="#sun"/></svg> <b>Ma-IA</b><span>Ask me anything about the trip</span></div><button id="maiax" class="lnk" aria-label="Close">✕</button></div>
+ <div id="maial" class="ml" aria-live="polite"><div class="mm bot">Hola! I'm Ma-IA, the trip assistant. I only answer with what Maya wrote on this site. If I don't know, I'll pass your question on to her.</div></div>
  <form id="maiaf" class="mf"><input id="maiai" placeholder="E.g. What should I pack?" autocomplete="off" aria-label="Your question"><button class="btn">Send</button></form>
 </section>
 <footer class="band"><div class="wrap row" style="justify-content:space-between">
@@ -1120,9 +1120,9 @@ function renderCamp(){
 
 // ---------- email alerts to Maya ----------
 window.notifyMaya=function(kind,d){if(!EMAILJS.service||!EMAILJS.key)return;
- const subject=kind==='rsvp'?`New RSVP: ${d.name} (${d.status})`:kind==='post'?`New Base Camp post from ${d.name}`:`Maia couldn't answer a question`;
- const message=kind==='rsvp'?`${d.name} answered: ${d.status}.\nArrive: ${d.arrive||'?'} · Leave: ${d.depart||'?'}\nStages: ${(d.stages||[]).join(', ')}\nTicket booked: ${d.booked?'yes':'not yet'}\nSong: ${d.song||'-'}\nMessage: ${d.message||'-'}`:kind==='post'?`${d.name} asked in Base Camp:\n\n${d.msg}`:`Someone asked Maia:\n\n"${d.question}"\n\nIt is now in Base Camp: reply there and Maia will learn the answer.`;
- fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,template_params:{subject,title:subject,name:kind==='rsvp'?d.name:kind==='post'?d.name:'Maia (site assistant)',email:'no-reply@30th-expedition-peru-maya.github.io',time:new Date().toLocaleString('en-GB'),message:message+'\n\n'+location.origin+location.pathname,link:location.origin+location.pathname}})}).catch(()=>{})};
+ const subject=kind==='rsvp'?`New RSVP: ${d.name} (${d.status})`:kind==='post'?`New Base Camp post from ${d.name}`:`Ma-IA couldn't answer a question`;
+ const message=kind==='rsvp'?`${d.name} answered: ${d.status}.\nArrive: ${d.arrive||'?'} · Leave: ${d.depart||'?'}\nStages: ${(d.stages||[]).join(', ')}\nTicket booked: ${d.booked?'yes':'not yet'}\nSong: ${d.song||'-'}\nMessage: ${d.message||'-'}`:kind==='post'?`${d.name} asked in Base Camp:\n\n${d.msg}`:`Someone asked Ma-IA:\n\n"${d.question}"\n\nIt is now in Base Camp: reply there and Ma-IA will learn the answer.`;
+ fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,template_params:{subject,title:subject,name:kind==='rsvp'?d.name:kind==='post'?d.name:'Ma-IA (site assistant)',email:'no-reply@30th-expedition-peru-maya.github.io',time:new Date().toLocaleString('en-GB'),message:message+'\n\n'+location.origin+location.pathname,link:location.origin+location.pathname}})}).catch(()=>{})};
 
 // ---------- Maia, the trip assistant ----------
 let maiaAI=null;const maiaHist=[];
@@ -1133,7 +1133,7 @@ function maiaKnowledge(){
  const qa=posts.map(p=>{const a=replies.filter(r=>r.post===p.id&&r.maya).map(r=>r.msg);return a.length?`Q: ${p.msg}\nMaya's answer: ${a.join(' ')}`:''}).filter(Boolean).join('\n\n');
  return t+(qa?'\n\n## QUESTIONS MAYA ALREADY ANSWERED (Base Camp)\n'+qa:'');
 }
-function maiaSystem(){return `You are Maia, the warm and friendly assistant of the invitation website for a group trip to Peru organised by Maya (Mariana) for her 30th birthday. Today is ${new Date().toDateString()}.
+function maiaSystem(){return `You are Ma-IA, the warm and friendly assistant of the invitation website for a group trip to Peru organised by Maya (Mariana) for her 30th birthday. Today is ${new Date().toDateString()}.
 STRICT RULES:
 1. Answer ONLY with facts written in the SITE INFORMATION below. Never use outside knowledge, never guess, never invent prices, dates, names, places or advice.
 2. If the information needed is not clearly in the SITE INFORMATION, answer with exactly the single word NO_ANSWER and nothing else.
@@ -1146,11 +1146,11 @@ function maiaMsg(txt,cls){const d=document.createElement('div');d.className='mm 
 function maiaShow(){$('maiab').hidden=!((MAIA_ON||/[?&]maia=1/.test(location.search))&&maiaAI&&unlocked())}
 $('maiab').onclick=()=>{$('maia').hidden=false;$('maiab').hidden=true;$('maiab').setAttribute('aria-expanded','true');setTimeout(()=>$('maiai').focus(),50)};
 $('maiax').onclick=()=>{$('maia').hidden=true;maiaShow();$('maiab').setAttribute('aria-expanded','false');$('maiab').focus()};
-$('maiaf').onsubmit=async e=>{e.preventDefault();const q=$('maiai').value.trim();if(!q||!maiaAI)return;$('maiai').value='';maiaMsg(q,'me');const w=maiaMsg('Maia is thinking…','bot wait');
+$('maiaf').onsubmit=async e=>{e.preventDefault();const q=$('maiai').value.trim();if(!q||!maiaAI)return;$('maiai').value='';maiaMsg(q,'me');const w=maiaMsg('Ma-IA is thinking…','bot wait');
  try{let a=(await maiaAI.ask(maiaSystem(),maiaHist.slice(-8),q)).trim();
   if(!a||/NO_ANSWER/.test(a)){
    w.className='mm bot';w.textContent="I don't know that one yet, so I've sent your question to Maya. She'll answer in Base Camp, and next time I'll know too ☀️";
-   try{await db.collection('posts').add({name:store.get('peru30-name')||'Asked via Maia',msg:q,t:Date.now(),pinned:false,answered:false,maya:false,viaMaia:true});if(window.notifyMaya)notifyMaya('question',{question:q})}catch(x){w.textContent="I don't know that one yet. Please ask Maya in Base Camp, she'll answer there ☀️"}
+   try{await db.collection('posts').add({name:store.get('peru30-name')||'Asked via Ma-IA',msg:q,t:Date.now(),pinned:false,answered:false,maya:false,viaMaia:true});if(window.notifyMaya)notifyMaya('question',{question:q})}catch(x){w.textContent="I don't know that one yet. Please ask Maya in Base Camp, she'll answer there ☀️"}
    a="(I didn't know and passed the question to Maya.)"}
   else{w.className='mm bot';w.textContent=a}
   maiaHist.push({role:'user',text:q},{role:'model',text:a});
