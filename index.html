@@ -899,16 +899,16 @@ function renderGuests(){
  const L=rows.filter(F[glF][1]);
  const used=new Set(rows.map(x=>x.r&&x.r.id).filter(Boolean));
  const extra=all.filter(r=>!used.has(r.id));
- el.innerHTML=`<div class="kpis"><div><b>${guests.length}</b>On the list</div><div><b>${n(x=>x.g.talked)}</b>Talked about it</div><div><b>${n(x=>x.g.sent)}</b>Link sent</div><div><b>${n(x=>x.r)}</b>Answered</div><div><b>${n(x=>x.r&&x.r.status==='yes')}</b>Coming</div></div>
+ el.innerHTML=`<div class="kpis"><div><b>${guests.length}</b>On the list</div><div><b>${n(x=>x.g.talked)}</b>💬 Talked about it</div><div><b>${n(x=>x.g.sent)}</b>📨 Link sent</div><div><b>${n(x=>x.r)}</b>Answered</div><div><b>${n(x=>x.r&&x.r.status==='yes')}</b>Coming</div></div>
  <div class="chips" id="gl-f">${Object.entries(F).map(([k,[t]])=>`<button data-f="${k}" aria-pressed="${k===glF}">${t} (${n(F[k][1])})</button>`).join('')}</div>
  <div class="glist">${L.map(({g,r})=>`<div class="grow" data-id="${g.id}">
   <div class="gn"><b>${esc(g.n)}</b>${g.a?`<span class="small muted"> · ${esc(g.a)}</span>`:''}${r?`<div class="small"><span class="pill" style="background:${ANS[r.status]?.[1]||'#551020'}">${ANS[r.status]?.[0]||r.status}</span> ${esc(r.first)} ${esc(r.last||'')}</div>`:''}</div>
-  <label class="gt2"><input type="checkbox" data-k="talked" ${g.talked?'checked':''}> Talked</label>
-  <label class="gt2"><input type="checkbox" data-k="sent" ${g.sent?'checked':''}> Link sent${g.sent?`<span class="small muted"> ${fmtD(g.sent)}</span>`:''}</label>
+  <label class="gt2"><input type="checkbox" data-k="talked" ${g.talked?'checked':''}> 💬 Talked</label>
+  <label class="gt2"><input type="checkbox" data-k="sent" ${g.sent?'checked':''}> 📨 Link sent${g.sent?`<span class="small muted"> ${fmtD(g.sent)}</span>`:''}</label>
   <div class="row" style="gap:6px"><a class="btn alt gwa" href="https://wa.me/?text=${encodeURIComponent(INVITE)}" target="_blank" rel="noopener" data-wa="1">WhatsApp</a>
   <select data-k="rsvp" aria-label="Link to an RSVP"><option value="">${r&&!g.rsvp?'Auto: '+esc(r.first):'Link to an RSVP…'}</option>${all.map(x=>`<option value="${x.id}" ${g.rsvp===x.id?'selected':''}>${esc(x.first)} ${esc(x.last||'')}</option>`).join('')}</select>
   <button data-del="1" style="min-height:40px">Remove</button></div></div>`).join('')||'<p class="muted">Nobody here.</p>'}</div>
- <form id="gl-add" style="margin-top:18px;display:grid;gap:8px"><label for="gl-new"><b>Add people</b> <span class="small">One per line or separated by commas. Put ✅ if you've talked about it, 📨 if they have the link, a real name in brackets: <i>✅📨 Jo (Johanna)</i></span></label><textarea id="gl-new" rows="4"></textarea><div><button class="btn">Add to my list</button></div></form>
+ <form id="gl-add" style="margin-top:18px;display:grid;gap:8px"><label for="gl-new"><b>Add people</b> <span class="small">One per line or separated by commas. Put 💬 if you've talked about it, 📨 if they have the link, a real name in brackets: <i>💬📨 Jo (Johanna)</i></span></label><textarea id="gl-new" rows="4"></textarea><div><button class="btn">Add to my list</button></div></form>
  ${extra.length?`<h3 style="margin-top:26px">Answered but not on your list</h3><p class="small">${extra.map(x=>`${esc(x.first)} ${esc(x.last||'')} (${ANS[x.status]?.[0]||x.status})`).join(' · ')}</p>`:''}
  <p class="small muted" style="margin-top:18px">The WhatsApp button opens WhatsApp with the link and the code ready: you pick the person, and it ticks "Link sent".</p>`;
 }
@@ -922,7 +922,7 @@ $('gl-body').addEventListener('click',e=>{const f=e.target.closest('#gl-f button
  const row=e.target.closest('.grow');if(!row)return;const g=guests.find(x=>x.id===row.dataset.id);
  if(e.target.closest('[data-wa]')){if(!g.sent){g.sent=new Date().toISOString().slice(0,10);saveGuests([...guests])}return}
  const d=e.target.closest('[data-del]');if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Tap again';return}saveGuests(guests.filter(x=>x!==g))}});
-$('gl-body').addEventListener('submit',e=>{if(e.target.id!=='gl-add')return;e.preventDefault();const v=$('gl-new').value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);if(!v.length)return;const t=Date.now(),today=new Date().toISOString().slice(0,10);saveGuests([...guests,...v.map((x,i)=>{const talked=/✅|☑|✔/.test(x),sent=/📨/.test(x);let n=x.replace(/^\d+[.)]\s*/,'').replace(/[✅☑✔📨\uFE0F]/gu,'').trim();const m=n.match(/^(.*?)\s*\((.*)\)$/);const a=m?m[2].trim():'';if(m)n=m[1].trim();return {id:'g'+t+i,n,a,talked:talked||sent,sent:sent?today:''}}).filter(g=>g.n)])});
+$('gl-body').addEventListener('submit',e=>{if(e.target.id!=='gl-add')return;e.preventDefault();const v=$('gl-new').value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);if(!v.length)return;const t=Date.now(),today=new Date().toISOString().slice(0,10);saveGuests([...guests,...v.map((x,i)=>{const talked=/✅|☑|✔|💬/u.test(x),sent=/📨/.test(x);let n=x.replace(/^\d+[.)]\s*/,'').replace(/[✅☑✔💬📨\uFE0F]/gu,'').trim();const m=n.match(/^(.*?)\s*\((.*)\)$/);const a=m?m[2].trim():'';if(m)n=m[1].trim();return {id:'g'+t+i,n,a,talked:talked||sent,sent:sent?today:''}}).filter(g=>g.n)])});
 
 // ---------- FAQ ----------
 const Q=[
