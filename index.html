@@ -593,6 +593,8 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
     <label class="opt"><input type="radio" name="st" id="st-maybe" value="maybe">Maybe, not sure yet</label>
     <label class="opt"><input type="radio" name="st" id="st-no" value="no">Sadly no</label></fieldset>
    <div id="yesx" hidden>
+     <div class="photoask"><b>Add your profile photo 📸</b> <span class="small">so everyone recognises you on The Crew</span>
+      <div class="row" style="margin-top:8px"><span id="r-ava"></span><label class="btn" style="font-size:16px;min-height:48px;cursor:pointer">Choose a photo<input type="file" id="r-photo" accept="image/*" hidden></label><span id="r-pm" class="small" role="status"></span></div></div>
     <div class="stagesbox"><b>A reminder of the stages</b><ul>
       <li><b>Lima</b> · Mar 26–29</li><li><b>South coast</b> (Paracas, Ica) · Mar 29–Apr 1</li><li><b>Core Celebration</b> (Cusco, Sacred Valley, Machu Picchu) · Apr 1–5</li><li><b>Extension</b> (Amazon or Arequipa) · Apr 5–9</li><li><b>Back to Lima together</b> · Apr 9</li></ul></div>
      <fieldset style="margin-bottom:14px"><legend>Which part do you want to join? <span id="fm-req">*</span></legend>
@@ -605,8 +607,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
      <div class="two"><label>Arriving in Peru around<input type="date" id="r-ain" min="2027-03-01" max="2027-04-30"></label>
      <label>Leaving Peru around<input type="date" id="r-aout" min="2027-03-01" max="2027-05-31"></label></div>
      <p class="small muted" style="margin:.3em 0 0">Leave empty if you don't know yet. You can change it later.</p></fieldset>
-     <div class="photoask"><b>Add your profile photo 📸</b> <span class="small">so everyone recognises you on The Crew</span>
-      <div class="row" style="margin-top:8px"><span id="r-ava"></span><label class="btn" style="font-size:16px;min-height:48px;cursor:pointer">Choose a photo<input type="file" id="r-photo" accept="image/*" hidden></label><span id="r-pm" class="small" role="status"></span></div></div>
+     
      <label>Your favourite travel song <span class="small muted">(it goes in the playlist!)</span><input id="r-song" placeholder="Song – Artist"></label>
    </div>
    <label>A message for Maya <span class="small muted">(optional)</span><textarea id="r-msg" rows="2"></textarea></label>
