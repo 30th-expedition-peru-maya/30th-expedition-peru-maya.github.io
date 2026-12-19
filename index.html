@@ -182,6 +182,7 @@ legend{font-weight:700;padding:0 6px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{background:#163526;color:#d4f3e1}}
 .steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 /* crew */
+#ftab th{vertical-align:bottom}#ftab .up::after{content:' ▲'}#ftab .dn::after{content:' ▼'}#ftab th .lnk{padding:0;min-height:0;font:inherit;color:inherit;text-decoration:underline dotted;cursor:pointer}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:12px 0 22px}
 .kpis div{border-radius:16px;padding:14px 16px;background:var(--sand)}
 .kpis div:nth-child(5n+1) b{color:var(--pk)}.kpis div:nth-child(5n+2) b{color:#1d7f8f}.kpis div:nth-child(5n+3) b{color:#b65a0c}
@@ -537,7 +538,7 @@ footer{background:var(--ind);color:#ffe2da}
 
 <!-- CREW -->
 <section class="page" id="p-crew">
- <div class="band teal"><div class="wrap"><h1>The Crew</h1><p>Who's coming, when, and on which flight. Find your flight buddies.</p></div></div>
+ <div class="band teal"><div class="wrap"><h1>The Crew</h1><p>Who's coming, when and on which flight.</p></div></div>
  <div class="band"><div class="wrap" id="crewb"></div></div>
 </section>
 
@@ -869,25 +870,39 @@ function renderAdmin(){
 }
 
 // ---------- CREW ----------
+let fSort='arr',fDir=1,fDay='';
 function renderCrew(){
  const el=$('crewb');
  if(!unlocked())return gate(el,renderCrew);
  if(!db){el.innerHTML='<div class="note">The crew list appears here as soon as RSVPs start coming in.</div>';return}
- const c=crew.slice().sort((a,b)=>(a.arrive||'').localeCompare(b.arrive||''));
- if(!c.length){el.innerHTML='<div class="gate"><h2>Be the first explorer</h2><p>Nobody has answered yet. Your name could open the list.</p><a class="btn" href="#rsvp">RSVP now</a></div>';return}
- const yes=c.filter(x=>x.status==='yes'),bk=c.filter(x=>x.booked);
- const per=s=>c.filter(x=>(x.stages||[]).includes(s)).length;
- const status=x=>x.status==='yes'?(x.booked?'Confirmed ✈ booked':'Confirmed, not booked yet'):'Maybe';
- // flight buddies
- const g={};c.forEach(x=>{const k=x.out?.flight?x.out.flight+' · '+fmtD(x.out.dep||x.arrive):'Arriving '+fmtD(x.arrive);(g[k]=g[k]||[]).push(x.name)});
+ const yes=crew.filter(x=>x.status==='yes').sort((a,b)=>(b.booked-a.booked)||(a.arrive||'').localeCompare(b.arrive||'')||(a.name||'').localeCompare(b.name||''));
+ const maybe=crew.filter(x=>x.status==='maybe'),bk=yes.filter(x=>x.booked);
+ if(!yes.length&&!maybe.length){el.innerHTML='<div class="gate"><h2>Be the first explorer</h2><p>Nobody has answered yet. Your name could open the list.</p><a class="btn" href="#rsvp">RSVP now</a></div>';return}
+ const per=s=>bk.filter(x=>(x.stages||[]).includes(s)).length;
+ const dt=v=>v?`${fmtD(v)} <span class="muted">${fmtT(v)}</span>`:'';
+ const g={};bk.forEach(x=>{if(!x.out?.flight)return;const k=x.out.flight+' · '+fmtD(x.out.dep||x.arrive);(g[k]=g[k]||[]).push(x.name)});
  const buddies=Object.entries(g).filter(([,n])=>n.length>1);
  const inn=(x,d)=>{const t=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),n=s=>s?Number(s.slice(0,10).replace(/-/g,'')):0;return t>=n(x.arrive)&&t<=n(x.depart)};
- el.innerHTML=`<div class="kpis"><div><b>${yes.length}</b>Confirmed explorers</div><div><b>${bk.length}</b>Tickets booked</div>${Object.keys(STG).map(s=>`<div><b>${per(s)}</b>${STG[s]}</div>`).join('')}</div>
- <h2>Who's there when</h2><div class="cal"><table><thead><tr><th></th>${DAYS.map(d=>`<th class="${dayStage(d)==='core'?'core':''}">${d.getDate()}</th>`).join('')}</tr></thead><tbody>${c.map(x=>`<tr><td class="name">${esc(x.name)}</td>${DAYS.map(d=>`<td class="${inn(x,d)?'in':''}" style="${inn(x,d)&&dayStage(d)==='core'?'background:var(--mag)':''}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
- <p class="small muted">Pink: the Core Celebration, April 1–5.</p>
- <h2 style="margin-top:28px">Flight buddies</h2>${buddies.length?`<div class="grid">${buddies.map(([k,n])=>`<div class="card"><h3>${esc(k)}</h3><p style="margin:0">${n.map(esc).join(', ')}</p></div>`).join('')}</div>`:'<p class="muted">No shared flights yet. Add yours in step 2 of the RSVP.</p>'}
- <h2 style="margin-top:28px">The explorers</h2><div class="who">${c.map(x=>`<div class="card"><div class="row" style="margin-bottom:8px">${avatar(x.photo,x.name)}<h3 style="margin:0">${esc(x.name)}</h3></div><div class="st" style="color:${x.status==='yes'?'var(--tea)':'var(--soft)'}">${status(x)}</div><p class="small" style="margin:.4em 0">${fmtD(x.arrive)} → ${fmtD(x.depart)}<br>${(x.stages||[]).map(s=>STG[s]).join(' · ')}</p>${x.booked&&x.out?.flight?`<p class="small" style="margin:0">Out: ${esc(x.out.airline)} ${esc(x.out.flight)} from ${esc(x.out.from)}, ${fmtD(x.out.dep)} ${fmtT(x.out.dep)}<br>${x.ret?.flight?`Back: ${esc(x.ret.airline)} ${esc(x.ret.flight)}, ${fmtD(x.ret.dep)} ${fmtT(x.ret.dep)}`:''}</p>`:''}${x.song?`<p class="song">♪ ${esc(x.song)}</p>`:''}${x.buddy?'<p class="small muted" style="margin:.4em 0 0">Happy to travel together</p>':''}</div>`).join('')}</div>
- ${c.some(x=>x.song)?`<h2 style="margin-top:28px">The crew's travel songs</h2><p>Every explorer's pick, headed for the "Road Trip in Pérou" playlist.</p><ol>${c.filter(x=>x.song).map(x=>`<li><b>${esc(x.song)}</b> · ${esc(x.name)}</li>`).join('')}</ol>`:''}`;
+ // flights table
+ const days=[...new Set(bk.map(x=>x.arrive).filter(Boolean))].sort();
+ const key={name:x=>x.name||'',arr:x=>x.out?.arr||x.arrive||'',back:x=>x.ret?.dep||x.depart||''};
+ const rows=yes.filter(x=>!fDay||x.arrive===fDay).sort((a,b)=>{if(fSort!=='name'&&a.booked!==b.booked)return a.booked?-1:1;return key[fSort](a).localeCompare(key[fSort](b))*fDir});
+ const th=(k,l)=>`<th><button class="lnk${fSort===k?(fDir>0?' up':' dn'):''}" data-sort="${k}">${l}</button></th>`;
+ const frow=x=>x.booked?`<tr><td><b>${esc(x.name)}</b></td><td>${dt(x.out?.arr||x.arrive)}</td><td>${esc(x.out?.flight)}${x.out?.from?` <span class="muted">from ${esc(x.out.from)}</span>`:''}<br><span class="small muted">leaves ${dt(x.out?.dep)}</span></td><td>${dt(x.ret?.dep||x.depart)}</td><td>${esc(x.ret?.flight)}</td><td>${esc(x.domestic)||'<span class="muted">–</span>'}</td></tr>`
+  :`<tr><td><b>${esc(x.name)}</b></td><td colspan="5" class="muted">Ticket not booked yet</td></tr>`;
+ el.innerHTML=`<div class="kpis"><div><b>${yes.length}</b>Coming</div><div><b>${bk.length}</b>Tickets booked</div>${maybe.length?`<div><b>${maybe.length}</b>Maybe</div>`:''}</div>
+ <h2>Who's joining</h2>${yes.length?`<div class="who">${yes.map(x=>`<div class="card"><div class="row" style="margin-bottom:8px">${avatar(x.photo,x.name)}<h3 style="margin:0">${esc(x.name)}</h3></div><div class="st" style="color:var(--tea)">${x.booked?'Coming · ticket booked ✈':'Coming · ticket not booked yet'}</div>${x.booked?`<p class="small" style="margin:.4em 0">${fmtD(x.arrive)} → ${fmtD(x.depart)}<br>${(x.stages||[]).map(s=>STG[s]).join(' · ')}</p>`:''}${x.song?`<p class="song">♪ ${esc(x.song)}</p>`:''}${x.buddy?'<p class="small muted" style="margin:.4em 0 0">Happy to travel together</p>':''}</div>`).join('')}</div>`:'<p class="muted">No confirmed explorers yet.</p>'}
+ ${maybe.length?`<p class="small muted" style="margin-top:14px">Still thinking about it: ${maybe.map(x=>esc(x.name)).join(', ')}</p>`:''}
+ <h2 style="margin-top:32px">Flights</h2><p>Everyone who's coming. Flights appear as soon as they're added in the RSVP (tab 2).</p>
+ ${days.length>1?`<p><label class="small" style="display:inline-flex;gap:8px;align-items:center;white-space:nowrap">Arriving on <select id="fday"><option value="">All dates</option>${days.map(d=>`<option value="${d}" ${d===fDay?'selected':''}>${fmtD(d)}</option>`).join('')}</select></label></p>`:''}
+ <div class="scroll"><table class="adm stack" id="ftab"><thead><tr>${th('name','Explorer')}${th('arr','Arrives in Lima')}<th>Outbound flight</th>${th('back','Leaves Peru')}<th>Return flight</th><th>Domestic</th></tr></thead><tbody>${rows.map(frow).join('')||'<tr><td colspan="6" class="muted">Nobody on that date.</td></tr>'}</tbody></table></div>
+ ${bk.length?`<h2 style="margin-top:32px">Who's there when</h2><div class="cal"><table><thead><tr><th></th>${DAYS.map(d=>`<th class="${dayStage(d)==='core'?'core':''}">${d.getDate()}</th>`).join('')}</tr></thead><tbody>${bk.map(x=>`<tr><td class="name">${esc(x.name)}</td>${DAYS.map(d=>`<td class="${inn(x,d)?'in':''}" style="${inn(x,d)&&dayStage(d)==='core'?'background:var(--mag)':''}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="small muted">Red: all together, April 1–5.</p>
+ <div class="kpis">${Object.keys(STG).map(s=>`<div><b>${per(s)}</b>${STG[s]}</div>`).join('')}</div>`:''}
+ ${buddies.length?`<h2 style="margin-top:28px">Flight buddies</h2><div class="grid">${buddies.map(([k,n])=>`<div class="card"><h3>${esc(k)}</h3><p style="margin:0">${n.map(esc).join(', ')}</p></div>`).join('')}</div>`:''}
+ ${yes.some(x=>x.song)?`<h2 style="margin-top:28px">The crew's travel songs</h2><p>Every explorer's pick, headed for the "Road Trip in Pérou" playlist.</p><ol>${yes.filter(x=>x.song).map(x=>`<li><b>${esc(x.song)}</b> · ${esc(x.name)}</li>`).join('')}</ol>`:''}`;
+ el.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{const k=b.dataset.sort;if(fSort===k)fDir=-fDir;else{fSort=k;fDir=1}renderCrew()});
+ if($('fday'))$('fday').onchange=e=>{fDay=e.target.value;renderCrew()};
 }
 
 // ---------- BASE CAMP ----------
