@@ -274,6 +274,8 @@ div.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 #p-safety .safe-card .key{background:#f5c518;color:#2b1630}
 nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--navi,#551020)!important}
 .deadline:hover,.deadline:focus-visible{transform:translateY(-2px)}.deadline:active{transform:translateY(1px);box-shadow:0 1px 0 #b8901a}
+.stagesbox{background:#fff3ec;color:#551020;border-radius:14px;padding:14px 18px;margin:4px 0 14px;font-size:15px}.stagesbox ul{margin:.4em 0 0;padding-left:1.1em}.photoask{background:#fff3ec;color:#551020;border-radius:14px;padding:14px 18px;margin-bottom:14px}.photoask .small{color:#7a2a33}
+.pkchips{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0}.pkchips label{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;background:#fff3ec;color:#551020;font-weight:700;font-size:15px;cursor:pointer}.pkchips label:has(input:checked){background:#5b2a86;color:#fff}.pkchips input{width:20px;height:20px;min-height:0;margin:0;accent-color:#d81b6a}.pk[hidden]{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -590,14 +592,21 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
     <label class="opt"><input type="radio" name="st" id="st-maybe" value="maybe">Maybe, not sure yet</label>
     <label class="opt"><input type="radio" name="st" id="st-no" value="no">Sadly no</label></fieldset>
    <div id="yesx" hidden>
-    <fieldset style="margin-bottom:14px"><legend>How do you want to come? *</legend>
-    <label class="opt"><input type="radio" name="fm" id="fm-core" value="core">Core Celebration only (April 1–5). I travel on my own before and after</label>
-    <label class="opt"><input type="radio" name="fm" id="fm-trip" value="trip">Come early, stay longer: the whole trip all together</label>
-    <label class="opt"><input type="radio" name="fm" id="fm-unsure" value="unsure">Not sure yet</label></fieldset>
-    <p class="small muted" style="margin:.2em 0 .6em">Optional, just for fun:</p>
-    <div><b>A profile photo</b> <span class="small muted">(shown on The Crew)</span>
-     <div class="row" style="margin-top:8px"><span id="r-ava"></span><label class="btn alt" style="font-size:15px;min-height:44px;cursor:pointer">Choose a photo<input type="file" id="r-photo" accept="image/*" hidden></label><span id="r-pm" class="small" role="status"></span></div></div>
-    <label>Your favourite travel song <span class="small muted">(it goes in the playlist!)</span><input id="r-song" placeholder="Song – Artist"></label>
+    <div class="stagesbox"><b>A reminder of the stages</b><ul>
+      <li><b>Lima</b> · Mar 26–29</li><li><b>South coast</b> (Paracas, Ica) · Mar 29–Apr 1</li><li><b>Core Celebration</b> (Cusco, Sacred Valley, Machu Picchu) · Apr 1–5</li><li><b>Extension</b> (Amazon or Arequipa) · Apr 5–9</li><li><b>Back to Lima together</b> · Apr 9</li></ul></div>
+     <fieldset style="margin-bottom:14px"><legend>Which part do you want to join? <span id="fm-req">*</span></legend>
+     <label class="opt"><input type="radio" name="fm" id="fm-trip" value="trip">The entire trip, March 26 to April 9</label>
+     <label class="opt"><input type="radio" name="fm" id="fm-core" value="core">Just Cusco, the Core Celebration (April 1–5)</label>
+     <label class="opt"><input type="radio" name="fm" id="fm-limacusco" value="limacusco">Lima, the south coast and Cusco (March 26 to April 5)</label>
+     <label class="opt"><input type="radio" name="fm" id="fm-cuscoext" value="cuscoext">Cusco and the extension (April 1 to 9)</label>
+     <label class="opt"><input type="radio" name="fm" id="fm-unsure" value="unsure">Something else, or not sure yet</label></fieldset>
+     <fieldset style="margin-bottom:14px"><legend>Do you already know your approximate dates?</legend>
+     <div class="two"><label>Arriving in Peru around<input type="date" id="r-ain" min="2027-03-01" max="2027-04-30"></label>
+     <label>Leaving Peru around<input type="date" id="r-aout" min="2027-03-01" max="2027-05-31"></label></div>
+     <p class="small muted" style="margin:.3em 0 0">Leave empty if you don't know yet. You can change it later.</p></fieldset>
+     <div class="photoask"><b>Add your profile photo 📸</b> <span class="small">so everyone recognises you on The Crew</span>
+      <div class="row" style="margin-top:8px"><span id="r-ava"></span><label class="btn" style="font-size:16px;min-height:48px;cursor:pointer">Choose a photo<input type="file" id="r-photo" accept="image/*" hidden></label><span id="r-pm" class="small" role="status"></span></div></div>
+     <label>Your favourite travel song <span class="small muted">(it goes in the playlist!)</span><input id="r-song" placeholder="Song – Artist"></label>
    </div>
    <label>A message for Maya <span class="small muted">(optional)</span><textarea id="r-msg" rows="2"></textarea></label>
    <button class="btn bigsend" id="s1"><span aria-hidden="true">✉️</span> Send my RSVP</button><p id="m1" role="status" style="margin:.6em 0 0;font-weight:700"></p>
@@ -616,7 +625,12 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
     <label>Flight number *<input id="b-no" placeholder="AF501" required></label>
     <label>Departure date &amp; time *<input type="datetime-local" id="b-dep" required></label></div></fieldset>
    <label>Flights inside Peru, if booked <span class="small muted">(e.g. LA2023 Lima → Cusco, Apr 1, 14:05)</span><textarea id="d-legs" rows="2"></textarea></label>
-   <label>Extension vote<select id="r-ext"><option value="none">No preference</option><option value="amazon">Amazon</option><option value="arequipa">Arequipa &amp; Colca</option><option value="other">Something else</option></select></label>
+   <fieldset><legend>Confirm your itinerary *</legend><p class="small" style="margin:0 0 .4em">Now that your tickets are booked, tick every stage you'll join so Maya knows where to count you in.</p>
+     <label class="opt"><input type="checkbox" id="cs-lima">Lima · Mar 26–29</label>
+     <label class="opt"><input type="checkbox" id="cs-coast">South coast (Paracas, Ica) · Mar 29–Apr 1</label>
+     <label class="opt"><input type="checkbox" id="cs-core">Core Celebration (Cusco, Sacred Valley, Machu Picchu) · Apr 1–5</label>
+     <label class="opt"><input type="checkbox" id="cs-ext">Extension (Amazon or Arequipa) · Apr 5–9</label></fieldset>
+    <label>Extension vote<select id="r-ext"><option value="none">No preference</option><option value="amazon">Amazon</option><option value="arequipa">Arequipa &amp; Colca</option><option value="other">Something else</option></select></label>
    <label>Food allergies or diet<input id="r-diet"></label>
    <label class="opt"><input type="checkbox" id="buddy" checked>I'm happy to travel with others on the same flight</label>
    <div class="row"><button class="btn" id="s2">Save my flights</button><span id="m2" role="status"></span></div>
@@ -854,8 +868,9 @@ const Q=[
  ['Getting around safely','<ul><li><b>Uber is the safest and cheapest way to get around Lima.</b> Never hail a taxi in the street: there are fake taxis and it can be dangerous. Check that the plate and the driver\'s photo match the app before getting in, sit in the back and share your trip with the group.</li><li>Long-distance buses: Cruz del Sur.</li><li>Keep your phone out of reach in crowds and markets.</li><li>Eat ceviche in restaurants, not from street stands.</li><li>Drink bottled or filtered water.</li></ul>'],
  ['Food & water','<p>Don\'t drink tap water: bottled or filtered only. Fruit juices are delicious but I wouldn\'t recommend drinking them from street stands, as they\'re not always made with filtered water. Juices in restaurants and cafés are fine.</p>'],
  ['Packing list','<ul><li>Layers for 5 °C nights and 28 °C days</li><li>Rain jacket or poncho</li><li>Comfortable walking shoes</li><li>Sunscreen, hat, sunglasses: the sun is strong at altitude</li><li>Swimsuit for the coast</li><li>A travel backpack is plenty for the whole trip, plus a small daypack (max 20 L) for Machu Picchu</li><li>Passport copies, travel insurance</li><li>Earplugs, a reusable water bottle, any personal medication</li></ul>'],
- ['What to pack, trip by trip','<p>Late March and early April: end of summer on the coast, end of the rainy season in the Andes. Pack for the trips you choose.</p><p><b>Lima</b> (2–3 days): light summer clothes, a light jacket for the evenings by the ocean, sunscreen. Something a bit nicer for dinner out.</p><p><b>Paracas, Ica &amp; Nasca</b> (4–5 days): swimsuit, sunglasses, a hat and strong sunscreen. A windbreaker for the Ballestas boat. Closed shoes or socks for the dunes in Huacachina: the sand gets very hot.</p><p><b>Cusco, Sacred Valley &amp; Machu Picchu</b> (6–7 days): layers. Warm fleece or down jacket for nights around 5 °C, rain jacket or poncho, comfortable walking shoes with grip. Small daypack (max 20 L) and your passport for Machu Picchu. Insect repellent for Aguas Calientes.</p><p><b>Arequipa &amp; Colca Canyon</b> (3–4 days): sunny days and cold nights. A warm hat and gloves for the early condor viewpoint, hiking shoes if you trek down the canyon, sunscreen and lip balm.</p><p><b>Iquitos &amp; the Amazon</b> (3–4 days): light long sleeves and long trousers against mosquitoes, strong repellent, a rain poncho, a headlamp, quick-dry clothes and a dry bag for your phone. Check with your doctor about the yellow fever vaccine and malaria advice before you go.</p>']];
+ ['What to pack, trip by trip','<p>Late March and early April: end of summer on the coast, end of the rainy season in the Andes. Tick the trips you\'ll do.</p><div class="pkchips" role="group" aria-label="Your trips"><label><input type="checkbox" value="lima"> Lima</label><label><input type="checkbox" value="coast"> Paracas</label><label><input type="checkbox" value="cusco"> Cusco</label><label><input type="checkbox" value="areq"> Arequipa</label><label><input type="checkbox" value="amaz"> Iquitos</label></div><p class="small" id="pkhint" style="margin:.2em 0 .8em">Tick the trips you\'ll do and the list adapts. Nothing ticked shows everything.</p><p class="pk" data-k="lima"><b>Lima</b> (2–3 days): light summer clothes, a light jacket for the evenings by the ocean, sunscreen. Something a bit nicer for dinner out.</p><p class="pk" data-k="coast"><b>Paracas, Ica &amp; Nasca</b> (4–5 days): swimsuit, sunglasses, a hat and strong sunscreen. A windbreaker for the Ballestas boat. Closed shoes or socks for the dunes in Huacachina: the sand gets very hot.</p><p class="pk" data-k="cusco"><b>Cusco, Sacred Valley &amp; Machu Picchu</b> (6–7 days): layers. Warm fleece or down jacket for nights around 5 °C, rain jacket or poncho, comfortable walking shoes with grip. Small daypack (max 20 L) and your passport for Machu Picchu. Insect repellent for Aguas Calientes.</p><p class="pk" data-k="areq"><b>Arequipa &amp; Colca Canyon</b> (3–4 days): sunny days and cold nights. A warm hat and gloves for the early condor viewpoint, hiking shoes if you trek down the canyon, sunscreen and lip balm.</p><p class="pk" data-k="amaz"><b>Iquitos &amp; the Amazon</b> (3–4 days): light long sleeves and long trousers against mosquitoes, strong repellent, a rain poncho, a headlamp, quick-dry clothes and a dry bag for your phone. Check with your doctor about the yellow fever vaccine and malaria advice before you go.</p>']];
 $('faql').innerHTML=Q.map(([q,a])=>`<details><summary>${q}</summary><div>${a}</div></details>`).join('');
+document.querySelectorAll('.pkchips input').forEach(c=>c.onchange=()=>{const on=[...document.querySelectorAll('.pkchips input:checked')].map(x=>x.value);document.querySelectorAll('.pk').forEach(p=>p.hidden=on.length>0&&!on.includes(p.dataset.k))});
 const PHR=[['Hola, ¿cómo estás?','Hi, how are you?'],['Una mesa para diez, por favor','A table for ten, please'],['¿Cuánto cuesta?','How much is it?'],['Sin picante, por favor','Not spicy, please'],['La cuenta, por favor','The bill, please'],['¡Salud!','Cheers!'],['¡Qué rico!','So delicious!'],['¡Feliz cumpleaños, Maya!','Happy birthday, Maya!'],['Allillanchu (Quechua)','Hello, how are you?'],['Sulpayki (Quechua)','Thank you']];
 $('phr').innerHTML=PHR.map(([s,e])=>`<div><b>${s}</b>${e}</div>`).join('');
 
@@ -880,8 +895,12 @@ function showAva(){$('r-ava').innerHTML=photoId?avatar(photoId,$('r-first').valu
 $('r-photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!assets){$('r-pm').textContent='Photos can\'t be added from this view.';return}
  $('r-pm').textContent='Uploading…';try{const b=await shrink(f);const r=await assets.upload(b,{type:'image/jpeg'});photoId=r.id;showAva();$('r-pm').textContent='Looking good! It saves with your RSVP.'}catch(x){$('r-pm').textContent=x?.code==='unsupported_type'?x.message:'Couldn\'t upload this photo. Try another one.'}};
 let db=null,user=null,me=null,isOwner=false,canWrite=null,crew=[],posts=[],replies=[],mine=null,all=[];
-const FMT={core:'Core only',trip:'Whole trip together',unsure:'Format not sure'};
+const FMT={trip:'Entire trip',core:'Just Cusco',limacusco:'Lima, coast & Cusco',cuscoext:'Cusco + extension',unsure:'Not sure yet'};
 const STG={lima:'Lima',coast:'South Coast',core:'Core',ext:'Extension'};
+const FST={trip:['lima','coast','core','ext'],core:['core'],limacusco:['lima','coast','core'],cuscoext:['core','ext']};
+const csel=()=>Object.keys(STG).filter(k=>$('cs-'+k).checked);
+function cfill(list){Object.keys(STG).forEach(k=>$('cs-'+k).checked=(list||[]).includes(k))}
+function cprefill(){if(csel().length)return;const f=document.querySelector('input[name=fm]:checked')?.value;if(FST[f])cfill(FST[f])}
 const fmtD=s=>{if(!s)return'';const[y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
 const fmtT=s=>s&&s.length>10?s.slice(11,16):'';
 
@@ -904,10 +923,10 @@ const cur=()=>location.hash.slice(1)||'home';
 
 // ---------- RSVP ----------
 let tab=1;
-function yesMode(){const y=$('st-yes').checked;$('yesx').hidden=!y}
+function yesMode(){const y=$('st-yes').checked,m=$('st-maybe').checked;$('yesx').hidden=!(y||m);$('fm-req').hidden=!y}
 document.querySelectorAll('input[name=st]').forEach(x=>x.addEventListener('change',yesMode));
 function canFlights(){return mine&&mine.status==='yes'}
-function setTab(n){if(n===2&&!canFlights())n=1;$('tabs').hidden=!canFlights();tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('f1').hidden=n!==1;$('f2').hidden=n!==2;$('lock2').innerHTML='';if(n===2&&!unlocked()){$('f2').hidden=true;gate($('lock2'),()=>setTab(2))}}
+function setTab(n){if(n===2&&!canFlights())n=1;$('tabs').hidden=!canFlights();tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('f1').hidden=n!==1;$('f2').hidden=n!==2;if(n===2)cprefill();$('lock2').innerHTML='';if(n===2&&!unlocked()){$('f2').hidden=true;gate($('lock2'),()=>setTab(2))}}
 $('t1').onclick=()=>setTab(1);$('t2').onclick=()=>setTab(2);
 function renderRsvp(){
  const ok=db&&me&&canWrite!==false;
@@ -923,7 +942,7 @@ function fillMine(){
  const set=(i,v)=>{if(v!=null&&$(i))$(i).value=v};
  const nm=(m.name||'').split(' ');set('r-first',m.first??nm[0]);set('r-last',m.last??nm.slice(1).join(' '));set('r-email',m.email??m.contact);
  set('r-song',m.song);if(imgSrc(m.photo)){photoId=m.photo;showAva()}set('r-ext',m.ext);set('r-diet',m.diet);set('r-msg',m.message);
- if(m.status)$('st-'+m.status).checked=true;if(m.format&&$('fm-'+m.format))$('fm-'+m.format).checked=true;yesMode();
+ if(m.status)$('st-'+m.status).checked=true;if(m.format&&$('fm-'+m.format))$('fm-'+m.format).checked=true;if(m.ain)$('r-ain').value=m.ain;if(m.confirmed&&m.stages)cfill(m.stages);if(m.aout)$('r-aout').value=m.aout;yesMode();
  const o=m.out||{},b=m.ret||{};set('o-no',o.flight);set('o-from',o.from);set('o-dep',o.dep);set('o-arr',o.arr);set('b-no',b.flight);set('b-dep',b.dep);set('d-legs',m.domestic);
  if(m.buddy!=null)$('buddy').checked=m.buddy;
  $('m1').textContent='Welcome back! Your answers are loaded.';}
@@ -938,18 +957,18 @@ function gather(){
  const booked=st==='yes'&&!!(out.flight&&out.arr&&ret.flight&&ret.dep);
  const arrive=booked?out.arr.slice(0,10):'',depart=booked?ret.dep.slice(0,10):'';
  return{first,last,name:(first+' '+last).trim(),email:$('r-email').value.trim(),contact:$('r-email').value.trim(),status:st,message:$('r-msg').value.trim(),
-  song:st==='yes'?$('r-song').value.trim():'',format:st==='yes'?(document.querySelector('input[name=fm]:checked')?.value||''):'',photo:st==='yes'?(photoId||''):'',ext:$('r-ext').value,diet:$('r-diet').value.trim(),
-  booked,arrive,depart,stages:booked?stagesFrom(arrive,depart):(st==='yes'?['core']:[]),out:st==='yes'?out:{},ret:st==='yes'?ret:{},domestic:st==='yes'?$('d-legs').value.trim():'',buddy:$('buddy').checked}
+  song:st!=='no'?$('r-song').value.trim():'',format:st!=='no'?(document.querySelector('input[name=fm]:checked')?.value||''):'',ain:st!=='no'?$('r-ain').value:'',aout:st!=='no'?$('r-aout').value:'',photo:st!=='no'?(photoId||''):'',ext:$('r-ext').value,diet:$('r-diet').value.trim(),
+  booked,arrive,depart,stages:(booked&&csel().length)?csel():booked?stagesFrom(arrive,depart):(st==='yes'?['core']:[]),confirmed:booked&&csel().length>0,out:st==='yes'?out:{},ret:st==='yes'?ret:{},domestic:st==='yes'?$('d-legs').value.trim():'',buddy:$('buddy').checked}
 }
 async function save(msgEl){
  const r=gather();
  if(!r.first||!r.last||!r.email||!r.status||(r.status==='yes'&&!r.format)){$(msgEl).textContent='Please fill in the fields marked *.';setTab(1);return}
- if(msgEl==='m2'&&!r.booked){$(msgEl).textContent='Please fill in the flight fields marked *.';return}
+ if(msgEl==='m2'&&!r.booked){$(msgEl).textContent='Please fill in the flight fields marked *.';return}if(msgEl==='m2'&&!csel().length){$(msgEl).textContent='Please tick the stages you\'ll join.';return}
  r.updated=Date.now();$(msgEl).textContent='Saving…';
  try{
   await db.doc('rsvp/'+me).set(r);
   if(r.status==='no')await db.doc('crew/'+me).delete();
-  else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,format:r.format,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated});
+  else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,format:r.format,ain:r.ain,aout:r.aout,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated});
   $(msgEl).textContent=msgEl==='m2'?'Flights saved, thank you! ✈️':r.status==='no'?'Thank you for letting me know. You\'ll be missed!':r.status==='maybe'?'Got it! Come back and update your answer whenever you know.':'Thank you so much for confirming!! Can\'t wait to share this with you! 🎉 Join the WhatsApp group below, and come back here once your flights are booked to add them (tab 2, My flights).';
   $('wa').hidden=r.status!=='yes';$('tabs').hidden=r.status!=='yes';notifyMaya('rsvp',r);if(r.status==='yes'&&msgEl==='m1')confetti();if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$(msgEl).textContent='Couldn\'t save just now. Please try again in a moment.'}
@@ -980,8 +999,8 @@ function renderAdmin(){
   b.textContent='Deleting…';try{await db.doc('crew/'+b.dataset.del).delete();await db.doc('rsvp/'+b.dataset.del).delete()}catch(x){b.textContent='Could not delete'}};
  const cnt=s=>all.filter(r=>r.status!=='no'&&(r.stages||[]).includes(s)).length;
  const by=s=>all.filter(r=>r.status===s);
- const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.format?' · '+FMT[r.format]:''}${r.booked?' · booked':''}</td><td>${fmtD(r.arrive)} → ${fmtD(r.depart)}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)} ${esc(r.ret?.flight)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td><td><button class="lnk" data-del="${esc(r.id)}">Delete</button></td></tr>`;
- $('admin').innerHTML=`<h2>Maya's admin view</h2><p class="small muted">Only you see this.</p><div class="kpis"><div><b>${by('yes').length}</b>Yes</div><div><b>${by('maybe').length}</b>Maybe</div><div><b>${by('no').length}</b>Sadly no</div><div><b>${all.filter(r=>r.booked).length}</b>Booked</div><div><b>${all.filter(r=>r.status==='yes'&&r.format==='trip').length}</b>Whole trip together</div><div><b>${all.filter(r=>r.status==='yes'&&r.format==='core').length}</b>Core only</div><div><b>${all.filter(r=>r.status==='yes'&&r.format==='unsure').length}</b>Format not sure</div>${Object.keys(STG).map(s=>`<div><b>${cnt(s)}</b>${STG[s]}</div>`).join('')}</div>
+ const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.format?' · '+FMT[r.format]:''}${r.booked?' · booked':''}</td><td>${r.arrive?fmtD(r.arrive)+' → '+fmtD(r.depart):(r.ain||r.aout?'~'+(r.ain||'?')+' → ~'+(r.aout||'?'):'')}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)} ${esc(r.ret?.flight)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td><td><button class="lnk" data-del="${esc(r.id)}">Delete</button></td></tr>`;
+ $('admin').innerHTML=`<h2>Maya's admin view</h2><p class="small muted">Only you see this.</p><div class="kpis"><div><b>${by('yes').length}</b>Yes</div><div><b>${by('maybe').length}</b>Maybe</div><div><b>${by('no').length}</b>Sadly no</div><div><b>${all.filter(r=>r.booked).length}</b>Booked</div>${Object.keys(FMT).map(k=>`<div><b>${all.filter(r=>r.status!=='no'&&r.format===k).length}</b>${FMT[k]}</div>`).join('')}${Object.keys(STG).map(s=>`<div><b>${cnt(s)}</b>${STG[s]}</div>`).join('')}</div>
  <p><b>Still maybe:</b> ${by('maybe').map(r=>esc(r.name)).join(', ')||'nobody'}</p>
  <div class="scroll"><table class="adm stack"><thead><tr><th>Name</th><th>Contact</th><th>Status</th><th>Dates</th><th>Stages</th><th>Extension</th><th>Diet</th><th>Flights</th><th>Song</th><th>Message</th><th></th></tr></thead><tbody>${all.sort((a,b)=>(b.updated||0)-(a.updated||0)).map(row).join('')||'<tr><td colspan="10">No answers yet.</td></tr>'}</tbody></table></div>`;
 }
