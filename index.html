@@ -252,7 +252,7 @@ footer{background:var(--ind);color:#ffe2da}
 .page .pri .muted,.page .trip .muted,.page .gcard .muted,.page .wayp .muted,.page .pri .small,.page .gcard .small{color:#7a2a33;opacity:1}
 .gico{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:20px;background:color-mix(in srgb,var(--c) 16%,#fff);margin-bottom:8px}
 
-#p-home,#p-food,#p-rsvp{--ptl:#fde6ef}#p-itinerary,#p-safety{--ptl:#e0f0f3}#p-join,#p-guide,#p-crew{--ptl:#e3f6ee}#p-budget,#p-faq,#p-basecamp{--ptl:#efe6f7}
+#p-home,#p-food,#p-rsvp,#p-music{--ptl:#fde6ef}#p-itinerary,#p-safety{--ptl:#e0f0f3}#p-join,#p-guide,#p-crew{--ptl:#e3f6ee}#p-budget,#p-faq,#p-basecamp{--ptl:#efe6f7}
 figure.gpic{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#fff) 0 14px,color-mix(in srgb,var(--c) 22%,#fff) 14px 28px)}
 div.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .page .card:not([style*="--c"]),.page .post,.page .pri{border-top:6px solid var(--pc)}
@@ -303,7 +303,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
  <div class="bar">
   <a class="brand" href="#home">30s in Peru</a>
   <nav class="scroll" id="nav" aria-label="Pages">
-   <a href="#home">Home</a><a href="#rsvp">RSVP</a><a href="#itinerary">Itinerary</a><a href="#join">How to join</a><a href="#budget">Budget</a><a href="#food">Food</a><a href="#guide">Travel guide</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#crew">The Crew</a><a href="#basecamp">Base Camp</a>
+   <a href="#home">Home</a><a href="#rsvp">RSVP</a><a href="#itinerary">Itinerary</a><a href="#join">How to join</a><a href="#budget">Budget</a><a href="#food">Food</a><a href="#guide">Travel guide</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#music">Music</a><a href="#crew">The Crew</a><a href="#basecamp">Base Camp</a>
   </nav>
  </div>
 </header>
@@ -552,6 +552,21 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
  <div class="band"><div class="wrap" id="gl-body"><div class="gate"><h2>Maya only</h2><p>Sign in with "Maya's login" at the bottom of the page to see your guest list.</p></div></div></div>
 </section>
 
+<!-- MUSIC -->
+<section class="page" id="p-music">
+ <div class="band ind"><div class="wrap">
+  <h1>Music</h1>
+  <p>Two playlists on Spotify. One to get you in the mood now and one we build together for the road.</p>
+ </div></div>
+ <div class="awayu"></div>
+ <div class="band"><div class="wrap">
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px">
+   <div class="card" style="background:#fff7ef;color:#551020"><h3 style="color:#551020">1 · Road Trip in Peru</h3><p>To get you in the Latin mood. I made it on a road trip with my family in Peru and I still keep feeding it. It's the Latin music I've loved since I was little. A bit of everything but a lot of reggaeton 💃 Don't worry there's Bad Bunny.</p><a class="btn" href="https://open.spotify.com/playlist/7jWLjPOrEIpq5XAymhQGjf" target="_blank" rel="noopener">Listen on Spotify</a></div>
+   <div class="card" style="background:#fff7ef;color:#551020"><h3 style="color:#551020">2 · 30th Expedition in Peru</h3><p>Our trip's playlist and it's collaborative. Tell me your favourite song when you RSVP and I'll add it. Or add the songs you love yourself whenever you like. This is what we'll play on the road.</p><a class="btn" href="https://open.spotify.com/playlist/72Y1JPHul6nfWyjrxkG93A" target="_blank" rel="noopener">Open and add songs</a></div>
+  </div>
+ </div></div>
+</section>
+
 <!-- FAQ -->
 <section class="page" id="p-faq">
  <div class="band"><div class="wrap">
@@ -726,7 +741,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 // ---------- routing ----------
-const PAGES=['guests','home','itinerary','join','budget','food','guide','faq','safety','rsvp','crew','basecamp'];
+const PAGES=['guests','music','home','itinerary','join','budget','food','guide','faq','safety','rsvp','crew','basecamp'];
 function route(){
  let h=location.hash.slice(1);if(h==='explore'||h==='plan'){h='guide';history.replaceState(null,'','#guide')}if(!PAGES.includes(h))h='home';
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
