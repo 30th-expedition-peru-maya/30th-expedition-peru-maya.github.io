@@ -277,6 +277,9 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
 .stagesbox{background:#fff3ec;color:#551020;border-radius:14px;padding:14px 18px;margin:4px 0 14px;font-size:15px}.stagesbox ul{margin:.4em 0 0;padding-left:1.1em}.photoask{background:#fff3ec;color:#551020;border-radius:14px;padding:14px 18px;margin-bottom:14px}.photoask .small{color:#7a2a33}
 .pkchips{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0}.pkchips label{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;background:#fff3ec;color:#551020;font-weight:700;font-size:15px;cursor:pointer}.pkchips label:has(input:checked){background:#5b2a86;color:#fff}.pkchips input{width:20px;height:20px;min-height:0;margin:0;accent-color:#d81b6a}.pk[hidden]{display:none}
 .mus{position:fixed;left:16px;bottom:16px;z-index:40;width:52px;height:52px;border:0;border-radius:50%;background:#fff3ec;color:#551020;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}.mus[aria-pressed=true]{background:#f5c518}
+.mysum{background:#fff3ec;color:#551020;border-radius:18px;padding:20px 22px;margin-bottom:18px;border-top:6px solid var(--pc)}.sumdl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:14px 0 16px}.sumdl dt{font-weight:700}.sumdl dd{margin:0}@media(max-width:520px){.sumdl{grid-template-columns:1fr}.sumdl dd{margin-bottom:6px}}.okmsg{background:#e3f6ee;border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 12px}
+.locknote{background:#fff3ec;color:#551020;border-left:5px solid #f5c518;border-radius:10px;padding:10px 14px;font-size:15px;margin:14px 0}
+[hidden]{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -583,7 +586,9 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
  <div class="band"><div class="wrap">
   <div id="rsvp-off" class="note">Answers can't be saved from this view yet. <span id="rsvp-alt"></span></div>
   <div class="steps seg" role="tablist" id="tabs" hidden><button id="t1" aria-pressed="true">1. My RSVP</button><button id="t2" aria-pressed="false">2. My flights ✈️</button></div>
-  <button type="button" class="btn" id="addplus" hidden style="margin-bottom:14px">➕ Add a +1</button>
+  <div id="mysum" class="mysum" hidden></div>
+   <p id="editbar" class="small" hidden style="margin:0 0 12px">You're editing your answer. <button type="button" class="lnk" id="cancel-edit">Cancel</button></p>
+   <button type="button" class="btn" id="addplus" hidden style="margin-bottom:14px">➕ Add a +1</button>
    <form id="f1" autocomplete="on">
    <p class="small muted" style="margin-top:0">* required</p>
    <div class="two"><label>First name *<input id="r-first" required autocomplete="given-name"></label>
@@ -623,7 +628,8 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
      <label>Your favourite travel song <span class="small muted">(it goes in the playlist!)</span><input id="r-song" placeholder="Song – Artist"></label>
    </div>
    <label>A message for Maya <span class="small muted">(optional)</span><textarea id="r-msg" rows="2"></textarea></label>
-   <button class="btn bigsend" id="s1"><span aria-hidden="true">✉️</span> Send my RSVP</button><p id="m1" role="status" style="margin:.6em 0 0;font-weight:700"></p>
+   <p class="locknote">Your answer, your dates, the part of the trip you join and your +1 can be changed until <b>January 15, 2027</b>. After that we lock everything in so I can start booking for the group, so take your time until then 🙏 Flights can be added whenever they're booked.</p>
+    <button class="btn bigsend" id="s1"><span aria-hidden="true">✉️</span> Send my RSVP</button><p id="m1" role="status" style="margin:.6em 0 0;font-weight:700"></p>
   </form>
   <div id="lock2"></div>
   <form id="f2" hidden>
@@ -974,7 +980,35 @@ function showPAva(){$('p-ava').innerHTML=plusPhotoId?avatar(plusPhotoId,$('p-fir
 function yesMode(){const y=$('st-yes').checked,m=$('st-maybe').checked;$('yesx').hidden=!(y||m);$('fm-req').hidden=!y;plusUI()}
 document.querySelectorAll('input[name=st]').forEach(x=>x.addEventListener('change',yesMode));
 function canFlights(){return mine&&mine.status==='yes'}
-function setTab(n){if(n===2&&!canFlights())n=1;$('tabs').hidden=!canFlights();tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('f1').hidden=n!==1;$('f2').hidden=n!==2;if(n===2)cprefill();$('lock2').innerHTML='';if(n===2&&!unlocked()){$('f2').hidden=true;gate($('lock2'),()=>setTab(2))}}
+let editing=false,sumMsg='';
+const EDIT_UNTIL=new Date('2027-01-16T00:00:00-05:00');
+const canEdit=()=>Date.now()<EDIT_UNTIL;
+const ST_L={yes:"Yes, I'm in! 🎉",maybe:'Maybe, not sure yet',no:'Sadly no'};
+function renderSum(){
+ const m=mine,box=$('mysum');
+ if(!m||editing){box.hidden=true;$('editbar').hidden=!(m&&editing);return}
+ box.hidden=false;$('editbar').hidden=true;$('f1').hidden=true;$('f2').hidden=true;$('tabs').hidden=true;$('addplus').hidden=true;$('lock2').innerHTML='';
+ const when=m.updated?new Date(m.updated).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+ const fl=x=>x?`${fmtD(x)} ${fmtT(x)}`:'';
+ const rows=[['Answer',ST_L[m.status]||m.status],
+  m.status!=='no'&&m.format?['Part of the trip',FMT[m.format]]:null,
+  m.status!=='no'&&(m.ain||m.aout)?['Approximate dates',`${m.ain?fmtD(m.ain):'?'} → ${m.aout?fmtD(m.aout):'?'}`]:null,
+  m.status!=='no'?['+1',m.plus&&m.plus.first?esc(m.plus.first+' '+(m.plus.last||'')):'No']:null,
+  m.booked?['My flights',`${esc(m.out?.flight)} arrives ${fl(m.out?.arr)}<br>${esc(m.ret?.flight)} leaves ${fl(m.ret?.dep)}`]:(m.status==='yes'?['My flights','Not added yet']:null),
+  m.booked&&m.stages?.length?['Stages',m.stages.map(x=>STG[x]).join(' · ')]:null,
+  m.plus&&m.plus.first&&m.status!=='no'?['+1 flights',m.plus.same?'Same as mine':(m.plus.booked?`${esc(m.plus.out?.flight)} → ${esc(m.plus.ret?.flight)}`:'Not added yet')]:null,
+  m.song?['Travel song',esc(m.song)]:null].filter(Boolean);
+ const ed=canEdit();
+ box.innerHTML=`${sumMsg?`<p class="okmsg">${sumMsg}</p>`:''}<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">My RSVP</h2>${when?`<span class="small">Last answer: ${when}</span>`:''}</div>
+  <dl class="sumdl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  <div class="row" style="gap:10px;flex-wrap:wrap">${ed?`<button type="button" class="btn" data-act="edit">✏️ Edit my answer</button>`:''}${m.status==='yes'?`<button type="button" class="btn alt" data-act="flights">✈️ ${m.booked?'Update my flights':'Add my flights'}</button>`:''}${ed&&m.status!=='no'&&!(m.plus&&m.plus.first)?`<button type="button" class="btn alt" data-act="plus">➕ Add a +1</button>`:''}</div>
+  <p class="locknote" style="margin:.9em 0 0">${ed?'Your answer, your dates, the part of the trip you join and your +1 can be changed until <b>January 15, 2027</b>. After that we lock everything in so I can start booking for the group, so take your time until then 🙏 Flights can be added whenever they\'re booked.':'Answers are locked in since January 15 so I can book for the group. You can still add or update your flights any time. Need another change? Just message me on WhatsApp 💛'}</p>`;
+}
+$('mysum').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;sumMsg='';editing=true;
+ if(a==='flights')setTab(2);else{setTab(1);if(a==='plus')$('addplus').click()}
+ $('editbar').scrollIntoView({behavior:'smooth',block:'start'})};
+$('cancel-edit').onclick=()=>{editing=false;filled=false;fillMine();renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'})};
+function setTab(n){if(n===2&&!canFlights())n=1;$('tabs').hidden=!canFlights();tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('f1').hidden=n!==1;$('f2').hidden=n!==2;if(n===2)cprefill();$('lock2').innerHTML='';if(n===2&&!unlocked()){$('f2').hidden=true;gate($('lock2'),()=>setTab(2))}renderSum()}
 $('t1').onclick=()=>setTab(1);$('t2').onclick=()=>setTab(2);
 function renderRsvp(){
  const ok=db&&me&&canWrite!==false;
@@ -995,10 +1029,11 @@ function fillMine(){
  if(m.buddy!=null)$('buddy').checked=m.buddy;
  if(m.plus&&m.plus.first){$('pl-yes').checked=true;set('p-first',m.plus.first);set('p-last',m.plus.last);set('p-email',m.plus.email);set('p-pass',m.plus.passport);if(m.plus.photo){plusPhotoId=m.plus.photo;showPAva()}$('p-same').checked=m.plus.same!==false;const po=m.plus.out||{},pb=m.plus.ret||{};set('p-ono',po.flight);set('p-oarr',po.arr);set('p-bno',pb.flight);set('p-bdep',pb.dep)}
  plusUI();
- $('m1').textContent='Welcome back! Your answers are loaded.';}
+ }
  $('tabs').hidden=!canFlights();
  if(m.status==='yes')$('wa').hidden=false;
- $('addplus').hidden=!(m.status&&m.status!=='no'&&!(m.plus&&m.plus.first));
+ $('addplus').hidden=!(editing&&m.status&&m.status!=='no'&&!(m.plus&&m.plus.first));
+ renderSum();
 }
 function stagesFrom(a,d){const n=x=>x?Number(x.slice(0,10).replace(/-/g,'')):0,A=n(a),D=n(d);if(!A||!D)return[];const st=[];
  if(A<=20270329)st.push('lima');if(A<=20270331&&D>=20270331)st.push('coast');if(A<=20270402&&D>=20270405)st.push('core');if(D>=20270408)st.push('ext');return st}
@@ -1024,7 +1059,7 @@ async function save(msgEl){
   if(r.status==='no')await db.doc('crew/'+me).delete();
   else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,format:r.format,ain:r.ain,aout:r.aout,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated,plus:r.plus?{name:r.plus.first+(r.plus.last?' '+r.plus.last[0]+'.':''),photo:r.plus.photo,same:r.plus.same,out:r.plus.out,ret:r.plus.ret,booked:r.plus.booked,arrive:r.plus.arrive,depart:r.plus.depart}:null});
   $(msgEl).textContent=msgEl==='m2'?'Flights saved, thank you! ✈️':r.status==='no'?'Thank you for letting me know. You\'ll be missed!':r.status==='maybe'?'Got it! Come back and update your answer whenever you know.':'Thank you so much for confirming!! Can\'t wait to share this with you! 🎉 Join the WhatsApp group below, and come back here once your flights are booked to add them (tab 2, My flights).';
-  $('wa').hidden=r.status!=='yes';$('tabs').hidden=r.status!=='yes';$('addplus').hidden=!(r.status!=='no'&&!r.plus);notifyMaya('rsvp',r);if(r.status==='yes'&&msgEl==='m1')confetti();if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
+  $('wa').hidden=r.status!=='yes';$('tabs').hidden=r.status!=='yes';$('addplus').hidden=!(r.status!=='no'&&!r.plus);notifyMaya('rsvp',r);mine=r;editing=false;sumMsg=$(msgEl).textContent;renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'});if(r.status==='yes'&&msgEl==='m1')confetti();if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$(msgEl).textContent='Couldn\'t save just now. Please try again in a moment.'}
 }
 
