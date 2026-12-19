@@ -266,15 +266,15 @@ footer{background:var(--ind);color:#ffe2da}
  <div class="awayu"></div>
  <div class="band"><div class="wrap">
   <h2>The dates to remember <svg class="sunico" aria-hidden="true"><use href="#sun"/></svg></h2>
-  <p style="max-width:62ch">The days <b>all together are April 1 to 5</b>. That's the part I'd love everyone to be there for. Want more of Peru? Come earlier between <b>March 26 and 29</b> for Lima and the desert coast and stay on for a second adventure until April 9. Dates are approximate for now.</p>
+  <p style="max-width:62ch">There are two ways to come. The <b>Core Celebration, April 1 to 5</b>, is the part I'd love everyone to be there for: come for those days and travel on your own before and after if you like. Or <b>come early and stay longer</b>: I'll organise the whole trip so we travel all together from Lima until April 9. Dates are approximate for now.</p>
   <div class="formats">
    <div class="fmt"><span class="tag">All together</span>
     <div class="d">Core Celebration</div><b>Thursday April 1 → Monday April 5</b>
-    <ul><li>Cusco, then the Sacred Valley</li><li>The birthday weekend in a house for all of us, my treat</li><li>Machu Picchu to finish</li></ul>
+    <ul><li>Just these days together. Before and after you're free</li><li>Cusco, then the Sacred Valley</li><li>The birthday weekend in a house for all of us, my treat</li><li>Machu Picchu to finish</li></ul>
     </div>
    <div class="fmt full"><span class="tag">For those who want more</span>
     <div class="d">Come early, stay longer</div><b>Arrive March 26–29 · stay until April 9</b>
-    <ul><li>Lima and its food</li><li>The desert coast: Paracas, Ica, Huacachina</li><li>The Core Celebration</li><li>A second adventure: Amazon, Arequipa or another option</li></ul></div>
+    <ul><li>The whole trip all together, organised by me</li><li>Lima and its food</li><li>The desert coast: Paracas, Ica, Huacachina</li><li>The Core Celebration</li><li>A second adventure: Amazon, Arequipa or another option</li></ul></div>
   </div>
  </div></div>
  <div class="band teal" style="text-align:center"><div class="wrap"><p style="max-width:34ch;margin:0 auto;font:700 clamp(19px,2.6vw,26px)/1.45 'Josefin Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase">From the Pacific desert to the Andes and the Amazon, Peru carries thousands of years of Inca and pre-Inca civilisations and one of the richest cuisines in the world. Come taste it with me.</p></div></div>
@@ -520,6 +520,10 @@ footer{background:var(--ind);color:#ffe2da}
     <label class="opt"><input type="radio" name="st" id="st-maybe" value="maybe">Maybe, not sure yet</label>
     <label class="opt"><input type="radio" name="st" id="st-no" value="no">Sadly no</label></fieldset>
    <div id="yesx" hidden>
+    <fieldset style="margin-bottom:14px"><legend>How do you want to come? *</legend>
+    <label class="opt"><input type="radio" name="fm" id="fm-core" value="core">Core Celebration only (April 1–5). I travel on my own before and after</label>
+    <label class="opt"><input type="radio" name="fm" id="fm-trip" value="trip">Come early, stay longer: the whole trip all together</label>
+    <label class="opt"><input type="radio" name="fm" id="fm-unsure" value="unsure">Not sure yet</label></fieldset>
     <p class="small muted" style="margin:.2em 0 .6em">Optional, just for fun:</p>
     <div><b>A profile photo</b> <span class="small muted">(shown on The Crew)</span>
      <div class="row" style="margin-top:8px"><span id="r-ava"></span><label class="btn alt" style="font-size:15px;min-height:44px;cursor:pointer">Choose a photo<input type="file" id="r-photo" accept="image/*" hidden></label><span id="r-pm" class="small" role="status"></span></div></div>
@@ -800,6 +804,7 @@ function showAva(){$('r-ava').innerHTML=photoId?avatar(photoId,$('r-first').valu
 $('r-photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!assets){$('r-pm').textContent='Photos can\'t be added from this view.';return}
  $('r-pm').textContent='Uploading…';try{const b=await shrink(f);const r=await assets.upload(b,{type:'image/jpeg'});photoId=r.id;showAva();$('r-pm').textContent='Looking good! It saves with your RSVP.'}catch(x){$('r-pm').textContent=x?.code==='unsupported_type'?x.message:'Couldn\'t upload this photo. Try another one.'}};
 let db=null,user=null,me=null,isOwner=false,canWrite=null,crew=[],posts=[],replies=[],mine=null,all=[];
+const FMT={core:'Core only',trip:'Whole trip together',unsure:'Format not sure'};
 const STG={lima:'Lima',coast:'South Coast',core:'Core',ext:'Extension'};
 const fmtD=s=>{if(!s)return'';const[y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
 const fmtT=s=>s&&s.length>10?s.slice(11,16):'';
@@ -842,7 +847,7 @@ function fillMine(){
  const set=(i,v)=>{if(v!=null&&$(i))$(i).value=v};
  const nm=(m.name||'').split(' ');set('r-first',m.first??nm[0]);set('r-last',m.last??nm.slice(1).join(' '));set('r-email',m.email??m.contact);
  set('r-song',m.song);if(imgSrc(m.photo)){photoId=m.photo;showAva()}set('r-ext',m.ext);set('r-diet',m.diet);set('r-msg',m.message);
- if(m.status)$('st-'+m.status).checked=true;yesMode();
+ if(m.status)$('st-'+m.status).checked=true;if(m.format&&$('fm-'+m.format))$('fm-'+m.format).checked=true;yesMode();
  const o=m.out||{},b=m.ret||{};set('o-no',o.flight);set('o-from',o.from);set('o-dep',o.dep);set('o-arr',o.arr);set('b-no',b.flight);set('b-dep',b.dep);set('d-legs',m.domestic);
  if(m.buddy!=null)$('buddy').checked=m.buddy;
  $('m1').textContent='Welcome back! Your answers are loaded.';}
@@ -857,18 +862,18 @@ function gather(){
  const booked=st==='yes'&&!!(out.flight&&out.arr&&ret.flight&&ret.dep);
  const arrive=booked?out.arr.slice(0,10):'',depart=booked?ret.dep.slice(0,10):'';
  return{first,last,name:(first+' '+last).trim(),email:$('r-email').value.trim(),contact:$('r-email').value.trim(),status:st,message:$('r-msg').value.trim(),
-  song:st==='yes'?$('r-song').value.trim():'',photo:st==='yes'?(photoId||''):'',ext:$('r-ext').value,diet:$('r-diet').value.trim(),
+  song:st==='yes'?$('r-song').value.trim():'',format:st==='yes'?(document.querySelector('input[name=fm]:checked')?.value||''):'',photo:st==='yes'?(photoId||''):'',ext:$('r-ext').value,diet:$('r-diet').value.trim(),
   booked,arrive,depart,stages:booked?stagesFrom(arrive,depart):(st==='yes'?['core']:[]),out:st==='yes'?out:{},ret:st==='yes'?ret:{},domestic:st==='yes'?$('d-legs').value.trim():'',buddy:$('buddy').checked}
 }
 async function save(msgEl){
  const r=gather();
- if(!r.first||!r.last||!r.email||!r.status){$(msgEl).textContent='Please fill in the fields marked *.';setTab(1);return}
+ if(!r.first||!r.last||!r.email||!r.status||(r.status==='yes'&&!r.format)){$(msgEl).textContent='Please fill in the fields marked *.';setTab(1);return}
  if(msgEl==='m2'&&!r.booked){$(msgEl).textContent='Please fill in the flight fields marked *.';return}
  r.updated=Date.now();$(msgEl).textContent='Saving…';
  try{
   await db.doc('rsvp/'+me).set(r);
   if(r.status==='no')await db.doc('crew/'+me).delete();
-  else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated});
+  else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,format:r.format,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated});
   $(msgEl).textContent=msgEl==='m2'?'Flights saved, thank you! ✈️':r.status==='no'?'Thank you for letting me know. You\'ll be missed!':r.status==='maybe'?'Got it! Come back and update your answer whenever you know.':'You\'re in! 🎉 Join the WhatsApp group below, and come back here once your flights are booked to add them (tab 2, My flights).';
   $('wa').hidden=r.status!=='yes';$('tabs').hidden=r.status!=='yes';notifyMaya('rsvp',r);if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$(msgEl).textContent='Couldn\'t save just now. Please try again in a moment.'}
@@ -883,8 +888,8 @@ function renderAdmin(){
   b.textContent='Deleting…';try{await db.doc('crew/'+b.dataset.del).delete();await db.doc('rsvp/'+b.dataset.del).delete()}catch(x){b.textContent='Could not delete'}};
  const cnt=s=>all.filter(r=>r.status!=='no'&&(r.stages||[]).includes(s)).length;
  const by=s=>all.filter(r=>r.status===s);
- const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.booked?' · booked':''}</td><td>${fmtD(r.arrive)} → ${fmtD(r.depart)}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)} ${esc(r.ret?.flight)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td><td><button class="lnk" data-del="${esc(r.id)}">Delete</button></td></tr>`;
- $('admin').innerHTML=`<h2>Maya's admin view</h2><p class="small muted">Only you see this.</p><div class="kpis"><div><b>${by('yes').length}</b>Yes</div><div><b>${by('maybe').length}</b>Maybe</div><div><b>${by('no').length}</b>Sadly no</div><div><b>${all.filter(r=>r.booked).length}</b>Booked</div>${Object.keys(STG).map(s=>`<div><b>${cnt(s)}</b>${STG[s]}</div>`).join('')}</div>
+ const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.format?' · '+FMT[r.format]:''}${r.booked?' · booked':''}</td><td>${fmtD(r.arrive)} → ${fmtD(r.depart)}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)} ${esc(r.ret?.flight)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td><td><button class="lnk" data-del="${esc(r.id)}">Delete</button></td></tr>`;
+ $('admin').innerHTML=`<h2>Maya's admin view</h2><p class="small muted">Only you see this.</p><div class="kpis"><div><b>${by('yes').length}</b>Yes</div><div><b>${by('maybe').length}</b>Maybe</div><div><b>${by('no').length}</b>Sadly no</div><div><b>${all.filter(r=>r.booked).length}</b>Booked</div><div><b>${all.filter(r=>r.status==='yes'&&r.format==='trip').length}</b>Whole trip together</div><div><b>${all.filter(r=>r.status==='yes'&&r.format==='core').length}</b>Core only</div><div><b>${all.filter(r=>r.status==='yes'&&r.format==='unsure').length}</b>Format not sure</div>${Object.keys(STG).map(s=>`<div><b>${cnt(s)}</b>${STG[s]}</div>`).join('')}</div>
  <p><b>Still maybe:</b> ${by('maybe').map(r=>esc(r.name)).join(', ')||'nobody'}</p>
  <div class="scroll"><table class="adm stack"><thead><tr><th>Name</th><th>Contact</th><th>Status</th><th>Dates</th><th>Stages</th><th>Extension</th><th>Diet</th><th>Flights</th><th>Song</th><th>Message</th><th></th></tr></thead><tbody>${all.sort((a,b)=>(b.updated||0)-(a.updated||0)).map(row).join('')||'<tr><td colspan="10">No answers yet.</td></tr>'}</tbody></table></div>`;
 }
@@ -936,7 +941,7 @@ function renderCrew(){
  const frow=x=>x.booked?`<tr><td><b>${esc(x.name)}</b></td><td>${dt(x.out?.arr||x.arrive)}</td><td>${esc(x.out?.flight)}${x.out?.from?` <span class="muted">from ${esc(x.out.from)}</span>`:''}<br><span class="small muted">leaves ${dt(x.out?.dep)}</span></td><td>${dt(x.ret?.dep||x.depart)}</td><td>${esc(x.ret?.flight)}</td><td>${esc(x.domestic)||'<span class="muted">–</span>'}</td></tr>`
   :`<tr><td><b>${esc(x.name)}</b></td><td colspan="5" class="muted">Ticket not booked yet</td></tr>`;
  el.innerHTML=`<div class="kpis"><div><b>${yes.length}</b>Coming</div><div><b>${bk.length}</b>Tickets booked</div>${maybe.length?`<div><b>${maybe.length}</b>Maybe</div>`:''}</div>
- <h2>Who's joining</h2>${yes.length?`<div class="who">${yes.map(x=>`<div class="card"><div class="row" style="margin-bottom:8px">${avatar(x.photo,x.name)}<h3 style="margin:0">${esc(x.name)}</h3></div><div class="st" style="color:var(--tea)">${x.booked?'Coming · ticket booked ✈':'Coming · ticket not booked yet'}</div>${x.booked?`<p class="small" style="margin:.4em 0">${fmtD(x.arrive)} → ${fmtD(x.depart)}<br>${(x.stages||[]).map(s=>STG[s]).join(' · ')}</p>`:''}${x.song?`<p class="song">♪ ${esc(x.song)}</p>`:''}${x.buddy?'<p class="small muted" style="margin:.4em 0 0">Happy to travel together</p>':''}</div>`).join('')}</div>`:'<p class="muted">No confirmed explorers yet.</p>'}
+ <h2>Who's joining</h2>${yes.length?`<div class="who">${yes.map(x=>`<div class="card"><div class="row" style="margin-bottom:8px">${avatar(x.photo,x.name)}<h3 style="margin:0">${esc(x.name)}</h3></div><div class="st" style="color:var(--tea)">${x.booked?'Coming · ticket booked ✈':'Coming · ticket not booked yet'}</div>${x.format?`<div class="small" style="margin-top:2px">${FMT[x.format]}</div>`:''}${x.booked?`<p class="small" style="margin:.4em 0">${fmtD(x.arrive)} → ${fmtD(x.depart)}<br>${(x.stages||[]).map(s=>STG[s]).join(' · ')}</p>`:''}${x.song?`<p class="song">♪ ${esc(x.song)}</p>`:''}${x.buddy?'<p class="small muted" style="margin:.4em 0 0">Happy to travel together</p>':''}</div>`).join('')}</div>`:'<p class="muted">No confirmed explorers yet.</p>'}
  ${maybe.length?`<p class="small muted" style="margin-top:14px">Still thinking about it: ${maybe.map(x=>esc(x.name)).join(', ')}</p>`:''}
  <h2 style="margin-top:32px">Flights</h2><p>Everyone who's coming. Flights appear as soon as they're added in the RSVP (tab 2).</p>
  ${days.length>1?`<p><label class="small" style="display:inline-flex;gap:8px;align-items:center;white-space:nowrap">Arriving on <select id="fday"><option value="">All dates</option>${days.map(d=>`<option value="${d}" ${d===fDay?'selected':''}>${fmtD(d)}</option>`).join('')}</select></label></p>`:''}
