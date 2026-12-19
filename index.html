@@ -673,7 +673,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
  <span>Made with love · Peru, spring 2027</span>
  <span class="small">Explorers only: entry with the code. <button class="lnk" style="color:inherit;opacity:.6" onclick="window.mayaLogin&&mayaLogin()">Maya's login</button></span>
 </div><p class="small" style="margin:10px auto 0;max-width:1180px;opacity:.85">Music: El Cóndor Pasa by Daniel Alomía Robles, instrumental version by Pracchia-78 (<a href="https://commons.wikimedia.org/wiki/File:Daniel_Alom%C3%ADa_Robles_-_El_C%C3%B3ndor_Pasa.ogg" target="_blank" rel="noopener" style="color:inherit">public domain, Wikimedia Commons</a>).</p></footer>
-<audio id="bgm" loop preload="none"><source src="audio/el-condor-pasa.mp3" type="audio/mpeg"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/Daniel_Alom%C3%ADa_Robles_-_El_C%C3%B3ndor_Pasa.ogg/Daniel_Alom%C3%ADa_Robles_-_El_C%C3%B3ndor_Pasa.ogg.mp3" type="audio/mpeg"><source src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Daniel_Alom%C3%ADa_Robles_-_El_C%C3%B3ndor_Pasa.ogg" type="audio/ogg"></audio>
+<audio id="bgm" loop preload="none"><source src="audio/el-condor-pasa.mp3" type="audio/mpeg"></audio>
 <button id="mus" class="mus" type="button" hidden aria-pressed="false" aria-label="Music"><span aria-hidden="true">🔇</span></button>
 
 <script>window.FIREBASE_CONFIG={"apiKey": "AIzaSyCYgB9TpC1ViQODfXK-MjvhKRwX7x21qK4", "authDomain": "expedition-peru-maya.firebaseapp.com", "projectId": "expedition-peru-maya", "storageBucket": "expedition-peru-maya.firebasestorage.app", "messagingSenderId": "463042340213", "appId": "1:463042340213:web:26566bc5e3df4b75ac5f3c", "recaptchaKey": "6Lde8ksuAAAAAIh7pmu82hBouWRaLSWhYy6Jegxt"}</script>
@@ -883,7 +883,7 @@ function unlocked(){return store.get('peru30-code')===CODE}
 const bgm=$('bgm'),mus=$('mus');let musOn=false;
 function musUI(){mus.hidden=bgm.networkState===3;mus.setAttribute('aria-pressed',musOn);mus.firstElementChild.textContent=musOn?'🔊':'🔇';mus.setAttribute('aria-label',musOn?'Turn the music off':'Turn the music on')}
 function musicStart(){if(store.get('peru30-music')==='off'){musUI();return}bgm.volume=0;musOn=true;musUI();bgm.play().then(()=>{let v=0;const f=setInterval(()=>{v+=.03;bgm.volume=Math.min(.35,v);if(v>=.35)clearInterval(f)},120)}).catch(()=>{musOn=false;musUI()})}
-bgm.querySelector('source:last-child').addEventListener('error',()=>{musOn=false;mus.hidden=true});
+bgm.querySelector('source').addEventListener('error',()=>{musOn=false;mus.hidden=true});
 mus.onclick=()=>{if(musOn){bgm.pause();musOn=false;store.set('peru30-music','off')}else{store.set('peru30-music','on');bgm.volume=.35;bgm.play().then(()=>{musOn=true;musUI()}).catch(()=>{});musOn=true}musUI()};
 if(store.get('peru30-code')===CODE){musUI();if(store.get('peru30-music')!=='off'){const first=()=>{removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!musOn&&store.get('peru30-music')!=='off')musicStart()};addEventListener('pointerdown',first,true);addEventListener('keydown',first,true)}}
 function gate(el,after){
