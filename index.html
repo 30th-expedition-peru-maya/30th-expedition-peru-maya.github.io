@@ -364,9 +364,13 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
    <figure class="pol"><img loading="lazy" src="img/family-old.jpg" alt="An old sepia family portrait in a garden"><figcaption>Even further back</figcaption></figure>
   </div>
  </div></div>
- <div class="band mag"><div class="wrap story" style="align-items:center">
-  <div><h2>Road Trip in Peru</h2><p>I made this playlist for a road trip with my family in Peru a few years ago and the name stuck. It's not Peruvian music but the Latin American songs I've loved since I was little plus lots of recent ones. Don't worry there's Bad Bunny. Add your favourite travel song in your RSVP and it goes in too.</p></div>
-  <p id="spot"><span class="tag prov" style="color:#fff">Spotify link coming soon</span></p>
+ <div class="band mag"><div class="wrap">
+  <h2>The music of our trip</h2>
+  <p>Two playlists on Spotify. One to get you in the mood now and one we build together for the road.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px">
+   <div class="card" style="background:#fff7ef;color:#551020"><h3 style="color:#551020">1 · Road Trip in Peru</h3><p>To get you in the Latin mood. I made it on a road trip with my family in Peru and I still keep feeding it. It's the Latin music I've loved since I was little. A bit of everything but a lot of reggaeton 💃 Don't worry there's Bad Bunny.</p><a class="btn" href="https://open.spotify.com/playlist/7jWLjPOrEIpq5XAymhQGjf" target="_blank" rel="noopener">Listen on Spotify</a></div>
+   <div class="card" style="background:#fff7ef;color:#551020"><h3 style="color:#551020">2 · 30th Expedition in Peru</h3><p>Our trip's playlist and it's collaborative. Tell me your favourite song when you RSVP and I'll add it. Or add the songs you love yourself whenever you like. This is what we'll play on the road.</p><a class="btn" href="https://open.spotify.com/playlist/72Y1JPHul6nfWyjrxkG93A" target="_blank" rel="noopener">Open and add songs</a></div>
+  </div>
  </div></div>
  <div class="band sand"><div class="wrap">
   <h2>Glimpses of Peru</h2>
@@ -1215,7 +1219,7 @@ function renderCrew(){
  <p class="small muted">Red: all together, April 1–5.</p>
  <div class="kpis">${Object.keys(STG).map(s=>`<div><b>${per(s)}</b>${STG[s]}</div>`).join('')}</div>`:''}
  ${buddies.length?`<h2 style="margin-top:28px">Flight buddies</h2><div class="grid">${buddies.map(([k,n])=>`<div class="card"><h3>${esc(k)}</h3><p style="margin:0">${n.map(esc).join(', ')}</p></div>`).join('')}</div>`:''}
- ${yes.some(x=>x.song)?`<h2 style="margin-top:28px">The crew's travel songs</h2><p>Every explorer's pick, headed for the "Road Trip in Peru" playlist.</p><ol>${yes.filter(x=>x.song).map(x=>`<li><b>${esc(x.song)}</b> · ${esc(x.name)}</li>`).join('')}</ol>`:''}`;
+ ${yes.some(x=>x.song)?`<h2 style="margin-top:28px">The crew's travel songs</h2><p>Every explorer's pick, headed for our "30th Expedition in Peru" playlist.</p><ol>${yes.filter(x=>x.song).map(x=>`<li><b>${esc(x.song)}</b> · ${esc(x.name)}</li>`).join('')}</ol>`:''}`;
  el.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{const k=b.dataset.sort;if(fSort===k)fDir=-fDir;else{fSort=k;fDir=1}renderCrew()});
  if($('fday'))$('fday').onchange=e=>{fDay=e.target.value;renderCrew()};
 }
@@ -1280,7 +1284,7 @@ $('maiaf').onsubmit=async e=>{e.preventDefault();const q=$('maiai').value.trim()
  }catch(x){w.className='mm bot';w.textContent='Sorry, I can\'t answer right now. Try again in a minute, or ask in Base Camp.'}};
 
 // ---------- playlist ----------
-if(SPOTIFY_URL)$('spot').innerHTML=`<a class="btn sun" href="${SPOTIFY_URL}" target="_blank" rel="noopener">Open the playlist on Spotify</a>`;
+if(SPOTIFY_URL&&$('spot'))$('spot').innerHTML=`<a class="btn sun" href="${SPOTIFY_URL}" target="_blank" rel="noopener">Open the playlist on Spotify</a>`;
 
 document.querySelectorAll('.awayu').forEach((e,i)=>{if(i%2)e.classList.add('alt')});
 route();boot();
