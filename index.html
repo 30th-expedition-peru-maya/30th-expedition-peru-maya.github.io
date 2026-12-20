@@ -46,6 +46,7 @@ header{position:sticky;top:0;z-index:20;background:var(--ind);color:#fff}
 .astg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.astg div{border-radius:10px;padding:10px;font-weight:700}.astg b{display:block;font:900 30px 'Londrina Solid',sans-serif}
 .aask{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff8e6;color:var(--ink);border:2px solid #d81b6a;font-size:14px;font-weight:700}.aask[hidden]{display:none}.aask button{font:inherit;font-weight:800;border:2px solid #551020;background:#fff;color:#551020;border-radius:99px;padding:6px 12px;cursor:pointer;min-height:40px}.aask small{font-weight:500}
 .crewbox{margin-top:18px;padding:22px 24px;border-radius:12px;background:#f5c518;color:#551020}.crewbox h2{margin:.3em 0;color:#551020}.crewbox .btn{background:#551020;color:#fff}.cbstack{display:flex;flex-wrap:wrap;padding-left:12px}.cbstack .ava{width:52px;height:52px;margin-left:-12px;border:3px solid #f5c518;border-radius:50%;object-fit:cover;font-size:20px}.cbstack .more{background:#551020;color:#f5c518}
+.ftime{font-size:18px;font-weight:800;margin-top:2px}.ftime em{font-style:normal;background:#551020;color:#fff;border-radius:6px;padding:1px 6px;margin-left:2px}.p1{background:#d81b6a;color:#fff;border-radius:6px;padding:1px 5px;font-size:12px;font-weight:800}
 .ffil{display:flex;flex-wrap:wrap;gap:10px 14px;margin:6px 0 10px}.fsel{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;flex:1 1 160px;max-width:230px}.fsel select{font:inherit;font-weight:500;min-height:44px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .fcard{background:#fff8e6;color:var(--ink);border:3px solid #551020;border-radius:14px;padding:16px;box-shadow:4px 4px 0 #551020}
@@ -720,7 +721,8 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
    <fieldset><legend>Flight home</legend><div class="two">
     <label>Flight number *<input id="b-no" placeholder="AF501" required></label>
     <label>Flying back to (city or airport)<input id="b-to" placeholder="Paris, London, Zurich…"></label>
-    <label>Departure date &amp; time *<input type="datetime-local" id="b-dep" required></label></div></fieldset>
+    <label>Departure date &amp; time *<input type="datetime-local" id="b-dep" required></label>
+    <label>Arrival back home, date &amp; time<input type="datetime-local" id="b-arr"></label></div></fieldset>
    <label>Flights inside Peru, if booked <span class="small muted">(e.g. LA2023 Lima → Cusco, Apr 1, 14:05)</span><textarea id="d-legs" rows="2"></textarea></label>
    <fieldset><legend>Confirm your itinerary *</legend><p class="small" style="margin:0 0 .4em">Now that your tickets are booked, tick every stage you'll join so Maya knows where to count you in.</p>
      <label class="opt"><input type="checkbox" id="cs-lima">Lima · Mar 26–29</label>
@@ -1181,7 +1183,7 @@ function fillMine(){
  const nm=(m.name||'').split(' ');set('r-first',m.first??nm[0]);set('r-last',m.last??nm.slice(1).join(' '));set('r-email',m.email??m.contact);
  set('r-song',m.song);set('r-insta',m.insta?'@'+m.insta:'');if(imgSrc(m.photo)){photoId=m.photo;showAva()}set('r-ext',m.ext);set('r-exto',m.extOther);extUI();set('r-diet',m.diet);set('r-pass',m.passport);set('r-msg',m.message);
  if(m.status)$('st-'+m.status).checked=true;if(m.format&&$('fm-'+m.format))$('fm-'+m.format).checked=true;if(m.ain)$('r-ain').value=m.ain;if(m.confirmed&&m.stages)cfill(m.stages);if(m.aout)$('r-aout').value=m.aout;if(m.cfrom)$('r-cfrom').value=m.cfrom;if(m.cto)$('r-cto').value=m.cto;yesMode();
- const o=m.out||{},b=m.ret||{};set('o-no',o.flight);set('o-from',o.from);set('o-dep',o.dep);set('o-arr',o.arr);set('b-no',b.flight);set('b-to',b.to);set('b-dep',b.dep);set('d-legs',m.domestic);
+ const o=m.out||{},b=m.ret||{};set('o-no',o.flight);set('o-from',o.from);set('o-dep',o.dep);set('o-arr',o.arr);set('b-no',b.flight);set('b-to',b.to);set('b-dep',b.dep);set('b-arr',b.arr);set('d-legs',m.domestic);
  if(m.buddy!=null)$('buddy').checked=m.buddy;
  if(m.plus&&m.plus.first){$('pl-yes').checked=true;set('p-first',m.plus.first);set('p-last',m.plus.last);set('p-email',m.plus.email);set('p-pass',m.plus.passport);if(m.plus.photo){plusPhotoId=m.plus.photo;showPAva()}$('p-same').checked=m.plus.same!==false;const po=m.plus.out||{},pb=m.plus.ret||{};set('p-ono',po.flight);set('p-ofrom',po.from);set('p-oarr',po.arr);set('p-bno',pb.flight);set('p-bto',pb.to);set('p-bdep',pb.dep)}
  plusUI();
@@ -1226,7 +1228,7 @@ const igH=v=>{v=(v||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'
 const IGI='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>';
 function gather(){
  const st=document.querySelector('input[name=st]:checked')?.value||'';const first=$('r-first').value.trim(),last=$('r-last').value.trim();
- const out={flight:$('o-no').value.trim().toUpperCase(),from:placeNorm($('o-from').value||$('r-cfrom').value).v,dep:$('o-dep').value,arr:$('o-arr').value},ret={flight:$('b-no').value.trim().toUpperCase(),to:placeNorm($('b-to').value||$('r-cto').value).v,dep:$('b-dep').value};
+ const out={flight:$('o-no').value.trim().toUpperCase(),from:placeNorm($('o-from').value||$('r-cfrom').value).v,dep:$('o-dep').value,arr:$('o-arr').value},ret={flight:$('b-no').value.trim().toUpperCase(),to:placeNorm($('b-to').value||$('r-cto').value).v,dep:$('b-dep').value,arr:$('b-arr').value};
  const booked=st==='yes'&&!!(out.flight&&out.arr&&ret.flight&&ret.dep);
  const arrive=booked?out.arr.slice(0,10):'',depart=booked?ret.dep.slice(0,10):'';
  return{first,last,name:(first+' '+last).trim(),email:$('r-email').value.trim(),contact:$('r-email').value.trim(),status:st,message:$('r-msg').value.trim(),
@@ -1338,7 +1340,7 @@ $('gmaya').onchange=renderGuide;
 renderGuide();
 // ---------- flight screenshot ----------
 function shrinkImg(file,max){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res(c.toDataURL('image/jpeg',.85))};im.onerror=rej;im.src=URL.createObjectURL(file)})}
-const FPROMPT='This image is a flight booking, e-ticket or boarding pass. Extract the flights as JSON with this exact shape: {"outbound":{"flight":"","from":"","dep":"","arr":""},"return":{"flight":"","to":"","dep":""},"domestic":""}. "outbound" is the flight that arrives in Lima (LIM), "return" is the flight that leaves Peru. "flight" is airline code plus number like AF500. "from" is the departure city of the outbound flight. "to" is the final arrival city of the return flight. Dates and times as local time in the format YYYY-MM-DDTHH:MM. "domestic" lists any flights inside Peru as one short line each, like "LA2023 Lima → Cusco, 2027-04-01 14:05". Use "" for anything you cannot read. Never guess. Return only JSON.';
+const FPROMPT='This image is a flight booking, e-ticket or boarding pass. Extract the flights as JSON with this exact shape: {"outbound":{"flight":"","from":"","dep":"","arr":""},"return":{"flight":"","to":"","dep":"","arr":""},"domestic":""}. "outbound" is the flight that arrives in Lima (LIM), "return" is the flight that leaves Peru. "flight" is airline code plus number like AF500. "from" is the departure city of the outbound flight. "to" is the final arrival city of the return flight and "arr" its final arrival date and time there. Dates and times as local time in the format YYYY-MM-DDTHH:MM. "domestic" lists any flights inside Peru as one short line each, like "LA2023 Lima → Cusco, 2027-04-01 14:05". Use "" for anything you cannot read. Never guess. Return only JSON.';
 $('f-manual').onclick=()=>{$('f-shotm').textContent='';$('o-no').focus()};
 $('f-shot').onchange=async e=>{const fs=[...e.target.files].slice(0,6);e.target.value='';if(!fs.length)return;const m=$('f-shotm');
  const ok=v=>typeof v==='string'&&v.trim();const dt=v=>ok(v)&&/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v)?v.slice(0,16):'';
@@ -1346,12 +1348,12 @@ $('f-shot').onchange=async e=>{const fs=[...e.target.files].slice(0,6);e.target.
  try{const ai=await window.claude?.use('ai');if(!ai||!ai.read)throw 0;
   for(let i=0;i<fs.length;i++){m.textContent=fs.length>1?`Reading screenshot ${i+1} of ${fs.length}…`:'Reading your booking…';
    try{const url=await shrinkImg(fs[i],1600);let t=await ai.read(FPROMPT,url);t=t.replace(/^```(json)?|```$/g,'').trim();const j=JSON.parse(t);read++;
-    const jo=j.outbound||{},jb=j.return||{};for(const k of['flight','from','dep','arr'])if(!o[k]&&ok(jo[k]))o[k]=jo[k];for(const k of['flight','to','dep'])if(!b[k]&&ok(jb[k]))b[k]=jb[k];
+    const jo=j.outbound||{},jb=j.return||{};for(const k of['flight','from','dep','arr'])if(!o[k]&&ok(jo[k]))o[k]=jo[k];for(const k of['flight','to','dep','arr'])if(!b[k]&&ok(jb[k]))b[k]=jb[k];
     if(ok(j.domestic))j.domestic.split('\n').map(x=>x.trim()).filter(x=>x&&!dom.includes(x)).forEach(x=>dom.push(x))}catch(x){failed++}}
   if(!read)throw 0;
   let n=0;const put=(id,v)=>{if(v){$(id).value=v;n++}};
   put('o-no',ok(o.flight)?o.flight.replace(/\s/g,'').toUpperCase():'');put('o-from',ok(o.from)?o.from.trim():'');put('o-dep',dt(o.dep));put('o-arr',dt(o.arr));
-  put('b-no',ok(b.flight)?b.flight.replace(/\s/g,'').toUpperCase():'');put('b-to',ok(b.to)?b.to.trim():'');put('b-dep',dt(b.dep));if(dom.length&&!$('d-legs').value.trim())put('d-legs',dom.join('\n'));
+  put('b-no',ok(b.flight)?b.flight.replace(/\s/g,'').toUpperCase():'');put('b-to',ok(b.to)?b.to.trim():'');put('b-dep',dt(b.dep));put('b-arr',dt(b.arr));if(dom.length&&!$('d-legs').value.trim())put('d-legs',dom.join('\n'));
   m.textContent=n?`Done! I filled in ${n} field${n>1?'s':''}${fs.length>1?` from ${read} screenshot${read>1?'s':''}`:''}.${failed?` I couldn't read ${failed} of them.`:''} Please check everything below, then save.`:'I couldn\'t read any flight on these images. Try a clearer screenshot or enter it manually.';
  }catch(x){m.textContent='Sorry, I couldn\'t read this screenshot. Try another one or enter your flights manually.'}};
 
@@ -1396,8 +1398,8 @@ function renderCrew(){
  <h2 style="margin-top:32px">Flights</h2><p>Everyone who's coming. Flights appear as soon as they're added in the RSVP (tab 2).</p>
  <div class="ffil" ${bk.length?'':'hidden'}>${sel('ffrom','Flying from',fFrom,froms)}${sel('fday','Arriving in Lima on',fDay,days,fmtD)}${sel('fat','Arrival time',fAT,Object.keys(TS),k=>TS[k])}${sel('fback','Leaving Peru on',fBack,bdays,fmtD)}${sel('fbt','Departure time',fBT,Object.keys(TS),k=>TS[k])}${sel('fto','Going back to',fTo,tos)}</div>
  ${filt?`<p class="small" style="margin:0 0 10px">${rows.length} of ${bk.length} booked explorer${bk.length>1?'s':''} match · <button class="lnk" id="fclear" style="color:var(--ink)">Clear filters</button></p>`:''}
- <div class="scroll"><table class="ftab2"><thead><tr><th class="fn">${th2('name','Explorer')}</th><th class="ho">${th2('arr','✈ Arrives in Lima')}</th><th class="ho">From</th><th class="hr">${th2('back','🏠 Leaves Peru')}</th><th class="hr">Going back to</th><th class="hd">Inside Peru</th></tr></thead><tbody>
- ${rows.map(x=>`<tr><td class="fn">${esc(x.name)}${x.isPlus?`<span>+1 of ${esc(x.plusOf)}</span>`:''}</td><td class="co"><b>${fmtD(x.out?.arr||x.arrive)}</b> ${fmtT(x.out?.arr||x.arrive)}</td><td class="co"><b>${esc(cityN(x.out?.from)||'–')}</b><span>${esc(x.out?.flight||'')}${x.out?.dep?' · leaves '+fmtD(x.out.dep)+' '+fmtT(x.out.dep):''}</span></td><td class="cr"><b>${fmtD(x.ret?.dep||x.depart)}</b> ${fmtT(x.ret?.dep||x.depart)}</td><td class="cr"><b>${esc(cityN(x.ret?.to)||'–')}</b><span>${esc(x.ret?.flight||'')}</span></td><td class="cd">${esc(x.domestic)||'–'}</td></tr>`).join('')}
+ <div class="scroll"><table class="ftab2"><thead><tr><th class="fn">${th2('name','Explorer')}</th><th class="ho">From</th><th class="ho">${th2('arr','✈ Arrives in Lima')}</th><th class="hr">${th2('back','🏠 Leaves Peru')}</th><th class="hr">Going back to</th><th class="hd">Inside Peru</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td class="fn">${esc(x.name)}${x.isPlus?`<span>+1 of ${esc(x.plusOf)}</span>`:''}</td><td class="co"><b>${esc(cityN(x.out?.from)||'–')}</b>${x.out?.dep?`<div class="ftime">${fmtD(x.out.dep)} <em>${fmtT(x.out.dep)}</em></div>`:''}<span>${esc(x.out?.flight||'')}</span></td><td class="co"><div class="ftime">${fmtD(x.out?.arr||x.arrive)} <em>${fmtT(x.out?.arr||x.arrive)}</em>${x.out?.dep&&x.out?.arr&&d10(x.out.arr)>d10(x.out.dep)?` <sup class="p1">+${Math.round((new Date(d10(x.out.arr))-new Date(d10(x.out.dep)))/864e5)}</sup>`:''}</div></td><td class="cr"><div class="ftime">${fmtD(x.ret?.dep||x.depart)} <em>${fmtT(x.ret?.dep||x.depart)}</em></div><span>${esc(x.ret?.flight||'')}</span></td><td class="cr"><b>${esc(cityN(x.ret?.to)||'–')}</b>${x.ret?.arr?`<div class="ftime">${fmtD(x.ret.arr)} <em>${fmtT(x.ret.arr)}</em>${x.ret?.dep&&d10(x.ret.arr)>d10(x.ret.dep)?` <sup class="p1">+${Math.round((new Date(d10(x.ret.arr))-new Date(d10(x.ret.dep)))/864e5)}</sup>`:''}</div><span>arrival time</span>`:''}</td><td class="cd">${esc(x.domestic)||'–'}</td></tr>`).join('')}
  ${filt?'':notBk.map(x=>`<tr class="nb"><td class="fn">${esc(x.name)}${x.isPlus?`<span>+1 of ${esc(x.plusOf)}</span>`:''}</td><td colspan="5">Coming · ticket not booked yet</td></tr>`).join('')}
  ${filt&&!rows.length?'<tr class="nb"><td colspan="6">Nobody matches these filters.</td></tr>':''}</tbody></table></div>
  ${bk.length?(()=>{const SC={lima:['#f28c28','#fff'],coast:['#e0a800','#2b0f2e'],core:['#e8457a','#fff'],ext:['#2a7a86','#fff'],fam:['#9c7f8a','#fff']},SL={...STG,fam:'Free days'};
