@@ -906,29 +906,30 @@ function drawRegions(){renderGuide()}
 let guests=null,glF='';
 const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 async function saveGuests(list){guests=list;try{await db.doc('rsvp/_guests').set({kind:'guests',list})}catch(x){}if(cur()==='guests')renderGuests()}
-function gMatch(g){if(g.rsvp)return all.find(r=>r.id===g.rsvp)||null;
+function people(){const o=[];all.forEach(r=>{o.push(r);const p=r.plus;if(p&&(p.first||p.name))o.push({id:r.id+'+p',first:p.first||p.name||'',last:p.last||'',status:r.status,plusOf:r.first})});return o}
+function gMatch(g,P){P=P||people();if(g.rsvp)return P.find(r=>r.id===g.rsvp)||null;
  const keys=[g.a,g.n].filter(Boolean).map(x=>norm(x.split(' ')[0]));
- const m=all.filter(r=>keys.includes(norm(r.first)));return m.length===1?m[0]:null}
+ const m=P.filter(r=>keys.includes(norm(r.first)));return m.length===1?m[0]:null}
 const ANS={yes:['Coming','#17a673'],maybe:['Maybe','#d9731a'],no:["Can't come",'#962a36']};
 function renderGuests(){
  const el=$('gl-body');if(!isOwner||!guests){return}
- const rows=guests.map(g=>({g,r:gMatch(g)}));
+ const P=people(),rows=guests.map(g=>({g,r:gMatch(g,P)}));
  const n=k=>rows.filter(k).length;
  const F={'':['Everyone',()=>1],talk:['Talked, no link yet',x=>x.g.talked&&!x.g.sent],nosend:['Link not sent',x=>!x.g.sent],wait:['Link sent, no answer',x=>x.g.sent&&!x.r],ans:['Answered',x=>x.r]};
  const L=rows.filter(F[glF][1]).sort((x,y)=>(!!x.g.sent)-(!!y.g.sent));const firstSent=L.findIndex(x=>x.g.sent);
  const used=new Set(rows.map(x=>x.r&&x.r.id).filter(Boolean));
- const extra=all.filter(r=>!used.has(r.id));
+ const extra=P.filter(r=>!used.has(r.id));
  el.innerHTML=`<div class="kpis"><div><b>${guests.length}</b>On the list</div><div><b>${n(x=>x.g.talked)}</b>💬 Talked about it</div><div><b>${n(x=>x.g.sent)}</b>📨 Link sent</div><div><b>${n(x=>x.r)}</b>Answered</div><div><b>${n(x=>x.r&&x.r.status==='yes')}</b>Coming</div></div>
  <div class="chips" id="gl-f">${Object.entries(F).map(([k,[t]])=>`<button data-f="${k}" aria-pressed="${k===glF}">${t} (${n(F[k][1])})</button>`).join('')}</div>
  <div class="glist">${L.map(({g,r},i)=>`${i===firstSent&&i>0?'<h3 class="gsep">📨 Link already sent</h3>':''}<div class="grow${g.sent?' gsent':''}" data-id="${g.id}">
-  <div class="gn"><b>${esc(g.n)}</b>${g.a?`<span class="small muted"> · ${esc(g.a)}</span>`:''}${r?`<div class="small"><span class="pill" style="background:${ANS[r.status]?.[1]||'#551020'}">${ANS[r.status]?.[0]||r.status}</span> ${esc(r.first)} ${esc(r.last||'')}</div>`:''}</div>
+  <div class="gn"><b>${esc(g.n)}</b>${g.a?`<span class="small muted"> · ${esc(g.a)}</span>`:''}${r?`<div class="small"><span class="pill" style="background:${ANS[r.status]?.[1]||'#551020'}">${ANS[r.status]?.[0]||r.status}</span> ${esc(r.first)} ${esc(r.last||'')}${r.plusOf?' · +1 of '+esc(r.plusOf):''}</div>`:''}</div>
   <label class="gt2"><input type="checkbox" data-k="talked" ${g.talked?'checked':''}> 💬 Talked</label>
   <label class="gt2"><input type="checkbox" data-k="sent" ${g.sent?'checked':''}> 📨 Link sent${g.sent?`<span class="small muted"> ${fmtD(g.sent)}</span>`:''}</label>
   <div class="row" style="gap:6px"><a class="btn alt gwa" href="https://wa.me/?text=${encodeURIComponent(INVITE)}" target="_blank" rel="noopener" data-wa="1">WhatsApp</a>
-  <select data-k="rsvp" aria-label="Link to an RSVP"><option value="">${r&&!g.rsvp?'Auto: '+esc(r.first):'Link to an RSVP…'}</option>${all.map(x=>`<option value="${x.id}" ${g.rsvp===x.id?'selected':''}>${esc(x.first)} ${esc(x.last||'')}</option>`).join('')}</select>
+  <select data-k="rsvp" aria-label="Link to an RSVP"><option value="">${r&&!g.rsvp?'Auto: '+esc(r.first):'Link to an RSVP…'}</option>${P.map(x=>`<option value="${x.id}" ${g.rsvp===x.id?'selected':''}>${esc(x.first)} ${esc(x.last||'')}${x.plusOf?' (+1 of '+esc(x.plusOf)+')':''}</option>`).join('')}</select>
   <button data-del="1" style="min-height:40px">Remove</button></div></div>`).join('')||'<p class="muted">Nobody here.</p>'}</div>
  <form id="gl-add" style="margin-top:18px;display:grid;gap:8px"><label for="gl-new"><b>Add people</b> <span class="small">One per line or separated by commas. Put 💬 if you've talked about it, 📨 if they have the link, a real name in brackets: <i>💬📨 Jo (Johanna)</i></span></label><textarea id="gl-new" rows="4"></textarea><div><button class="btn">Add to my list</button></div></form>
- ${extra.length?`<h3 style="margin-top:26px">Answered but not on your list</h3><p class="small">${extra.map(x=>`${esc(x.first)} ${esc(x.last||'')} (${ANS[x.status]?.[0]||x.status})`).join(' · ')}</p>`:''}
+ ${extra.length?`<h3 style="margin-top:26px">Answered but not on your list</h3><p class="small">${extra.map(x=>`${esc(x.first)} ${esc(x.last||'')}${x.plusOf?', +1 of '+esc(x.plusOf):''} (${ANS[x.status]?.[0]||x.status})`).join(' · ')}</p>`:''}
  <p class="small muted" style="margin-top:18px">The WhatsApp button opens WhatsApp with the link and the code ready: you pick the person, and it ticks "Link sent".</p>`;
 }
 const INVITE="Hola! 🇵🇪 Here's the link for the Peru expedition: https://30th-expedition-peru-maya.github.io\nThe code is PISCO. Tell me if you're in!";
