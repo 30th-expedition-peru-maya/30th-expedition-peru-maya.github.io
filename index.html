@@ -40,6 +40,7 @@ header{position:sticky;top:0;z-index:20;background:var(--ind);color:#fff}
 .flab{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.fbig{font-size:20px;font-weight:800}.fbig span{font-weight:500;font-size:16px}
 .fnot{margin-top:16px;padding:12px 14px;border-radius:10px;background:#fff8e6;color:var(--ink);border:2px dashed #551020}
 .kpis.stg div{border:0}.kpis.stg span{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:2px}.cal th.sband{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;padding:4px 6px;white-space:nowrap}
+.igl{display:inline-flex;gap:6px;align-items:center;font-weight:700;color:#c2185b;text-decoration:none;padding:4px 10px;border-radius:99px;border:2px solid #c2185b}.igl:hover{background:#c2185b;color:#fff}
 .ddm{position:fixed;z-index:60;min-width:220px;max-width:min(320px,92vw);background:#fff8e6;color:#2b0f2e;border:3px solid #551020;border-radius:14px;box-shadow:4px 4px 0 #551020;padding:6px;display:flex;flex-direction:column}.ddm[hidden]{display:none}.ddm a{color:#2b0f2e;text-decoration:none;padding:10px 12px;border-radius:9px;font-weight:600;font-size:15px}.ddm a:first-child{font-weight:800;border-bottom:1.5px solid #f1d9c9;border-radius:9px 9px 0 0}.ddm a:hover,.ddm a:focus{background:#fde6ef}
 nav#nav a.hasdd::after{content:'▾';font-size:.75em;opacity:.8;margin-left:4px}
 header .bar{display:flex;gap:6px;align-items:center;padding:6px max(3vw,12px)}
@@ -682,6 +683,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
       </div></fieldset>
      
      <label>Your favourite travel song <span class="small muted">(it goes in the playlist!)</span><input id="r-song" placeholder="Song – Artist"></label>
+     <label>Your Instagram <span class="small muted">(optional, so the crew can follow you)</span><input id="r-insta" placeholder="@yourname" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
    </div>
    <label>A message for Maya <span class="small muted">(optional)</span><textarea id="r-msg" rows="2"></textarea></label>
    <p class="locknote">Your answer, your dates, the part of the trip you join and your +1 can be changed until <b>January 15, 2027</b>. After that we lock everything in so I can start booking for the group, so take your time until then 🙏 Your flights, to Peru and inside Peru, can be added or changed any time, even after that ✈️</p>
@@ -1152,7 +1154,7 @@ function fillMine(){
  if(!filled){filled=true;
  const set=(i,v)=>{if(v!=null&&$(i))$(i).value=v};
  const nm=(m.name||'').split(' ');set('r-first',m.first??nm[0]);set('r-last',m.last??nm.slice(1).join(' '));set('r-email',m.email??m.contact);
- set('r-song',m.song);if(imgSrc(m.photo)){photoId=m.photo;showAva()}set('r-ext',m.ext);set('r-exto',m.extOther);extUI();set('r-diet',m.diet);set('r-pass',m.passport);set('r-msg',m.message);
+ set('r-song',m.song);set('r-insta',m.insta?'@'+m.insta:'');if(imgSrc(m.photo)){photoId=m.photo;showAva()}set('r-ext',m.ext);set('r-exto',m.extOther);extUI();set('r-diet',m.diet);set('r-pass',m.passport);set('r-msg',m.message);
  if(m.status)$('st-'+m.status).checked=true;if(m.format&&$('fm-'+m.format))$('fm-'+m.format).checked=true;if(m.ain)$('r-ain').value=m.ain;if(m.confirmed&&m.stages)cfill(m.stages);if(m.aout)$('r-aout').value=m.aout;yesMode();
  const o=m.out||{},b=m.ret||{};set('o-no',o.flight);set('o-from',o.from);set('o-dep',o.dep);set('o-arr',o.arr);set('b-no',b.flight);set('b-to',b.to);set('b-dep',b.dep);set('d-legs',m.domestic);
  if(m.buddy!=null)$('buddy').checked=m.buddy;
@@ -1166,13 +1168,15 @@ function fillMine(){
 }
 function stagesFrom(a,d){const n=x=>x?Number(x.slice(0,10).replace(/-/g,'')):0,A=n(a),D=n(d);if(!A||!D)return[];const st=[];
  if(A<=20270329)st.push('lima');if(A<=20270331&&D>=20270331)st.push('coast');if(A<=20270402&&D>=20270405)st.push('core');if(D>=20270408)st.push('ext');return st}
+const igH=v=>{v=(v||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[/?#\s]/)[0];return /^[A-Za-z0-9._]{1,30}$/.test(v)?v:''};
+const IGI='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>';
 function gather(){
  const st=document.querySelector('input[name=st]:checked')?.value||'';const first=$('r-first').value.trim(),last=$('r-last').value.trim();
  const out={flight:$('o-no').value.trim().toUpperCase(),from:$('o-from').value.trim(),dep:$('o-dep').value,arr:$('o-arr').value},ret={flight:$('b-no').value.trim().toUpperCase(),to:$('b-to').value.trim(),dep:$('b-dep').value};
  const booked=st==='yes'&&!!(out.flight&&out.arr&&ret.flight&&ret.dep);
  const arrive=booked?out.arr.slice(0,10):'',depart=booked?ret.dep.slice(0,10):'';
  return{first,last,name:(first+' '+last).trim(),email:$('r-email').value.trim(),contact:$('r-email').value.trim(),status:st,message:$('r-msg').value.trim(),
-  song:st!=='no'?$('r-song').value.trim():'',format:st!=='no'?(document.querySelector('input[name=fm]:checked')?.value||''):'',ain:st!=='no'?$('r-ain').value:'',aout:st!=='no'?$('r-aout').value:'',photo:st!=='no'?(photoId||''):'',ext:$('r-ext').value,extOther:$('r-ext').value==='other'?$('r-exto').value.trim():'',diet:$('r-diet').value.trim(),
+  song:st!=='no'?$('r-song').value.trim():'',insta:st!=='no'?igH($('r-insta').value):'',format:st!=='no'?(document.querySelector('input[name=fm]:checked')?.value||''):'',ain:st!=='no'?$('r-ain').value:'',aout:st!=='no'?$('r-aout').value:'',photo:st!=='no'?(photoId||''):'',ext:$('r-ext').value,extOther:$('r-ext').value==='other'?$('r-exto').value.trim():'',diet:$('r-diet').value.trim(),
   booked,arrive,depart,stages:(booked&&csel().length)?csel():booked?stagesFrom(arrive,depart):(st==='yes'?['core']:[]),confirmed:booked&&csel().length>0,out:st==='yes'?out:{},ret:st==='yes'?ret:{},domestic:st==='yes'?$('d-legs').value.trim():'',buddy:$('buddy').checked,passport:st!=='no'?$('r-pass').value.trim().toUpperCase():'',
   plus:(st!=='no'&&$('pl-yes').checked)?(()=>{const same=$('p-same').checked,po={flight:$('p-ono').value.trim().toUpperCase(),from:$('p-ofrom').value.trim(),arr:$('p-oarr').value},pb={flight:$('p-bno').value.trim().toUpperCase(),to:$('p-bto').value.trim(),dep:$('p-bdep').value},pbk=!same&&!!(po.arr&&pb.dep);
    return{first:$('p-first').value.trim(),last:$('p-last').value.trim(),email:$('p-email').value.trim(),passport:$('p-pass').value.trim().toUpperCase(),photo:plusPhotoId||'',same,out:same?{}:po,ret:same?{}:pb,booked:same?booked:pbk,arrive:same?arrive:(pbk?po.arr.slice(0,10):''),depart:same?depart:(pbk?pb.dep.slice(0,10):'')}})():null}
@@ -1186,7 +1190,7 @@ async function save(msgEl){
  try{
   await db.doc('rsvp/'+me).set(r);
   if(r.status==='no')await db.doc('crew/'+me).delete();
-  else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,format:r.format,ain:r.ain,aout:r.aout,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated,plus:r.plus?{name:r.plus.first+(r.plus.last?' '+r.plus.last[0]+'.':''),photo:r.plus.photo,same:r.plus.same,out:r.plus.out,ret:r.plus.ret,booked:r.plus.booked,arrive:r.plus.arrive,depart:r.plus.depart}:null});
+  else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,insta:r.insta||'',format:r.format,ain:r.ain,aout:r.aout,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated,plus:r.plus?{name:r.plus.first+(r.plus.last?' '+r.plus.last[0]+'.':''),photo:r.plus.photo,same:r.plus.same,out:r.plus.out,ret:r.plus.ret,booked:r.plus.booked,arrive:r.plus.arrive,depart:r.plus.depart}:null});
   $(msgEl).textContent=msgEl==='m2'?'Flights saved, thank you! ✈️':r.status==='no'?'Thank you for letting me know. You\'ll be missed!':r.status==='maybe'?'Got it! Come back and update your answer whenever you know.':'Thank you so much for confirming!! Can\'t wait to share this with you! 🎉 Join the WhatsApp group below, and come back here once your flights are booked to add them (tab 2, My flights).';
   $('wa').hidden=$('duo').hidden=r.status!=='yes';$('tabs').hidden=r.status!=='yes';$('addplus').hidden=!(r.status!=='no'&&!r.plus);notifyMaya('rsvp',r);mine=r;editing=false;sumMsg=$(msgEl).textContent;renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'});if(r.status==='yes'&&msgEl==='m1')confetti();if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$(msgEl).textContent='Couldn\'t save just now. Please try again in a moment.'}
@@ -1297,7 +1301,7 @@ $('f-shot').onchange=async e=>{const fs=[...e.target.files].slice(0,6);e.target.
 // ---------- CREW ----------
 let fSort='arr',fDir=1,fDay='',fBack='',fFrom='',fTo='';
 function withPlus(list,admin){const out=[];list.forEach(x=>{out.push(x);const p=x.plus;if(!p||!(p.name||p.first))return;
- out.push({...x,id:x.id,isPlus:true,plusOf:x.name,name:admin?((p.first||'')+' '+(p.last||'')).trim():p.name,photo:p.photo||'',song:'',message:'',contact:admin?((p.email||'')+' · +1 of '+(x.name||'')):'+1 of '+(x.name||''),passport:admin?(p.passport||''):'',
+ out.push({...x,id:x.id,isPlus:true,plusOf:x.name,name:admin?((p.first||'')+' '+(p.last||'')).trim():p.name,photo:p.photo||'',song:'',insta:'',message:'',contact:admin?((p.email||'')+' · +1 of '+(x.name||'')):'+1 of '+(x.name||''),passport:admin?(p.passport||''):'',
   booked:!!p.booked,arrive:p.arrive||'',depart:p.depart||'',out:p.same?x.out:(p.out||{}),ret:p.same?x.ret:(p.ret||{}),domestic:p.same?x.domestic:''})});return out}
 function renderCrew(){
  const el=$('crewb');const crew=withPlus(window.__crew||[]);
@@ -1327,7 +1331,7 @@ function renderCrew(){
   <div class="fleg fret"><div class="flab">🏠 Going home</div><div class="fbig">${fmtD(x.ret?.dep||x.depart)} <span>${fmtT(x.ret?.dep||x.depart)}</span></div><div>${esc(x.ret?.flight||'')}${x.ret?.to?` to <b>${esc(cityN(x.ret.to))}</b>`:''}</div></div>
   ${x.domestic?`<div class="small" style="margin-top:8px"><b>Inside Peru:</b> ${esc(x.domestic)}</div>`:''}</div>`;
  el.innerHTML=`<div class="kpis"><div><b>${yes.length}</b>Coming</div><div><b>${bk.length}</b>Tickets booked</div>${maybe.length?`<div><b>${maybe.length}</b>Maybe</div>`:''}</div>
- <h2>Who's joining</h2>${yes.length?`<div class="who">${yes.map(x=>`<div class="card"><div class="row" style="margin-bottom:8px">${avatar(x.photo,x.name)}<h3 style="margin:0">${esc(x.name)}</h3></div>${x.isPlus?`<div class="small" style="margin:-4px 0 4px">+1 of ${esc(x.plusOf)}</div>`:''}<div class="st" style="color:var(--tea)">${x.booked?'Coming · ticket booked ✈':'Coming · ticket not booked yet'}</div>${x.format?`<div class="small" style="margin-top:2px">${FMT[x.format]}</div>`:''}${x.booked?`<p class="small" style="margin:.4em 0">${fmtD(x.arrive)} → ${fmtD(x.depart)}<br>${(x.stages||[]).map(s=>STG[s]).join(' · ')}</p>`:''}${x.song?`<p class="song">♪ ${esc(x.song)}</p>`:''}${x.buddy?'<p class="small muted" style="margin:.4em 0 0">Happy to travel together</p>':''}</div>`).join('')}</div>`:'<p class="muted">No confirmed explorers yet.</p>'}
+ <h2>Who's joining</h2>${yes.length?`<div class="who">${yes.map(x=>`<div class="card"><div class="row" style="margin-bottom:8px">${avatar(x.photo,x.name)}<h3 style="margin:0">${esc(x.name)}</h3></div>${x.isPlus?`<div class="small" style="margin:-4px 0 4px">+1 of ${esc(x.plusOf)}</div>`:''}<div class="st" style="color:var(--tea)">${x.booked?'Coming · ticket booked ✈':'Coming · ticket not booked yet'}</div>${x.format?`<div class="small" style="margin-top:2px">${FMT[x.format]}</div>`:''}${x.booked?`<p class="small" style="margin:.4em 0">${fmtD(x.arrive)} → ${fmtD(x.depart)}<br>${(x.stages||[]).map(s=>STG[s]).join(' · ')}</p>`:''}${x.song?`<p class="song">♪ ${esc(x.song)}</p>`:''}${x.insta?`<p style="margin:.4em 0 0"><a class="igl" href="https://instagram.com/${encodeURIComponent(x.insta)}" target="_blank" rel="noopener">${IGI} @${esc(x.insta)}</a></p>`:''}${x.buddy?'<p class="small muted" style="margin:.4em 0 0">Happy to travel together</p>':''}</div>`).join('')}</div>`:'<p class="muted">No confirmed explorers yet.</p>'}
  ${maybe.length?`<p class="small muted" style="margin-top:14px">Still thinking about it: ${maybe.map(x=>esc(x.name)).join(', ')}</p>`:''}
  <h2 style="margin-top:32px">Flights</h2><p>Everyone who's coming. Flights appear as soon as they're added in the RSVP (tab 2).</p>
  ${bk.length?`<div class="ffil">${sel('ffrom','Flying from',fFrom,froms)}${sel('fday','Arriving in Lima on',fDay,days,fmtD)}${sel('fback','Leaving Peru on',fBack,bdays,fmtD)}${sel('fto','Going back to',fTo,tos)}</div>
