@@ -45,6 +45,7 @@ header{position:sticky;top:0;z-index:20;background:var(--ind);color:#fff}
 .arow{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer}.arow:hover,.arow.on{background:#fde6ef}.arow .ab{height:10px;border-radius:5px;background:#f1d9c9;overflow:hidden}.arow .ab i{display:block;height:100%;background:#d81b6a}.arow b{font-size:18px;min-width:1.5em;text-align:right}
 .astg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.astg div{border-radius:10px;padding:10px;font-weight:700}.astg b{display:block;font:900 30px 'Londrina Solid',sans-serif}
 .aask{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff8e6;color:var(--ink);border:2px solid #d81b6a;font-size:14px;font-weight:700}.aask[hidden]{display:none}.aask button{font:inherit;font-weight:800;border:2px solid #551020;background:#fff;color:#551020;border-radius:99px;padding:6px 12px;cursor:pointer;min-height:40px}.aask small{font-weight:500}
+.crewbox{margin-top:18px;padding:22px 24px;border-radius:12px;background:#f5c518;color:#551020}.crewbox h2{margin:.3em 0;color:#551020}.crewbox .btn{background:#551020;color:#fff}.cbstack{display:flex;flex-wrap:wrap;padding-left:12px}.cbstack .ava{width:52px;height:52px;margin-left:-12px;border:3px solid #f5c518;border-radius:50%;object-fit:cover;font-size:20px}.cbstack .more{background:#551020;color:#f5c518}
 .ffil{display:flex;flex-wrap:wrap;gap:10px 14px;margin:6px 0 10px}.fsel{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;flex:1 1 160px;max-width:230px}.fsel select{font:inherit;font-weight:500;min-height:44px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .fcard{background:#fff8e6;color:var(--ink);border:3px solid #551020;border-radius:14px;padding:16px;box-shadow:4px 4px 0 #551020}
@@ -750,10 +751,13 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
    <div><span class="tag" style="background:#25d366;color:#06301a">You're in!</span>
     <h2>Join the WhatsApp group</h2>
     <p>Everyone who's coming chats in <b>30th expedition in Peru</b>: plans, flights, questions, and the countdown. Scan the code with WhatsApp's camera, or tap the button on your phone.</p>
-    <a class="btn" href="https://chat.whatsapp.com/Fm7genixGlSCgb9Dqc9Dhl" target="_blank" rel="noopener">Open the group in WhatsApp</a>
-    <p style="margin:18px 0 8px">Then head to The Crew to see who's coming and line up your dates and flights with the others.</p>
-    <a class="btn" href="#crew" style="background:#f5c518;color:#551020">★ Head to The Crew</a></div>
+    <a class="btn" href="https://chat.whatsapp.com/Fm7genixGlSCgb9Dqc9Dhl" target="_blank" rel="noopener">Open the group in WhatsApp</a></div>
   </div>
+  <div id="crewbox" class="crewbox" hidden><span class="tag" style="background:#551020;color:#f5c518">★ The Crew</span>
+   <h2>See who's coming</h2>
+   <div id="cbava" class="cbava"></div>
+   <p>Head to The Crew to see who's coming and line up your dates and flights with the others.</p>
+   <a class="btn" href="#crew">★ Head to The Crew</a></div>
   <div id="duo" class="duo" hidden><span class="tag" style="background:#58cc02;color:#0b2a00">For the bravest 🤓</span>
    <h2>Order your pisco sour in Spanish</h2>
    <p>Want to get by on your own at the bar? Add me on Duolingo and we'll practise our Spanish together before the trip.</p>
@@ -1079,6 +1083,8 @@ if(!unlocked()){document.documentElement.classList.add('locked');$('lock').hidde
 $('lockf').onsubmit=e=>{e.preventDefault();if($('lockc').value.trim().toUpperCase()===CODE){store.set('peru30-code',CODE);musicStart();$('lock').hidden=true;document.documentElement.classList.remove('locked');drawRegions();route();if(typeof maiaShow==='function')maiaShow()}else $('lockm').textContent='That code doesn\'t match. Check Maya\'s message.'};
 const okId=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{8,80}$/.test(v);
 const imgSrc=v=>okId(v)?'/_blob/'+v:(typeof v==='string'&&v.length<300000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)?v:'');
+function drawCrewBox(){const el=$('cbava');if(!el)return;const L=withPlus(window.__crew||[]).filter(x=>x.status==='yes'||x.status==='maybe').sort((a,b)=>(imgSrc(b.photo)?1:0)-(imgSrc(a.photo)?1:0));const n=L.length,sh=L.slice(0,12);
+ el.innerHTML=n?`<div class="cbstack">${sh.map(x=>avatar(x.photo,x.name)).join('')}${n>12?`<span class="ava none more">+${n-12}</span>`:''}</div><p class="small" style="margin:6px 0 0"><b>${L.filter(x=>x.status==='yes').length} coming</b>${L.some(x=>x.status==='maybe')?` · ${L.filter(x=>x.status==='maybe').length} maybe`:''} · ${sh.slice(0,4).map(x=>esc(x.name)).join(', ')}${n>4?' and more':''}</p>`:''}
 const avatar=(id,name)=>imgSrc(id)?`<img class="ava" src="${imgSrc(id)}" alt="${esc(name)}">`:`<span class="ava none">${esc((name||'?').trim()[0]||'?')}</span>`;
 let assets=null,photoId=null;
 function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85);URL.revokeObjectURL(img.src)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
@@ -1106,7 +1112,7 @@ async function boot(){
   if(user){isOwner=(await user.isOwner().catch(()=>false))||false;canWrite=await user.can?.('data.write').catch(()=>null);me=await user.id?.().catch(()=>null)}
  }catch(e){db=null}
  if(!db)return;
- db.collection('crew').onSnapshot(s=>{crew=s.docs.map(d=>({id:d.id,...d.data()}));window.__crew=crew;if(cur()==='crew')renderCrew()},()=>{});
+ db.collection('crew').onSnapshot(s=>{crew=s.docs.map(d=>({id:d.id,...d.data()}));window.__crew=crew;if(cur()==='crew')renderCrew();if($('crewbox')&&!$('crewbox').hidden)drawCrewBox()},()=>{});
  db.collection('posts').onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='faq')renderCamp()},()=>{});
  db.collection('replies').onSnapshot(s=>{replies=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='faq')renderCamp()},()=>{});
  if(me)db.doc('rsvp/'+me).onSnapshot(s=>{mine=s.exists?s.data():null;fillMine()},()=>{});
@@ -1181,7 +1187,7 @@ function fillMine(){
  plusUI();
  }
  $('tabs').hidden=!canFlights();
- if(m.status==='yes'){$('wa').hidden=false;$('duo').hidden=false}
+ if(m.status==='yes'){$('wa').hidden=false;$('duo').hidden=false;$('crewbox').hidden=false;drawCrewBox()}
  $('addplus').hidden=!(editing&&m.status&&m.status!=='no'&&!(m.plus&&m.plus.first));
  renderSum();
 }
@@ -1240,7 +1246,7 @@ async function save(msgEl){
   if(r.status==='no')await db.doc('crew/'+me).delete();
   else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,insta:r.insta||'',cfrom:r.cfrom||'',cto:r.cto||'',format:r.format,ain:r.ain,aout:r.aout,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated,plus:r.plus?{name:r.plus.first+(r.plus.last?' '+r.plus.last[0]+'.':''),photo:r.plus.photo,same:r.plus.same,out:r.plus.out,ret:r.plus.ret,booked:r.plus.booked,arrive:r.plus.arrive,depart:r.plus.depart}:null});
   $(msgEl).textContent=msgEl==='m2'?'Flights saved, thank you! ✈️':r.status==='no'?'Thank you for letting me know. You\'ll be missed!':r.status==='maybe'?'Got it! Come back and update your answer whenever you know.':'Thank you so much for confirming!! Can\'t wait to share this with you! 🎉 Join the WhatsApp group below, and come back here once your flights are booked to add them (tab 2, My flights).';
-  $('wa').hidden=$('duo').hidden=r.status!=='yes';$('tabs').hidden=r.status!=='yes';$('addplus').hidden=!(r.status!=='no'&&!r.plus);notifyMaya('rsvp',r);mine=r;editing=false;sumMsg=$(msgEl).textContent;renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'});if(r.status==='yes'&&msgEl==='m1')confetti();if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
+  $('wa').hidden=$('duo').hidden=$('crewbox').hidden=r.status!=='yes';drawCrewBox();$('tabs').hidden=r.status!=='yes';$('addplus').hidden=!(r.status!=='no'&&!r.plus);notifyMaya('rsvp',r);mine=r;editing=false;sumMsg=$(msgEl).textContent;renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'});if(r.status==='yes'&&msgEl==='m1')confetti();if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$(msgEl).textContent='Couldn\'t save just now. Please try again in a moment.'}
 }
 
