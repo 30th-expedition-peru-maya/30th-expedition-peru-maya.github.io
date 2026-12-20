@@ -47,6 +47,7 @@ header{position:sticky;top:0;z-index:20;background:var(--ind);color:#fff}
 .aask{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff8e6;color:var(--ink);border:2px solid #d81b6a;font-size:14px;font-weight:700}.aask[hidden]{display:none}.aask button{font:inherit;font-weight:800;border:2px solid #551020;background:#fff;color:#551020;border-radius:99px;padding:6px 12px;cursor:pointer;min-height:40px}.aask small{font-weight:500}
 .crewbox{margin-top:18px;padding:22px 24px;border-radius:12px;background:#f5c518;color:#551020}.crewbox h2{margin:.3em 0;color:#551020}.crewbox .btn{background:#551020;color:#fff}.cbstack{display:flex;flex-wrap:wrap;padding-left:12px}.cbstack .ava{width:52px;height:52px;margin-left:-12px;border:3px solid #f5c518;border-radius:50%;object-fit:cover;font-size:20px}.cbstack .more{background:#551020;color:#f5c518}
 .ftime{font-size:18px;font-weight:800;margin-top:2px}.ftime em{font-style:normal;background:#551020;color:#fff;border-radius:6px;padding:1px 6px;margin-left:2px}.p1{background:#d81b6a;color:#fff;border-radius:6px;padding:1px 5px;font-size:12px;font-weight:800}
+.flbox{margin-top:36px;padding:22px 24px;border-radius:12px;background:#2a7a86;color:#fff;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}.flbox>div{flex:1 1 320px}.flbox h2{color:#fff;margin:.3em 0}.flbox .btn{background:#fff;color:#2a7a86;font-size:18px}
 .ffil{display:flex;flex-wrap:wrap;gap:10px 14px;margin:6px 0 10px}.fsel{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;flex:1 1 160px;max-width:230px}.fsel select{font:inherit;font-weight:500;min-height:44px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .fcard{background:#fff8e6;color:var(--ink);border:3px solid #551020;border-radius:14px;padding:16px;box-shadow:4px 4px 0 #551020}
@@ -753,6 +754,10 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
     <label class="opt"><input type="checkbox" id="buddy" checked>I'm open to flight buddies: crew members on the same flight can find each other</label>
    <div class="row"><button class="btn" id="s2">Save my flights</button><span id="m2" role="status"></span></div>
   </form>
+  <div id="flbox" class="flbox" hidden><div><span class="tag" style="background:#fff;color:#2a7a86">✈️ Step 2</span>
+   <h2>Add my flights</h2>
+   <p>Booked your tickets? Add your flights here so the crew can see when you land and line up with you! You can also upload a screenshot of your booking and it fills in by itself.</p></div>
+   <button type="button" class="btn" id="flgo">✈️ Add my flights</button></div>
   <div id="wa" class="wa" hidden>
    <img src="img/wa-qr.jpg" alt="QR code to join the WhatsApp group 30th expedition in Peru">
    <div><span class="tag" style="background:#25d366;color:#06301a">You're in!</span>
@@ -1171,6 +1176,7 @@ $('mysum').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const
  if(a==='flights')setTab(2);else{setTab(1);if(a==='plus')$('addplus').click()}
  $('editbar').scrollIntoView({behavior:'smooth',block:'start'})};
 $('cancel-edit').onclick=()=>{editing=false;filled=false;fillMine();renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'})};
+document.addEventListener('click',e=>{if(e.target.closest('#flgo')){const sb=document.querySelector('#mysum [data-act=flights]');if(sb&&!$('mysum').hidden&&sb.offsetParent){sb.click();return}setTab(2);$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}});
 function setTab(n){if(n===2&&!canFlights())n=1;$('tabs').hidden=!canFlights();tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('f1').hidden=n!==1;$('f2').hidden=n!==2;if(n===2)cprefill();$('lock2').innerHTML='';if(n===2&&!unlocked()){$('f2').hidden=true;gate($('lock2'),()=>setTab(2))}renderSum()}
 $('t1').onclick=()=>setTab(1);$('t2').onclick=()=>setTab(2);
 function renderRsvp(){placeSetup();
@@ -1194,7 +1200,7 @@ function fillMine(){
  plusUI();
  }
  $('tabs').hidden=!canFlights();
- if(m.status==='yes'){$('wa').hidden=false;$('duo').hidden=false;$('crewbox').hidden=false;drawCrewBox()}
+ if(m.status==='yes'){$('flbox').hidden=false;$('wa').hidden=false;$('duo').hidden=false;$('crewbox').hidden=false;drawCrewBox()}
  $('addplus').hidden=!(editing&&m.status&&m.status!=='no'&&!(m.plus&&m.plus.first));
  renderSum();
 }
@@ -1253,7 +1259,7 @@ async function save(msgEl){
   if(r.status==='no')await db.doc('crew/'+me).delete();
   else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,insta:r.insta||'',cfrom:r.cfrom||'',cto:r.cto||'',format:r.format,ain:r.ain,aout:r.aout,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated,plus:r.plus?{name:r.plus.first+(r.plus.last?' '+r.plus.last[0]+'.':''),photo:r.plus.photo,same:r.plus.same,out:r.plus.out,ret:r.plus.ret,booked:r.plus.booked,arrive:r.plus.arrive,depart:r.plus.depart}:null});
   $(msgEl).textContent=msgEl==='m2'?'Flights saved, thank you! ✈️':r.status==='no'?'Thank you for letting me know. You\'ll be missed!':r.status==='maybe'?'Got it! Come back and update your answer whenever you know.':'Thank you so much for confirming!! Can\'t wait to share this with you! 🎉 Join the WhatsApp group below, and come back here once your flights are booked to add them (tab 2, My flights).';
-  $('wa').hidden=$('duo').hidden=$('crewbox').hidden=r.status!=='yes';drawCrewBox();$('tabs').hidden=r.status!=='yes';$('addplus').hidden=!(r.status!=='no'&&!r.plus);notifyMaya('rsvp',r);mine=r;editing=false;sumMsg=$(msgEl).textContent;renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'});if(r.status==='yes'&&msgEl==='m1')confetti();if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
+  $('wa').hidden=$('duo').hidden=$('crewbox').hidden=$('flbox').hidden=r.status!=='yes';drawCrewBox();$('tabs').hidden=r.status!=='yes';$('addplus').hidden=!(r.status!=='no'&&!r.plus);notifyMaya('rsvp',r);mine=r;editing=false;sumMsg=$(msgEl).textContent;renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'});if(r.status==='yes'&&msgEl==='m1')confetti();if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$(msgEl).textContent='Couldn\'t save just now. Please try again in a moment.'}
 }
 
