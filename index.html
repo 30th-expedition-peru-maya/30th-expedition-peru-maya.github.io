@@ -17,7 +17,7 @@
 --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .05 0 0 0 0 .08 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:var(--hh,72px)}
 body{margin:0;background:var(--bg) var(--tex);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 h1,h2{font-family:'Londrina Solid',Impact,sans-serif;font-weight:900;line-height:1;margin:0 0 .35em;letter-spacing:.01em;text-transform:uppercase}
@@ -32,6 +32,7 @@ a{color:var(--mag)}
 .awayu.alt{background:repeating-linear-gradient(90deg,var(--pk) 0 26px,var(--ye) 26px 32px,var(--tq) 32px 50px,var(--or) 50px 56px,var(--lm) 56px 74px,#962a36 74px 80px)!important;height:20px}
 .awayu{height:24px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2224%22%3E%3Crect width=%22120%22 height=%2224%22 fill=%22%23962a36%22/%3E%3Cpolyline points=%220,18 12,6 24,18 36,6 48,18 60,6 72,18 84,6 96,18 108,6 120,18%22 fill=%22none%22 stroke=%22%23fff3ec%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M12,20 l4,-4 -4,-4 -4,4z%22 fill=%22%23e8457a%22/%3E%3Cpath d=%22M36,20 l4,-4 -4,-4 -4,4z%22 fill=%22%23f5c518%22/%3E%3Cpath d=%22M60,20 l4,-4 -4,-4 -4,4z%22 fill=%22%231f6f6a%22/%3E%3Cpath d=%22M84,20 l4,-4 -4,-4 -4,4z%22 fill=%22%233aa655%22/%3E%3Cpath d=%22M108,20 l4,-4 -4,-4 -4,4z%22 fill=%22%23f28c28%22/%3E%3Cpath d=%22M0,4 l4,4 -4,4 -4,-4z%22 fill=%22%231f6f6a%22/%3E%3Cpath d=%22M24,4 l4,4 -4,4 -4,-4z%22 fill=%22%233aa655%22/%3E%3Cpath d=%22M48,4 l4,4 -4,4 -4,-4z%22 fill=%22%23f28c28%22/%3E%3Cpath d=%22M72,4 l4,4 -4,4 -4,-4z%22 fill=%22%23e8457a%22/%3E%3Cpath d=%22M96,4 l4,4 -4,4 -4,-4z%22 fill=%22%23f5c518%22/%3E%3Cpath d=%22M120,4 l4,4 -4,4 -4,-4z%22 fill=%22%231f6f6a%22/%3E%3C/svg%3E") repeat-x left center/auto 24px}
 header{position:sticky;top:0;z-index:20;background:var(--ind);color:#fff}
+.subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px max(3vw,12px) 8px;background:rgba(0,0,0,.18)}.subnav[hidden]{display:none}.subnav a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid rgba(255,255,255,.55);white-space:nowrap}.subnav a:hover,.subnav a.on{background:#fff;color:#551020}
 header .bar{display:flex;gap:6px;align-items:center;padding:6px max(3vw,12px)}
 @media(max-width:700px){header .brand{display:none}}
 header .brand{font-family:'Londrina Solid',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;white-space:nowrap;color:#fff;text-decoration:none;margin-right:8px}
@@ -309,6 +310,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
    <a href="#home">Home</a><a href="#rsvp">RSVP</a><a href="#itinerary">Itinerary</a><a href="#join">How to join</a><a href="#budget">Budget</a><a href="#food">Food</a><a href="#guide">Travel guide</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#music">Music</a><a href="#crew" class="crewtab">★ The Crew</a>
   </nav>
  </div>
+ <nav class="subnav" id="subnav" aria-label="On this page" hidden></nav>
 </header>
 
 <main>
@@ -770,6 +772,20 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
+// ---------- sub-menus ----------
+const SUB={home:[['Dates','The dates to remember'],['Why Peru?','Why Peru?'],['Roots','Roots in Peru'],['Music','The music of our trip'],['Glimpses','Glimpses of Peru']],
+ join:[['Your way in','Pick your way in'],['What to book','What to book'],['Countdown','Countdown']],
+ budget:[['Totals','#btot'],['Stage by stage','Stage by stage']],
+ food:[['Peruvian cuisine','Peruvian cuisine'],['Nikkei & Chifa','Fusion Peru'],['Drinks & sweets','Drinks'],['Food culture','Food culture'],['Where to eat','Where to eat in Lima']],
+ guide:[['Choose your trip','#g-intro'],['Addresses','#gaddr'],['Animals','#g-animals'],['Souvenirs','#r-art']],
+ faq:[['Q&A','#faql'],['Ask a question','#askq'],['Phrases','Phrases to practise']]};
+window.SUB=SUB;window.subTarget=(...a)=>subTarget(...a);
+function subTarget(pg,t){if(t[0]==='#')return pg.querySelector(t);return [...pg.querySelectorAll('h2')].find(h=>h.textContent.trim().startsWith(t))}
+function drawSub(h){const sn=$('subnav'),L=SUB[h],pg=document.getElementById('p-'+h);
+ if(!L||!pg){sn.hidden=true;sn.innerHTML=''}else{sn.hidden=false;sn.innerHTML=L.map(([l],i)=>`<a href="#${h}" data-i="${i}">${l}</a>`).join('');
+  sn.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const el=subTarget(pg,L[+a.dataset.i][1]);sn.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a));if(el){el.scrollIntoView({behavior:'smooth',block:'start'});const fix=()=>{const hh=document.querySelector('header').offsetHeight,d=el.getBoundingClientRect().top-hh-8;if(Math.abs(d)>12&&innerHeight+scrollY<document.documentElement.scrollHeight-4)scrollBy(0,d)};setTimeout(fix,700);setTimeout(fix,1400)}}}
+ document.documentElement.style.setProperty('--hh',(document.querySelector('header').offsetHeight+8)+'px')}
+addEventListener('resize',()=>document.documentElement.style.setProperty('--hh',(document.querySelector('header').offsetHeight+8)+'px'));
 // ---------- routing ----------
 const PAGES=['guests','music','home','itinerary','join','budget','food','guide','faq','safety','rsvp','crew'];
 function route(){
@@ -777,7 +793,7 @@ function route(){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
  {const pg=document.getElementById('p-'+h),cs=getComputedStyle(pg),R=document.documentElement.style;R.setProperty('--navc',cs.getPropertyValue('--pc'));R.setProperty('--navi',cs.getPropertyValue('--pci'))}
  document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+h){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});
- window.scrollTo(0,0);
+ window.scrollTo(0,0);drawSub(h);
  if(h==='crew')renderCrew();if(h==='faq')renderCamp();if(toQ)setTimeout(()=>$('askq').scrollIntoView(),50);if(h==='rsvp')renderRsvp();if(h==='guests')renderGuests();
 }
 addEventListener('hashchange',route);
