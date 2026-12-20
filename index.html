@@ -32,6 +32,13 @@ a{color:var(--mag)}
 .awayu.alt{background:repeating-linear-gradient(90deg,var(--pk) 0 26px,var(--ye) 26px 32px,var(--tq) 32px 50px,var(--or) 50px 56px,var(--lm) 56px 74px,#962a36 74px 80px)!important;height:20px}
 .awayu{height:24px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2224%22%3E%3Crect width=%22120%22 height=%2224%22 fill=%22%23962a36%22/%3E%3Cpolyline points=%220,18 12,6 24,18 36,6 48,18 60,6 72,18 84,6 96,18 108,6 120,18%22 fill=%22none%22 stroke=%22%23fff3ec%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M12,20 l4,-4 -4,-4 -4,4z%22 fill=%22%23e8457a%22/%3E%3Cpath d=%22M36,20 l4,-4 -4,-4 -4,4z%22 fill=%22%23f5c518%22/%3E%3Cpath d=%22M60,20 l4,-4 -4,-4 -4,4z%22 fill=%22%231f6f6a%22/%3E%3Cpath d=%22M84,20 l4,-4 -4,-4 -4,4z%22 fill=%22%233aa655%22/%3E%3Cpath d=%22M108,20 l4,-4 -4,-4 -4,4z%22 fill=%22%23f28c28%22/%3E%3Cpath d=%22M0,4 l4,4 -4,4 -4,-4z%22 fill=%22%231f6f6a%22/%3E%3Cpath d=%22M24,4 l4,4 -4,4 -4,-4z%22 fill=%22%233aa655%22/%3E%3Cpath d=%22M48,4 l4,4 -4,4 -4,-4z%22 fill=%22%23f28c28%22/%3E%3Cpath d=%22M72,4 l4,4 -4,4 -4,-4z%22 fill=%22%23e8457a%22/%3E%3Cpath d=%22M96,4 l4,4 -4,4 -4,-4z%22 fill=%22%23f5c518%22/%3E%3Cpath d=%22M120,4 l4,4 -4,4 -4,-4z%22 fill=%22%231f6f6a%22/%3E%3C/svg%3E") repeat-x left center/auto 24px}
 header{position:sticky;top:0;z-index:20;background:var(--ind);color:#fff}
+.ftab2{border-collapse:separate;border-spacing:0 10px;width:100%;min-width:760px;font-size:17px;color:var(--ink)}
+.ftab2 th{text-align:left;padding:10px 12px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#fff;white-space:nowrap}.ftab2 th.fn{background:#551020;border-radius:12px 0 0 12px}.ftab2 th.ho{background:#2a7a86}.ftab2 th.hr{background:#d81b6a}.ftab2 th.hd{background:#5b2a86;border-radius:0 12px 12px 0}
+.thb{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-transform:inherit;letter-spacing:inherit;font-weight:800}
+.ftab2 td{padding:14px 12px;background:#fff8e6;border-top:3px solid #551020;border-bottom:3px solid #551020;vertical-align:top}.ftab2 td span{display:block;font-size:14px;opacity:.85;margin-top:2px}.ftab2 td.co,.ftab2 td.cr{min-width:150px}.ftab2 tr.nb td+td{border-left:0}
+.ftab2 td.fn{font-family:'Londrina Solid',sans-serif;font-weight:900;font-size:24px;line-height:1.1;color:#551020;border-left:3px solid #551020;border-radius:12px 0 0 12px;position:sticky;left:0;z-index:1;min-width:120px}.ftab2 td.fn span{font-family:Outfit,sans-serif;font-weight:500}
+.ftab2 td:last-child{border-right:3px solid #551020;border-radius:0 12px 12px 0}.ftab2 td.co{background:#e0f0f3}.ftab2 td.cr{background:#fde6ef}.ftab2 td.cd{background:#efe6f7;font-size:15px}
+.ftab2 tr.nb td{border-style:dashed;background:#fff8e6;font-style:italic}.ftab2 tr.nb td.fn{font-style:normal}
 .ffil{display:flex;flex-wrap:wrap;gap:10px 14px;margin:6px 0 10px}.fsel{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;flex:1 1 160px;max-width:230px}.fsel select{font:inherit;font-weight:500;min-height:44px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .fcard{background:#fff8e6;color:var(--ink);border:3px solid #551020;border-radius:14px;padding:16px;box-shadow:4px 4px 0 #551020}
@@ -1299,7 +1306,7 @@ $('f-shot').onchange=async e=>{const fs=[...e.target.files].slice(0,6);e.target.
  }catch(x){m.textContent='Sorry, I couldn\'t read this screenshot. Try another one or enter your flights manually.'}};
 
 // ---------- CREW ----------
-let fSort='arr',fDir=1,fDay='',fBack='',fFrom='',fTo='';
+let fSort='arr',fDir=1,fDay='',fBack='',fFrom='',fTo='',fAT='',fBT='';
 function withPlus(list,admin){const out=[];list.forEach(x=>{out.push(x);const p=x.plus;if(!p||!(p.name||p.first))return;
  out.push({...x,id:x.id,isPlus:true,plusOf:x.name,name:admin?((p.first||'')+' '+(p.last||'')).trim():p.name,photo:p.photo||'',song:'',insta:'',message:'',contact:admin?((p.email||'')+' · +1 of '+(x.name||'')):'+1 of '+(x.name||''),passport:admin?(p.passport||''):'',
   booked:!!p.booked,arrive:p.arrive||'',depart:p.depart||'',out:p.same?x.out:(p.out||{}),ret:p.same?x.ret:(p.ret||{}),domestic:p.same?x.domestic:''})});return out}
@@ -1320,11 +1327,13 @@ function renderCrew(){
  const cityN=v=>(v||'').trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|[\s-])\S/g,m=>m.toUpperCase());
  const arrD=x=>d10(x.out?.arr||x.arrive),backD=x=>d10(x.ret?.dep||x.depart);
  const days=uniq(bk.map(arrD)),bdays=uniq(bk.map(backD)),froms=uniq(bk.map(x=>cityN(x.out?.from))),tos=uniq(bk.map(x=>cityN(x.ret?.to)));
- const filt=fDay||fBack||fFrom||fTo;
+ const TS={morning:'Morning (5–12h)',afternoon:'Afternoon (12–18h)',evening:'Evening (18–24h)',night:'Night (0–5h)'},tslot=v=>{if(!v||v.length<13)return'';const h=+v.slice(11,13);return h<5?'night':h<12?'morning':h<18?'afternoon':'evening'};
+ const filt=fDay||fBack||fFrom||fTo||fAT||fBT;
  const key={name:x=>x.name||'',arr:x=>x.out?.arr||x.arrive||'',back:x=>x.ret?.dep||x.depart||''};
- const rows=bk.filter(x=>(!fDay||arrD(x)===fDay)&&(!fBack||backD(x)===fBack)&&(!fFrom||cityN(x.out?.from)===fFrom)&&(!fTo||cityN(x.ret?.to)===fTo)).sort((a,b)=>key[fSort](a).localeCompare(key[fSort](b))*fDir);
+ const rows=bk.filter(x=>(!fDay||arrD(x)===fDay)&&(!fBack||backD(x)===fBack)&&(!fFrom||cityN(x.out?.from)===fFrom)&&(!fTo||cityN(x.ret?.to)===fTo)&&(!fAT||tslot(x.out?.arr)===fAT)&&(!fBT||tslot(x.ret?.dep)===fBT)).sort((a,b)=>key[fSort](a).localeCompare(key[fSort](b))*fDir);
  const notBk=yes.filter(x=>!x.booked);
  const sel=(id,lab,cur,opts,fmt)=>opts.length?`<label class="fsel">${lab}<select id="${id}"><option value="">All</option>${opts.map(o=>`<option value="${esc(o)}" ${o===cur?'selected':''}>${esc(fmt?fmt(o):o)}</option>`).join('')}</select></label>`:'';
+ const th2=(k,l)=>`<button class="thb" data-sort="${k}">${l}${fSort===k?(fDir>0?' ↑':' ↓'):' ⇅'}</button>`;
  const sb=(k,l)=>`<button class="${fSort===k?' on':''}" data-sort="${k}" aria-pressed="${fSort===k}">${l}${fSort===k?(fDir>0?' ↑':' ↓'):''}</button>`;
  const fcard=x=>`<div class="fcard"><div class="fname">${esc(x.name)}${x.isPlus?` <span class="small" style="font-weight:500">+1 of ${esc(x.plusOf)}</span>`:''}</div>
   <div class="fleg fout"><div class="flab">✈ To Lima</div><div class="fbig">${fmtD(x.out?.arr||x.arrive)} <span>${fmtT(x.out?.arr||x.arrive)}</span></div><div>${esc(x.out?.flight||'')}${x.out?.from?` from <b>${esc(cityN(x.out.from))}</b>`:''}</div>${x.out?.dep?`<div class="small">leaves ${fmtD(x.out.dep)} ${fmtT(x.out.dep)}</div>`:''}</div>
@@ -1334,11 +1343,12 @@ function renderCrew(){
  <h2>Who's joining</h2>${yes.length?`<div class="who">${yes.map(x=>`<div class="card"><div class="row" style="margin-bottom:8px">${avatar(x.photo,x.name)}<h3 style="margin:0">${esc(x.name)}</h3></div>${x.isPlus?`<div class="small" style="margin:-4px 0 4px">+1 of ${esc(x.plusOf)}</div>`:''}<div class="st" style="color:var(--tea)">${x.booked?'Coming · ticket booked ✈':'Coming · ticket not booked yet'}</div>${x.format?`<div class="small" style="margin-top:2px">${FMT[x.format]}</div>`:''}${x.booked?`<p class="small" style="margin:.4em 0">${fmtD(x.arrive)} → ${fmtD(x.depart)}<br>${(x.stages||[]).map(s=>STG[s]).join(' · ')}</p>`:''}${x.song?`<p class="song">♪ ${esc(x.song)}</p>`:''}${x.insta?`<p style="margin:.4em 0 0"><a class="igl" href="https://instagram.com/${encodeURIComponent(x.insta)}" target="_blank" rel="noopener">${IGI} @${esc(x.insta)}</a></p>`:''}${x.buddy?'<p class="small muted" style="margin:.4em 0 0">Happy to travel together</p>':''}</div>`).join('')}</div>`:'<p class="muted">No confirmed explorers yet.</p>'}
  ${maybe.length?`<p class="small muted" style="margin-top:14px">Still thinking about it: ${maybe.map(x=>esc(x.name)).join(', ')}</p>`:''}
  <h2 style="margin-top:32px">Flights</h2><p>Everyone who's coming. Flights appear as soon as they're added in the RSVP (tab 2).</p>
- ${bk.length?`<div class="ffil">${sel('ffrom','Flying from',fFrom,froms)}${sel('fday','Arriving in Lima on',fDay,days,fmtD)}${sel('fback','Leaving Peru on',fBack,bdays,fmtD)}${sel('fto','Going back to',fTo,tos)}</div>
- <div class="chips row" style="gap:6px;margin:4px 0 14px;align-items:center"><span class="small">Sort by</span>${sb('arr','Arrival')}${sb('back','Departure')}${sb('name','Name')}${filt?`<button class="lnk" id="fclear" style="color:var(--ink)">Clear filters</button>`:''}</div>
- <p class="small" style="margin:0 0 10px">${rows.length} of ${bk.length} booked explorer${bk.length>1?'s':''}</p>
- <div class="fgrid">${rows.map(fcard).join('')||'<p class="muted">Nobody matches these filters.</p>'}</div>`:''}
- ${notBk.length&&!filt?`<p class="fnot"><b>Ticket not booked yet:</b> ${notBk.map(x=>esc(x.name)).join(', ')}</p>`:''}
+ <div class="ffil" ${bk.length?'':'hidden'}>${sel('ffrom','Flying from',fFrom,froms)}${sel('fday','Arriving in Lima on',fDay,days,fmtD)}${sel('fat','Arrival time',fAT,Object.keys(TS),k=>TS[k])}${sel('fback','Leaving Peru on',fBack,bdays,fmtD)}${sel('fbt','Departure time',fBT,Object.keys(TS),k=>TS[k])}${sel('fto','Going back to',fTo,tos)}</div>
+ ${filt?`<p class="small" style="margin:0 0 10px">${rows.length} of ${bk.length} booked explorer${bk.length>1?'s':''} match · <button class="lnk" id="fclear" style="color:var(--ink)">Clear filters</button></p>`:''}
+ <div class="scroll"><table class="ftab2"><thead><tr><th class="fn">${th2('name','Explorer')}</th><th class="ho">${th2('arr','✈ Arrives in Lima')}</th><th class="ho">From</th><th class="hr">${th2('back','🏠 Leaves Peru')}</th><th class="hr">Going back to</th><th class="hd">Inside Peru</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td class="fn">${esc(x.name)}${x.isPlus?`<span>+1 of ${esc(x.plusOf)}</span>`:''}</td><td class="co"><b>${fmtD(x.out?.arr||x.arrive)}</b> ${fmtT(x.out?.arr||x.arrive)}</td><td class="co"><b>${esc(cityN(x.out?.from)||'–')}</b><span>${esc(x.out?.flight||'')}${x.out?.dep?' · leaves '+fmtD(x.out.dep)+' '+fmtT(x.out.dep):''}</span></td><td class="cr"><b>${fmtD(x.ret?.dep||x.depart)}</b> ${fmtT(x.ret?.dep||x.depart)}</td><td class="cr"><b>${esc(cityN(x.ret?.to)||'–')}</b><span>${esc(x.ret?.flight||'')}</span></td><td class="cd">${esc(x.domestic)||'–'}</td></tr>`).join('')}
+ ${filt?'':notBk.map(x=>`<tr class="nb"><td class="fn">${esc(x.name)}${x.isPlus?`<span>+1 of ${esc(x.plusOf)}</span>`:''}</td><td colspan="5">Coming · ticket not booked yet</td></tr>`).join('')}
+ ${filt&&!rows.length?'<tr class="nb"><td colspan="6">Nobody matches these filters.</td></tr>':''}</tbody></table></div>
  ${bk.length?(()=>{const SC={lima:['#f28c28','#fff'],coast:['#e0a800','#2b0f2e'],core:['#e8457a','#fff'],ext:['#2a7a86','#fff'],fam:['#9c7f8a','#fff']},SL={...STG,fam:'Free days'};
   const spans=[];DAYS.forEach(d=>{const k=dayStage(d);if(spans.length&&spans[spans.length-1][0]===k)spans[spans.length-1][1]++;else spans.push([k,1])});
   return `<h2 style="margin-top:32px">Who's there when</h2><p>Each colour is a stage of the trip, the same colours as the Itinerary. A coloured square means that person is in Peru that day.</p>
@@ -1348,7 +1358,7 @@ function renderCrew(){
  ${buddies.length?`<h2 style="margin-top:28px">Flight buddies</h2><div class="grid">${buddies.map(([k,n])=>`<div class="card"><h3>${esc(k)}</h3><p style="margin:0">${n.map(esc).join(', ')}</p></div>`).join('')}</div>`:''}
  ${yes.some(x=>x.song)?`<h2 style="margin-top:28px">The crew's travel songs</h2><p>Every explorer's pick, headed for our "30th Expedition in Peru" playlist.</p><p><a class="btn" href="https://open.spotify.com/playlist/72Y1JPHul6nfWyjrxkG93A" target="_blank" rel="noopener">🎧 Open the playlist on Spotify</a></p><ol>${yes.filter(x=>x.song).map(x=>`<li><b>${esc(x.song)}</b> · ${esc(x.name)}</li>`).join('')}</ol>`:''}`;
  el.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{const k=b.dataset.sort;if(fSort===k)fDir=-fDir;else{fSort=k;fDir=1}renderCrew()});
- [['fday',v=>fDay=v],['fback',v=>fBack=v],['ffrom',v=>fFrom=v],['fto',v=>fTo=v]].forEach(([id,f])=>{if($(id))$(id).onchange=e=>{f(e.target.value);renderCrew()}});if($('fclear'))$('fclear').onclick=()=>{fDay=fBack=fFrom=fTo='';renderCrew()};
+ [['fat',v=>fAT=v],['fbt',v=>fBT=v],['fday',v=>fDay=v],['fback',v=>fBack=v],['ffrom',v=>fFrom=v],['fto',v=>fTo=v]].forEach(([id,f])=>{if($(id))$(id).onchange=e=>{f(e.target.value);renderCrew()}});if($('fclear'))$('fclear').onclick=()=>{fDay=fBack=fFrom=fTo=fAT=fBT='';renderCrew()};
 }
 
 // ---------- BASE CAMP ----------
