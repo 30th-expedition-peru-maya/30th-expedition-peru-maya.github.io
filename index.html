@@ -40,7 +40,8 @@ header{position:sticky;top:0;z-index:20;background:var(--ind);color:#fff}
 .flab{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.fbig{font-size:20px;font-weight:800}.fbig span{font-weight:500;font-size:16px}
 .fnot{margin-top:16px;padding:12px 14px;border-radius:10px;background:#fff8e6;color:var(--ink);border:2px dashed #551020}
 .kpis.stg div{border:0}.kpis.stg span{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:2px}.cal th.sband{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;padding:4px 6px;white-space:nowrap}
-.subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px max(3vw,12px) 8px;background:rgba(0,0,0,.18)}.subnav[hidden]{display:none}.subnav a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid rgba(255,255,255,.55);white-space:nowrap}.subnav a:hover,.subnav a.on{background:#fff;color:#551020}
+.ddm{position:fixed;z-index:60;min-width:220px;max-width:min(320px,92vw);background:#fff8e6;color:#2b0f2e;border:3px solid #551020;border-radius:14px;box-shadow:4px 4px 0 #551020;padding:6px;display:flex;flex-direction:column}.ddm[hidden]{display:none}.ddm a{color:#2b0f2e;text-decoration:none;padding:10px 12px;border-radius:9px;font-weight:600;font-size:15px}.ddm a:first-child{font-weight:800;border-bottom:1.5px solid #f1d9c9;border-radius:9px 9px 0 0}.ddm a:hover,.ddm a:focus{background:#fde6ef}
+nav#nav a.hasdd::after{content:'▾';font-size:.75em;opacity:.8;margin-left:4px}
 header .bar{display:flex;gap:6px;align-items:center;padding:6px max(3vw,12px)}
 @media(max-width:700px){header .brand{display:none}}
 header .brand{font-family:'Londrina Solid',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;white-space:nowrap;color:#fff;text-decoration:none;margin-right:8px}
@@ -318,7 +319,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
    <a href="#home">Home</a><a href="#rsvp">RSVP</a><a href="#itinerary">Itinerary</a><a href="#join">How to join</a><a href="#budget">Budget</a><a href="#food">Food</a><a href="#guide">Travel guide</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#music">Music</a><a href="#crew" class="crewtab">★ The Crew</a>
   </nav>
  </div>
- <nav class="subnav" id="subnav" aria-label="On this page" hidden></nav>
+ <div class="ddm" id="ddm" role="menu" hidden></div>
 </header>
 
 <main>
@@ -790,10 +791,22 @@ const SUB={home:[['Dates','The dates to remember'],['Why Peru?','Why Peru?'],['R
  faq:[['Q&A','#faql'],['Ask a question','#askq'],['Phrases','Phrases to practise']]};
 window.SUB=SUB;window.subTarget=(...a)=>subTarget(...a);
 function subTarget(pg,t){if(t[0]==='#')return pg.querySelector(t);return [...pg.querySelectorAll('h2')].find(h=>h.textContent.trim().startsWith(t))}
-function drawSub(h){const sn=$('subnav'),L=SUB[h],pg=document.getElementById('p-'+h);
- if(!L||!pg){sn.hidden=true;sn.innerHTML=''}else{sn.hidden=false;sn.innerHTML=L.map(([l],i)=>`<a href="#${h}" data-i="${i}">${l}</a>`).join('');
-  sn.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const el=subTarget(pg,L[+a.dataset.i][1]);sn.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a));if(el){el.scrollIntoView({behavior:'smooth',block:'start'});const fix=()=>{const hh=document.querySelector('header').offsetHeight,d=el.getBoundingClientRect().top-hh-8;if(Math.abs(d)>12&&innerHeight+scrollY<document.documentElement.scrollHeight-4)scrollBy(0,d)};setTimeout(fix,700);setTimeout(fix,1400)}}}
- document.documentElement.style.setProperty('--hh',(document.querySelector('header').offsetHeight+8)+'px')}
+function goSection(h,i){const run=()=>{const pg=document.getElementById('p-'+h),el=pg&&subTarget(pg,SUB[h][i][1]);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});const fix=()=>{const hh=document.querySelector('header').offsetHeight,d=el.getBoundingClientRect().top-hh-8;if(Math.abs(d)>12&&innerHeight+scrollY<document.documentElement.scrollHeight-4)scrollBy(0,d)};setTimeout(fix,700);setTimeout(fix,1400)};
+ if(location.hash!=='#'+h){location.hash=h;setTimeout(run,350)}else run()}
+function drawSub(h){document.documentElement.style.setProperty('--hh',(document.querySelector('header').offsetHeight+8)+'px')}
+{const dd=$('ddm');let cur=null,tm=0;let pt='mouse';addEventListener('pointerdown',e=>pt=e.pointerType,true);const touch={get matches(){return pt!=='mouse'}};
+ const NAMES={home:'Home',join:'How to join',budget:'Budget',food:'Food',guide:'Travel guide',faq:'FAQ',crew:'The Crew'};
+ const close=()=>{dd.hidden=true;cur=null};
+ const open=a=>{const h=a.hash.slice(1),L=SUB[h];if(!L)return;cur=a;clearTimeout(tm);
+  dd.innerHTML=`<a href="#${h}" role="menuitem">All of ${NAMES[h]||a.textContent.replace('★','').trim()}</a>`+L.map(([l],i)=>`<a href="#${h}" data-i="${i}" role="menuitem">${l}</a>`).join('');
+  dd.hidden=false;const r=a.getBoundingClientRect(),w=dd.offsetWidth;dd.style.top=(r.bottom+4)+'px';dd.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px'};
+ document.querySelectorAll('#nav a').forEach(a=>{if(!SUB[a.hash.slice(1)])return;a.classList.add('hasdd');a.setAttribute('aria-haspopup','true');
+  a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(a)});a.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tm=setTimeout(close,250)});
+  a.addEventListener('click',e=>{if(touch.matches&&cur!==a){e.preventDefault();open(a)}else close()})});
+ dd.addEventListener('pointerenter',()=>clearTimeout(tm));dd.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tm=setTimeout(close,250)});
+ dd.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.hash.slice(1);close();if(a.dataset.i!=null){e.preventDefault();goSection(h,+a.dataset.i)}});
+ document.addEventListener('click',e=>{if(!dd.hidden&&!dd.contains(e.target)&&!e.target.closest('#nav a.hasdd'))close()});
+ $('nav').addEventListener('scroll',close,{passive:true});addEventListener('scroll',()=>{if(touch.matches)close()},{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
 addEventListener('resize',()=>document.documentElement.style.setProperty('--hh',(document.querySelector('header').offsetHeight+8)+'px'));
 // ---------- routing ----------
 const PAGES=['guests','music','home','itinerary','join','budget','food','guide','faq','safety','rsvp','crew'];
