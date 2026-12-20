@@ -83,6 +83,7 @@ nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visibl
 .mag{background:#b23a3f var(--tex);color:#fff}.mag a{color:#fff}
 .ind{background:var(--ind) var(--tex);color:#fff}.ind a{color:#ffd2c8}
 .sand{background:var(--sand) var(--tex)}
+.duo{margin-top:18px;padding:22px 24px;border-radius:12px;background:#fff8e6;color:var(--ink);border:3px solid #58cc02}.duo h2{margin:.3em 0}.duo .btn{background:#58cc02;color:#0b2a00}
 .wa{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:28px;align-items:center;margin-top:36px;padding:24px;border-radius:12px;background:var(--teal) var(--tex);color:#fff}.wa h2{color:#fff;margin:.3em 0}.wa img{width:100%;border-radius:12px;background:#fff}.wa .btn{background:#25d366;color:#06301a}@media(max-width:640px){.wa{grid-template-columns:1fr}.wa img{max-width:240px}}
 .teal{background:#962a36 var(--tex);color:#fff}.teal a{color:#ffd2c8}.teal h1,.teal h2{color:#fff}.teal .pri a{color:#b23a3f;font-weight:700}.teal .pri h3{color:#b23a3f}.teal .muted{color:#ffe0dc}
 /* timeline */
@@ -721,6 +722,10 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
     <p>Everyone who's coming chats in <b>30th expedition in Peru</b>: plans, flights, questions, and the countdown. Scan the code with WhatsApp's camera, or tap the button on your phone.</p>
     <a class="btn" href="https://chat.whatsapp.com/Fm7genixGlSCgb9Dqc9Dhl" target="_blank" rel="noopener">Open the group in WhatsApp</a></div>
   </div>
+  <div id="duo" class="duo" hidden><span class="tag" style="background:#58cc02;color:#0b2a00">For the bravest 🤓</span>
+   <h2>Order your pisco sour in Spanish</h2>
+   <p>Want to get by on your own at the bar? Add me on Duolingo and we'll practise our Spanish together before the trip.</p>
+   <a class="btn" href="https://invite.duolingo.com/profile-share/MarianaRose111?via=share_profile_qr" target="_blank" rel="noopener">Add Maya on Duolingo</a></div>
   <div id="admin" hidden style="margin-top:40px"></div>
  </div></div>
 </section>
@@ -987,6 +992,7 @@ const Q=[
  ['Money','<p>The currency is the sol (S/, PEN). Cards work in most restaurants and hotels in cities. Carry cash for markets, taxis, tips and small towns. Withdraw from ATMs inside banks or malls.</p><p>I personally pay contactless with Revolut almost everywhere and it works well. In more remote areas it\'s good to have some cash.</p>'],
  ['Getting around safely','<ul><li><b>Uber is the safest and cheapest way to get around Lima.</b> Never hail a taxi in the street: there are fake taxis and it can be dangerous. Check that the plate and the driver\'s photo match the app before getting in, sit in the back and share your trip with the group.</li><li>Long-distance buses: Cruz del Sur.</li><li>Keep your phone out of reach in crowds and markets.</li><li>Eat ceviche in restaurants, not from street stands.</li><li>Drink bottled or filtered water.</li></ul>'],
  ['Food & water','<p>Don\'t drink tap water: bottled or filtered only. Fruit juices are delicious but I wouldn\'t recommend drinking them from street stands, as they\'re not always made with filtered water. Juices in restaurants and cafés are fine.</p>'],
+ ['Do I need to speak Spanish?','<p>No. I speak Spanish and I\'ll be there to help. In hotels and tourist spots you can often get by in English, less so in markets and small towns. A few words go a long way: see the phrases to practise below.</p><p>For the bravest who want to order their pisco sour on their own 🤓 <a href="https://invite.duolingo.com/profile-share/MarianaRose111?via=share_profile_qr" target="_blank" rel="noopener">add me on Duolingo</a> and let\'s practise together.</p>'],
  ['Packing list','<ul><li>Layers for 5 °C nights and 28 °C days</li><li>Rain jacket or poncho</li><li>Comfortable walking shoes</li><li>Sunscreen, hat, sunglasses: the sun is strong at altitude</li><li>Swimsuit for the coast</li><li>A travel backpack is plenty for the whole trip, plus a small daypack (max 20 L) for Machu Picchu</li><li>Passport copies, travel insurance</li><li>Earplugs, a reusable water bottle, any personal medication</li></ul>'],
  ['What to pack, trip by trip','<p>Late March and early April: end of summer on the coast, end of the rainy season in the Andes. Tick the trips you\'ll do.</p><div class="pkchips" role="group" aria-label="Your trips"><label><input type="checkbox" value="lima"> Lima</label><label><input type="checkbox" value="coast"> Paracas</label><label><input type="checkbox" value="cusco"> Cusco</label><label><input type="checkbox" value="areq"> Arequipa</label><label><input type="checkbox" value="amaz"> Iquitos</label></div><p class="small" id="pkhint" style="margin:.2em 0 .8em">Tick the trips you\'ll do and the list adapts. Nothing ticked shows everything.</p><p class="pk" data-k="lima"><b>Lima</b> (2–3 days): light summer clothes, a light jacket for the evenings by the ocean, sunscreen. Something a bit nicer for dinner out.</p><p class="pk" data-k="coast"><b>Paracas, Ica &amp; Nasca</b> (4–5 days): swimsuit, sunglasses, a hat and strong sunscreen. A windbreaker for the Ballestas boat. Closed shoes or socks for the dunes in Huacachina: the sand gets very hot.</p><p class="pk" data-k="cusco"><b>Cusco, Sacred Valley &amp; Machu Picchu</b> (6–7 days): layers. Warm fleece or down jacket for nights around 5 °C, rain jacket or poncho, comfortable walking shoes with grip. Small daypack (max 20 L) and your passport for Machu Picchu. Insect repellent for Aguas Calientes.</p><p class="pk" data-k="areq"><b>Arequipa &amp; Colca Canyon</b> (3–4 days): sunny days and cold nights. A warm hat and gloves for the early condor viewpoint, hiking shoes if you trek down the canyon, sunscreen and lip balm.</p><p class="pk" data-k="amaz"><b>Iquitos &amp; the Amazon</b> (3–4 days): light long sleeves and long trousers against mosquitoes, strong repellent, a rain poncho, a headlamp, quick-dry clothes and a dry bag for your phone. Check with your doctor about the yellow fever vaccine and malaria advice before you go.</p>']];
 $('faql').innerHTML=Q.map(([q,a])=>`<details><summary>${q}</summary><div>${a}</div></details>`).join('');
@@ -1116,7 +1122,7 @@ function fillMine(){
  plusUI();
  }
  $('tabs').hidden=!canFlights();
- if(m.status==='yes')$('wa').hidden=false;
+ if(m.status==='yes'){$('wa').hidden=false;$('duo').hidden=false}
  $('addplus').hidden=!(editing&&m.status&&m.status!=='no'&&!(m.plus&&m.plus.first));
  renderSum();
 }
@@ -1144,7 +1150,7 @@ async function save(msgEl){
   if(r.status==='no')await db.doc('crew/'+me).delete();
   else await db.doc('crew/'+me).set({photo:r.photo,song:r.song,format:r.format,ain:r.ain,aout:r.aout,name:r.first+(r.last?' '+r.last[0]+'.':''),status:r.status,booked:r.booked,arrive:r.arrive,depart:r.depart,stages:r.stages,out:r.out,ret:r.ret,domestic:r.domestic,buddy:r.buddy,updated:r.updated,plus:r.plus?{name:r.plus.first+(r.plus.last?' '+r.plus.last[0]+'.':''),photo:r.plus.photo,same:r.plus.same,out:r.plus.out,ret:r.plus.ret,booked:r.plus.booked,arrive:r.plus.arrive,depart:r.plus.depart}:null});
   $(msgEl).textContent=msgEl==='m2'?'Flights saved, thank you! ✈️':r.status==='no'?'Thank you for letting me know. You\'ll be missed!':r.status==='maybe'?'Got it! Come back and update your answer whenever you know.':'Thank you so much for confirming!! Can\'t wait to share this with you! 🎉 Join the WhatsApp group below, and come back here once your flights are booked to add them (tab 2, My flights).';
-  $('wa').hidden=r.status!=='yes';$('tabs').hidden=r.status!=='yes';$('addplus').hidden=!(r.status!=='no'&&!r.plus);notifyMaya('rsvp',r);mine=r;editing=false;sumMsg=$(msgEl).textContent;renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'});if(r.status==='yes'&&msgEl==='m1')confetti();if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
+  $('wa').hidden=$('duo').hidden=r.status!=='yes';$('tabs').hidden=r.status!=='yes';$('addplus').hidden=!(r.status!=='no'&&!r.plus);notifyMaya('rsvp',r);mine=r;editing=false;sumMsg=$(msgEl).textContent;renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'});if(r.status==='yes'&&msgEl==='m1')confetti();if(r.status==='yes'&&msgEl==='m1')$('wa').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$(msgEl).textContent='Couldn\'t save just now. Please try again in a moment.'}
 }
 
