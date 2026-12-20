@@ -44,6 +44,7 @@ header{position:sticky;top:0;z-index:20;background:var(--ind);color:#fff}
 .abig{font-size:17px}.abig b{font:900 34px 'Londrina Solid',sans-serif}.abar{height:14px;border-radius:7px;background:#f1d9c9;overflow:hidden;margin-top:6px}.abar span{display:block;height:100%;background:#2a7a86}
 .arow{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer}.arow:hover,.arow.on{background:#fde6ef}.arow .ab{height:10px;border-radius:5px;background:#f1d9c9;overflow:hidden}.arow .ab i{display:block;height:100%;background:#d81b6a}.arow b{font-size:18px;min-width:1.5em;text-align:right}
 .astg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.astg div{border-radius:10px;padding:10px;font-weight:700}.astg b{display:block;font:900 30px 'Londrina Solid',sans-serif}
+.aask{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff8e6;color:var(--ink);border:2px solid #d81b6a;font-size:14px;font-weight:700}.aask[hidden]{display:none}.aask button{font:inherit;font-weight:800;border:2px solid #551020;background:#fff;color:#551020;border-radius:99px;padding:6px 12px;cursor:pointer;min-height:40px}.aask small{font-weight:500}
 .ffil{display:flex;flex-wrap:wrap;gap:10px 14px;margin:6px 0 10px}.fsel{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;flex:1 1 160px;max-width:230px}.fsel select{font:inherit;font-weight:500;min-height:44px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .fcard{background:#fff8e6;color:var(--ink);border:3px solid #551020;border-radius:14px;padding:16px;box-shadow:4px 4px 0 #551020}
@@ -683,8 +684,8 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
      <fieldset style="margin-bottom:14px"><legend>Do you already know your approximate dates?</legend>
      <div class="two"><label>Arriving in Peru around<input type="date" id="r-ain" min="2027-03-01" max="2027-04-30"></label>
      <label>Leaving Peru around<input type="date" id="r-aout" min="2027-03-01" max="2027-05-31"></label></div>
-     <div class="two"><label>Flying in from (city)<input id="r-cfrom" placeholder="Paris, London, Zurich…" autocomplete="off"></label>
-     <label>Flying back to (city)<input id="r-cto" placeholder="Paris" autocomplete="off"></label></div>
+     <div class="two"><label>Flying in from (city or airport)<input id="r-cfrom" placeholder="Paris, London, Zurich…" autocomplete="off"></label>
+     <label>Flying back to (city or airport)<input id="r-cto" placeholder="Paris" autocomplete="off"></label></div>
      <p class="small muted" style="margin:.3em 0 0">Leave empty if you don't know yet. You can change it later.</p></fieldset>
      <fieldset id="plusf" style="margin-bottom:14px"><legend>Are you coming with a +1?</legend>
       <label class="opt"><input type="radio" name="pl" id="pl-no" value="no" checked>No, just me</label>
@@ -712,12 +713,12 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
    <p id="f-shotm" role="status" class="small" style="min-height:1.4em;margin:8px 0 12px"></p>
    <fieldset><legend>Flight to Lima</legend><div class="two">
     <label>Flight number *<input id="o-no" placeholder="AF500" required></label>
-    <label>Flying from (city)<input id="o-from" placeholder="Paris, London, Zurich…"></label>
+    <label>Flying from (city or airport)<input id="o-from" placeholder="Paris, London, Zurich…"></label>
     <label>Departure date &amp; time *<input type="datetime-local" id="o-dep" required></label>
     <label>Arrival in Lima, date &amp; time *<input type="datetime-local" id="o-arr" required></label></div></fieldset>
    <fieldset><legend>Flight home</legend><div class="two">
     <label>Flight number *<input id="b-no" placeholder="AF501" required></label>
-    <label>Flying back to (city)<input id="b-to" placeholder="Paris, London, Zurich…"></label>
+    <label>Flying back to (city or airport)<input id="b-to" placeholder="Paris, London, Zurich…"></label>
     <label>Departure date &amp; time *<input type="datetime-local" id="b-dep" required></label></div></fieldset>
    <label>Flights inside Peru, if booked <span class="small muted">(e.g. LA2023 Lima → Cusco, Apr 1, 14:05)</span><textarea id="d-legs" rows="2"></textarea></label>
    <fieldset><legend>Confirm your itinerary *</legend><p class="small" style="margin:0 0 .4em">Now that your tickets are booked, tick every stage you'll join so Maya knows where to count you in.</p>
@@ -1159,7 +1160,7 @@ $('mysum').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const
 $('cancel-edit').onclick=()=>{editing=false;filled=false;fillMine();renderSum();$('mysum').scrollIntoView({behavior:'smooth',block:'start'})};
 function setTab(n){if(n===2&&!canFlights())n=1;$('tabs').hidden=!canFlights();tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('f1').hidden=n!==1;$('f2').hidden=n!==2;if(n===2)cprefill();$('lock2').innerHTML='';if(n===2&&!unlocked()){$('f2').hidden=true;gate($('lock2'),()=>setTab(2))}renderSum()}
 $('t1').onclick=()=>setTab(1);$('t2').onclick=()=>setTab(2);
-function renderRsvp(){
+function renderRsvp(){placeSetup();
  const ok=db&&me&&canWrite!==false;
  $('rsvp-off').hidden=!!ok;
  $('rsvp-alt').innerHTML=RSVP_FORM_URL?`<a href="${RSVP_FORM_URL}">Answer with the RSVP form instead</a>.`:'To answer here, sign in to claude.ai (a free account works) with the email Maya invited.';
@@ -1186,17 +1187,46 @@ function fillMine(){
 }
 function stagesFrom(a,d){const n=x=>x?Number(x.slice(0,10).replace(/-/g,'')):0,A=n(a),D=n(d);if(!A||!D)return[];const st=[];
  if(A<=20270329)st.push('lima');if(A<=20270331&&D>=20270331)st.push('coast');if(A<=20270402&&D>=20270405)st.push('core');if(D>=20270408)st.push('ext');return st}
+// ---------- cities & airports ----------
+const AIR={'Paris':[['CDG','Charles de Gaulle'],['ORY','Orly'],['BVA','Beauvais']],'London':[['LHR','Heathrow'],['LGW','Gatwick'],['STN','Stansted'],['LTN','Luton'],['LCY','City']],'Milan':[['MXP','Malpensa'],['LIN','Linate'],['BGY','Bergamo']],'Rome':[['FCO','Fiumicino'],['CIA','Ciampino']],'Brussels':[['BRU','Zaventem'],['CRL','Charleroi']],'New York':[['JFK','JFK'],['EWR','Newark'],['LGA','LaGuardia']],'São Paulo':[['GRU','Guarulhos'],['CGH','Congonhas']],'Buenos Aires':[['EZE','Ezeiza'],['AEP','Aeroparque']],'Istanbul':[['IST','Istanbul'],['SAW','Sabiha Gökçen']],'Berlin':[['BER','Brandenburg']],'Madrid':[['MAD','Barajas']],'Barcelona':[['BCN','El Prat']],'Zurich':[['ZRH','Zurich']],'Geneva':[['GVA','Geneva']],'Basel':[['BSL','EuroAirport']],'Lisbon':[['LIS','Lisbon']],'Porto':[['OPO','Porto']],'Amsterdam':[['AMS','Schiphol']],'Frankfurt':[['FRA','Frankfurt']],'Munich':[['MUC','Munich']],'Vienna':[['VIE','Vienna']],'Dublin':[['DUB','Dublin']],'Copenhagen':[['CPH','Kastrup']],'Stockholm':[['ARN','Arlanda']],'Oslo':[['OSL','Gardermoen']],'Lyon':[['LYS','Saint-Exupéry']],'Nice':[['NCE','Côte d\'Azur']],'Marseille':[['MRS','Provence']],'Toulouse':[['TLS','Blagnac']],'Bordeaux':[['BOD','Mérignac']],'Nantes':[['NTE','Atlantique']],'Lille':[['LIL','Lesquin']],'Strasbourg':[['SXB','Entzheim']],'Lima':[['LIM','Jorge Chávez']],'Cusco':[['CUZ','Velasco Astete']],'Arequipa':[['AQP','Arequipa']],'Iquitos':[['IQT','Iquitos']],'Bogotá':[['BOG','El Dorado']],'Mexico City':[['MEX','Benito Juárez']],'Santiago':[['SCL','Santiago']],'Panama City':[['PTY','Tocumen']],'Miami':[['MIA','Miami']],'Los Angeles':[['LAX','LAX']],'Toronto':[['YYZ','Pearson']],'Montreal':[['YUL','Trudeau']],'Dubai':[['DXB','Dubai']],'Doha':[['DOH','Hamad']]};
+const fold=v=>(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+const APC={};Object.entries(AIR).forEach(([c,l])=>l.forEach(([k])=>APC[k]=c));
+const ALIAS={'roissy':'CDG','charles de gaulle':'CDG','orly':'ORY','heathrow':'LHR','gatwick':'LGW','stansted':'STN','luton':'LTN','malpensa':'MXP','linate':'LIN','fiumicino':'FCO','zaventem':'BRU','charleroi':'CRL','newark':'EWR','jfk':'JFK','beauvais':'BVA','londres':'London','milano':'Milan','milan':'Milan','roma':'Rome','bruxelles':'Brussels','zurich':'Zurich','zuerich':'Zurich','geneve':'Geneva','genf':'Geneva','lisboa':'Lisbon','munchen':'Munich','muenchen':'Munich','wien':'Vienna','new york city':'New York','nyc':'New York','sao paulo':'São Paulo','bogota':'Bogotá','mexico':'Mexico City','ciudad de mexico':'Mexico City','cdmx':'Mexico City','panama':'Panama City','cuzco':'Cusco','montreal':'Montreal','bale':'Basel'};
+const CITYF={};Object.keys(AIR).forEach(c=>CITYF[fold(c)]=c);
+// returns {v:display value, ask:[city, airports] | null}
+function placeNorm(raw){const t=(raw||'').trim();if(!t)return{v:'',ask:null};const f=fold(t),words=f.split(' ');
+ let code=(t.match(/\b[A-Za-z]{3}\b/g)||[]).map(x=>x.toUpperCase()).find(x=>APC[x]);
+ if(!code)for(const[k,v]of Object.entries(ALIAS))if(v.length===3&&v===v.toUpperCase()&&(' '+f+' ').includes(' '+k+' ')){code=v;break}
+ if(code){const c=APC[code];return{v:c+' - '+code,ask:null}}
+ let city=CITYF[f]||null;
+ if(!city)for(const[k,v]of Object.entries(ALIAS))if(!(v.length===3&&v===v.toUpperCase())&&(f===k||f.startsWith(k+' ')||f.endsWith(' '+k)))city=v;
+ if(!city)for(const c of Object.keys(CITYF))if(f.startsWith(c+' ')||f.endsWith(' '+c))city=CITYF[c];
+ if(!city){let best=null,bd=9;for(const c of Object.keys(CITYF)){const d=lev(f,c);if(d<bd){bd=d;best=c}}if(best&&f.length>3&&bd<=(f.length>6?2:1))city=CITYF[best]}
+ if(city){const l=AIR[city];return l.length===1?{v:city+' - '+l[0][0],ask:null}:{v:city,ask:[city,l]}}
+ // unknown place: keep words written in capitals, capitalise the rest
+ const v=t.replace(/\s+/g,' ').split(' ').map(w=>w===w.toUpperCase()?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+ const prev=knownPlaces().find(p=>lev(fold(p),f)<=2);return{v:prev||v,ask:null}}
+function knownPlaces(){const s=new Set();(window.__crew||[]).forEach(x=>[x.cfrom,x.cto,x.out?.from,x.ret?.to].forEach(v=>{if(v)s.add(placeNorm0(v))}));return[...s].filter(Boolean).sort()}
+function placeNorm0(v){const t=(v||'').trim();const m=t.match(/^(.+?) - ([A-Z]{3})$/);return m?t:t}
+const PLACE_IDS=['r-cfrom','r-cto','o-from','b-to','p-ofrom','p-bto'];
+function placeSetup(){let dl=document.getElementById('placelist');if(!dl){dl=document.createElement('datalist');dl.id='placelist';document.body.append(dl)}
+ const fill=()=>{dl.innerHTML=knownPlaces().map(v=>`<option value="${esc(v)}">`).join('')};fill();
+ PLACE_IDS.forEach(id=>{const i=$(id);if(!i||i.dataset.pl)return;i.dataset.pl='1';i.setAttribute('list','placelist');i.autocomplete='off';i.autocapitalize='words';
+  const box=document.createElement('div');box.className='aask';box.hidden=true;i.insertAdjacentElement('afterend',box);
+  i.addEventListener('focus',fill);
+  i.addEventListener('change',()=>{const r=placeNorm(i.value);i.value=r.v;if(r.ask){const[c,l]=r.ask;if(!box.hidden&&box.dataset.c===c)return;box.dataset.c=c;box.innerHTML=`<span>Which airport in ${esc(c)}?</span>`+l.map(([k,n])=>`<button type="button" data-k="${k}">${k} <small>${esc(n)}</small></button>`).join('');box.hidden=false;box.onclick=e=>{const b=e.target.closest('button');if(!b)return;i.value=c+' - '+b.dataset.k;box.hidden=true;box.dataset.c='';i.dispatchEvent(new Event('input',{bubbles:true}))}}else box.hidden=true})})}
 const igH=v=>{v=(v||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[/?#\s]/)[0];return /^[A-Za-z0-9._]{1,30}$/.test(v)?v:''};
 const IGI='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>';
 function gather(){
  const st=document.querySelector('input[name=st]:checked')?.value||'';const first=$('r-first').value.trim(),last=$('r-last').value.trim();
- const out={flight:$('o-no').value.trim().toUpperCase(),from:$('o-from').value.trim()||$('r-cfrom').value.trim(),dep:$('o-dep').value,arr:$('o-arr').value},ret={flight:$('b-no').value.trim().toUpperCase(),to:($('b-to').value.trim()||$('r-cto').value.trim())||$('b-to').value.trim(),dep:$('b-dep').value};
+ const out={flight:$('o-no').value.trim().toUpperCase(),from:placeNorm($('o-from').value||$('r-cfrom').value).v,dep:$('o-dep').value,arr:$('o-arr').value},ret={flight:$('b-no').value.trim().toUpperCase(),to:placeNorm($('b-to').value||$('r-cto').value).v,dep:$('b-dep').value};
  const booked=st==='yes'&&!!(out.flight&&out.arr&&ret.flight&&ret.dep);
  const arrive=booked?out.arr.slice(0,10):'',depart=booked?ret.dep.slice(0,10):'';
  return{first,last,name:(first+' '+last).trim(),email:$('r-email').value.trim(),contact:$('r-email').value.trim(),status:st,message:$('r-msg').value.trim(),
-  song:st!=='no'?$('r-song').value.trim():'',insta:st!=='no'?igH($('r-insta').value):'',format:st!=='no'?(document.querySelector('input[name=fm]:checked')?.value||''):'',ain:st!=='no'?$('r-ain').value:'',cfrom:st!=='no'?$('r-cfrom').value.trim():'',cto:st!=='no'?$('r-cto').value.trim():'',aout:st!=='no'?$('r-aout').value:'',photo:st!=='no'?(photoId||''):'',ext:$('r-ext').value,extOther:$('r-ext').value==='other'?$('r-exto').value.trim():'',diet:$('r-diet').value.trim(),
+  song:st!=='no'?$('r-song').value.trim():'',insta:st!=='no'?igH($('r-insta').value):'',format:st!=='no'?(document.querySelector('input[name=fm]:checked')?.value||''):'',ain:st!=='no'?$('r-ain').value:'',cfrom:st!=='no'?placeNorm($('r-cfrom').value).v:'',cto:st!=='no'?placeNorm($('r-cto').value).v:'',aout:st!=='no'?$('r-aout').value:'',photo:st!=='no'?(photoId||''):'',ext:$('r-ext').value,extOther:$('r-ext').value==='other'?$('r-exto').value.trim():'',diet:$('r-diet').value.trim(),
   booked,arrive,depart,stages:(booked&&csel().length)?csel():booked?stagesFrom(arrive,depart):(st==='yes'?['core']:[]),confirmed:booked&&csel().length>0,out:st==='yes'?out:{},ret:st==='yes'?ret:{},domestic:st==='yes'?$('d-legs').value.trim():'',buddy:$('buddy').checked,passport:st!=='no'?$('r-pass').value.trim().toUpperCase():'',
-  plus:(st!=='no'&&$('pl-yes').checked)?(()=>{const same=$('p-same').checked,po={flight:$('p-ono').value.trim().toUpperCase(),from:$('p-ofrom').value.trim(),arr:$('p-oarr').value},pb={flight:$('p-bno').value.trim().toUpperCase(),to:$('p-bto').value.trim(),dep:$('p-bdep').value},pbk=!same&&!!(po.arr&&pb.dep);
+  plus:(st!=='no'&&$('pl-yes').checked)?(()=>{const same=$('p-same').checked,po={flight:$('p-ono').value.trim().toUpperCase(),from:placeNorm($('p-ofrom').value).v,arr:$('p-oarr').value},pb={flight:$('p-bno').value.trim().toUpperCase(),to:placeNorm($('p-bto').value).v,dep:$('p-bdep').value},pbk=!same&&!!(po.arr&&pb.dep);
    return{first:$('p-first').value.trim(),last:$('p-last').value.trim(),email:$('p-email').value.trim(),passport:$('p-pass').value.trim().toUpperCase(),photo:plusPhotoId||'',same,out:same?{}:po,ret:same?{}:pb,booked:same?booked:pbk,arrive:same?arrive:(pbk?po.arr.slice(0,10):''),depart:same?depart:(pbk?pb.dep.slice(0,10):'')}})():null}
 }
 async function save(msgEl){
@@ -1338,7 +1368,7 @@ function renderCrew(){
  const inn=(x,d)=>{const t=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),n=s=>s?Number(s.slice(0,10).replace(/-/g,'')):0;return t>=n(x.arrive)&&t<=n(x.depart)};
  // flights table
  const d10=v=>(v||'').slice(0,10),uniq=a=>[...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
- const cityN=v=>(v||'').trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|[\s-])\S/g,m=>m.toUpperCase());
+ const cityN=v=>placeNorm(v).v;
  const arrD=x=>d10(x.out?.arr||x.arrive),backD=x=>d10(x.ret?.dep||x.depart);
  const days=uniq(bk.map(arrD)),bdays=uniq(bk.map(backD)),froms=uniq(bk.map(x=>cityN(x.out?.from))),tos=uniq(bk.map(x=>cityN(x.ret?.to)));
  const TS={morning:'Morning (5–12h)',afternoon:'Afternoon (12–18h)',evening:'Evening (18–24h)',night:'Night (0–5h)'},tslot=v=>{if(!v||v.length<13)return'';const h=+v.slice(11,13);return h<5?'night':h<12?'morning':h<18?'afternoon':'evening'};
@@ -1355,7 +1385,7 @@ function renderCrew(){
   ${x.domestic?`<div class="small" style="margin-top:8px"><b>Inside Peru:</b> ${esc(x.domestic)}</div>`:''}</div>`;
  el.innerHTML=`<div class="kpis"><div><b>${yes.length}</b>Coming</div><div><b>${bk.length}</b>Tickets booked</div>${maybe.length?`<div><b>${maybe.length}</b>Maybe</div>`:''}</div>
  <h2>Who's joining</h2>${yes.length?`<div class="who">${yes.map(x=>`<div class="card"><div class="row" style="margin-bottom:8px">${avatar(x.photo,x.name)}<h3 style="margin:0">${esc(x.name)}</h3></div>${x.isPlus?`<div class="small" style="margin:-4px 0 4px">+1 of ${esc(x.plusOf)}</div>`:''}<div class="st" style="color:var(--tea)">${x.booked?'Coming · ticket booked ✈':'Coming · ticket not booked yet'}</div>${(()=>{const FS={trip:['lima','coast','core','ext'],core:['core'],limacusco:['lima','coast','core'],cuscoext:['core','ext']};const st=x.booked&&(x.stages||[]).length?x.stages:(FS[x.format]||[]);const d=x.booked?`${fmtD(x.arrive)} → ${fmtD(x.depart)}`:(x.ain||x.aout)?`~${fmtD(x.ain)||'?'} → ~${fmtD(x.aout)||'?'}`:'';
-  const cf=x.out?.from||x.cfrom,ct=x.ret?.to||x.cto;return `${d?`<div class="cdates">${d}${x.booked?'':' <span>approx.</span>'}</div>`:''}${cf||ct?`<div class="small" style="margin:-2px 0 6px">✈ ${cf?`from <b>${esc(cf)}</b>`:''}${cf&&ct?' · ':''}${ct?`back to <b>${esc(ct)}</b>`:''}</div>`:''}<div class="cstg">${st.map(s=>`<span class="sp-${s}">${STG[s]}</span>`).join('')}${!st.length&&x.format?`<span class="sp-un">${FMT[x.format]}</span>`:''}</div>`})()}${x.song?`<p class="song">♪ ${esc(x.song)}</p>`:''}${x.insta?`<a class="igl" href="https://instagram.com/${encodeURIComponent(x.insta)}" target="_blank" rel="noopener">${IGI} @${esc(x.insta)}</a>`:''}${x.buddy&&x.booked?'<p class="small muted" style="margin:.3em 0 0">✈ Open to flight buddies</p>':''}</div>`).join('')}</div>`:'<p class="muted">No confirmed explorers yet.</p>'}
+  const cf=placeNorm(x.out?.from||x.cfrom).v,ct=placeNorm(x.ret?.to||x.cto).v;return `${d?`<div class="cdates">${d}${x.booked?'':' <span>approx.</span>'}</div>`:''}${cf||ct?`<div class="small" style="margin:-2px 0 6px">✈ ${cf?`from <b>${esc(cf)}</b>`:''}${cf&&ct?' · ':''}${ct?`back to <b>${esc(ct)}</b>`:''}</div>`:''}<div class="cstg">${st.map(s=>`<span class="sp-${s}">${STG[s]}</span>`).join('')}${!st.length&&x.format?`<span class="sp-un">${FMT[x.format]}</span>`:''}</div>`})()}${x.song?`<p class="song">♪ ${esc(x.song)}</p>`:''}${x.insta?`<a class="igl" href="https://instagram.com/${encodeURIComponent(x.insta)}" target="_blank" rel="noopener">${IGI} @${esc(x.insta)}</a>`:''}${x.buddy&&x.booked?'<p class="small muted" style="margin:.3em 0 0">✈ Open to flight buddies</p>':''}</div>`).join('')}</div>`:'<p class="muted">No confirmed explorers yet.</p>'}
  ${maybe.length?`<p class="small muted" style="margin-top:14px">Still thinking about it: ${maybe.map(x=>esc(x.name)).join(', ')}</p>`:''}
  <h2 style="margin-top:32px">Flights</h2><p>Everyone who's coming. Flights appear as soon as they're added in the RSVP (tab 2).</p>
  <div class="ffil" ${bk.length?'':'hidden'}>${sel('ffrom','Flying from',fFrom,froms)}${sel('fday','Arriving in Lima on',fDay,days,fmtD)}${sel('fat','Arrival time',fAT,Object.keys(TS),k=>TS[k])}${sel('fback','Leaving Peru on',fBack,bdays,fmtD)}${sel('fbt','Departure time',fBT,Object.keys(TS),k=>TS[k])}${sel('fto','Going back to',fTo,tos)}</div>
