@@ -252,7 +252,7 @@ footer{background:var(--ind);color:#ffe2da}
 .page .pri .muted,.page .trip .muted,.page .gcard .muted,.page .wayp .muted,.page .pri .small,.page .gcard .small{color:#7a2a33;opacity:1}
 .gico{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:20px;background:color-mix(in srgb,var(--c) 16%,#fff);margin-bottom:8px}
 
-#p-home,#p-food,#p-rsvp,#p-music{--ptl:#fde6ef}#p-itinerary,#p-safety{--ptl:#e0f0f3}#p-join,#p-guide,#p-crew{--ptl:#e3f6ee}#p-budget,#p-faq,#p-basecamp{--ptl:#efe6f7}
+#p-home,#p-food,#p-rsvp,#p-music{--ptl:#fde6ef}#p-itinerary,#p-safety{--ptl:#e0f0f3}#p-join,#p-guide{--ptl:#e3f6ee}#p-crew{--ptl:#fdf1c4}#p-budget,#p-faq{--ptl:#efe6f7}
 figure.gpic{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#fff) 0 14px,color-mix(in srgb,var(--c) 22%,#fff) 14px 28px)}
 div.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .page .card:not([style*="--c"]),.page .post,.page .pri{border-top:6px solid var(--pc)}
@@ -260,8 +260,10 @@ div.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
 .page{--pc:#d81b6a;--pci:#fff;--pt:light-dark(#fde6ef,#3a1428)}
 #p-itinerary,#p-safety{--pc:#2a7a86;--pt:light-dark(#e0f0f3,#10282c)}
-#p-join,#p-guide,#p-crew{--pc:#3ecf9a;--pci:#551020;--pt:light-dark(#e3f6ee,#12302a)}
-#p-budget,#p-faq,#p-basecamp{--pc:#5b2a86;--pt:light-dark(#efe6f7,#261838)}
+#p-join,#p-guide{--pc:#3ecf9a;--pci:#551020;--pt:light-dark(#e3f6ee,#12302a)}
+#p-crew{--pc:#f5c518;--pci:#551020;--pt:light-dark(#fdf1c4,#2e2608)}
+#p-budget,#p-faq{--pc:#5b2a86;--pt:light-dark(#efe6f7,#261838)}
+nav a.crewtab{background:#f5c518;color:#551020;font-weight:800;box-shadow:0 0 0 2px #551020 inset}
 .page{--card:var(--pt);--line:light-dark(color-mix(in srgb,var(--pc) 38%,#fff),color-mix(in srgb,var(--pc) 45%,#000))}
 .page>.band:first-child{background:var(--pc) var(--tex)!important;color:var(--pci)!important}
 .page .card,.page .safe-card,.page .stage,.page .post,.page .part,.page .dish,.page .pri,.page .trip,.page .gcard{color:var(--ink)}
@@ -303,7 +305,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
  <div class="bar">
   <a class="brand" href="#home">30s in Peru</a>
   <nav class="scroll" id="nav" aria-label="Pages">
-   <a href="#home">Home</a><a href="#rsvp">RSVP</a><a href="#itinerary">Itinerary</a><a href="#join">How to join</a><a href="#budget">Budget</a><a href="#food">Food</a><a href="#guide">Travel guide</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#music">Music</a><a href="#crew">The Crew</a><a href="#basecamp">Base Camp</a>
+   <a href="#home">Home</a><a href="#rsvp">RSVP</a><a href="#itinerary">Itinerary</a><a href="#join">How to join</a><a href="#budget">Budget</a><a href="#food">Food</a><a href="#guide">Travel guide</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#music">Music</a><a href="#crew" class="crewtab">★ The Crew</a>
   </nav>
  </div>
 </header>
@@ -405,7 +407,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
   <p class="muted" style="margin-top:-.4em">Tap an option to see how it works.</p>
   <div class="ways2"><button type="button" class="wayb" style="--c:#b23a3f" aria-pressed="true" data-w="0"><b>Full expedition</b><span>March 26 → April 9</span></button><button type="button" class="wayb" style="--c:#c2185b" aria-pressed="false" data-w="1"><b>Late arrival</b><span>March 27 or 28 → April 9</span></button><button type="button" class="wayb" style="--c:#5b2a86" aria-pressed="false" data-w="2"><b>Core Celebration only</b><span>April 1 → 5</span></button><button type="button" class="wayb" style="--c:#d9731a" aria-pressed="false" data-w="3"><b>Leaving on the 9th or later</b><span>April 9 → 10 or more</span></button></div>
   <div id="wayps"><div class="wayp" style="--c:#b23a3f" data-w="0" ><h3>Full expedition</h3><p style="margin:0"><b>Arrive in Lima on Fri March 26</b>. I'm arriving on AF500 from Paris CDG if you want to match it. You get every stage, from Lima to the extension, until April 9.</p></div><div class="wayp" style="--c:#c2185b" data-w="1" hidden><h3>Late arrival</h3><p style="margin:0"><b>Land Sat 27 or Sun 28.</b> Totally fine, you just get less time in Lima. Join us on the South Coast on Monday 29 or in Lima before.</p></div><div class="wayp" style="--c:#5b2a86" data-w="2" hidden><h3>Core Celebration only</h3><p style="margin:0"><b>Be in Lima by Thu April 1</b> for the flight to Cusco together, or fly straight to Cusco that day. Leave from Lima from the evening of Mon April 5.</p></div><div class="wayp" style="--c:#d9731a" data-w="3" hidden><h3>Leaving on the 9th or later</h3><p style="margin:0"><b>We all head back to Lima on Fri April 9.</b> Fly home that evening or on the 10th. Or stay longer and explore Peru on your own.</p></div></div>
-  <div class="note"><b>Domestic flights:</b> Lima → Cusco on Thu April 1 (arrive by evening) and back to Lima on Mon April 5 (evening). We'll share the exact flights to book once headcount is clearer. Watch Base Camp.</div>
+  <div class="note"><b>Domestic flights:</b> Lima → Cusco on Thu April 1 (arrive by evening) and back to Lima on Mon April 5 (evening). We'll share the exact flights to book once headcount is clearer. Watch the FAQ.</div>
   <a class="btn" href="#rsvp">Tell me your plan</a>
  </div></div>
  <div class="band teal"><div class="wrap">
@@ -436,7 +438,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
   <div class="band"><div class="wrap">
   <div class="free">The Sacred Valley house for the birthday weekend is on me. Don't budget for it.</div>
   <p style="margin-top:14px">Once everyone has booked I'll add a page with hotel and Airbnb recommendations for every budget, and we'll refine the programme together.</p>
-  <div style="margin-top:22px" class="seg" role="group" aria-label="Comfort level"><button id="b-low" aria-pressed="true">Budget</button><button id="b-high" aria-pressed="false">Comfort</button></div> <div style="margin-top:22px" class="seg" role="group" aria-label="Currency"><button id="c-eur" aria-pressed="true">€ Euros</button><button id="c-usd" aria-pressed="false">$ US dollars</button></div>
+  <div style="margin-top:22px" class="seg" role="group" aria-label="Comfort level"><button id="b-low" aria-pressed="false">Budget</button><button id="b-mid" aria-pressed="true">Optimal</button><button id="b-high" aria-pressed="false">Comfort</button></div> <div style="margin-top:22px" class="seg" role="group" aria-label="Currency"><button id="c-eur" aria-pressed="true">€ Euros</button><button id="c-usd" aria-pressed="false">$ US dollars</button></div>
   <p class="small" id="cnote" hidden>Dollar amounts are approximate, converted at 1 € ≈ 1.07 US$ (December 2026).</p>
   <div class="tot" id="btot"></div>
   <h2 style="margin-top:36px">Stage by stage</h2>
@@ -593,10 +595,13 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
 <section class="page" id="p-faq">
  <div class="band"><div class="wrap">
   <h1>FAQ</h1>
-  <p>The things worth knowing before you book.</p>
+  <p>The things worth knowing before you book. Can't find your answer? <a href="#askq" onclick="event.preventDefault();document.getElementById('askq').scrollIntoView({behavior:'smooth'})">Ask your question below</a>.</p>
   </div></div>
   <div class="band"><div class="wrap">
   <div id="faql"></div>
+  <h2 id="askq" style="margin-top:36px">Your questions</h2>
+  <p>Ask anything that isn't covered above. Questions Ma-IA can't answer land here too, and Maya answers them here for everyone.</p>
+  <div id="campb"></div>
   <h2 style="margin-top:36px">Phrases to practise</h2>
   <div class="phr" id="phr"></div>
  </div></div>
@@ -722,15 +727,10 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
 
 <!-- CREW -->
 <section class="page" id="p-crew">
- <div class="band teal"><div class="wrap"><h1>The Crew</h1><p>Who's coming, when and on which flight.</p></div></div>
+ <div class="band"><div class="wrap"><h1>The Crew</h1><p>Who's coming, when and on which flight.</p></div></div>
  <div class="band"><div class="wrap" id="crewb"></div></div>
 </section>
 
-<!-- BASE CAMP -->
-<section class="page" id="p-basecamp">
- <div class="band" style="background:var(--tea);color:#fff"><div class="wrap"><h1>Base Camp</h1><p>Questions, ideas and tips for the expedition. Ask anything, Maya answers.</p></div></div>
- <div class="band"><div class="wrap" id="campb"></div></div>
-</section>
 
 
 </main>
@@ -766,14 +766,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 // ---------- routing ----------
-const PAGES=['guests','music','home','itinerary','join','budget','food','guide','faq','safety','rsvp','crew','basecamp'];
+const PAGES=['guests','music','home','itinerary','join','budget','food','guide','faq','safety','rsvp','crew'];
 function route(){
- let h=location.hash.slice(1);if(h==='explore'||h==='plan'){h='guide';history.replaceState(null,'','#guide')}if(!PAGES.includes(h))h='home';
+ let h=location.hash.slice(1);if(h==='explore'||h==='plan'){h='guide';history.replaceState(null,'','#guide')}let toQ=false;if(h==='basecamp'){h='faq';toQ=true;history.replaceState(null,'','#faq')}if(!PAGES.includes(h))h='home';
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
  {const pg=document.getElementById('p-'+h),cs=getComputedStyle(pg),R=document.documentElement.style;R.setProperty('--navc',cs.getPropertyValue('--pc'));R.setProperty('--navi',cs.getPropertyValue('--pci'))}
  document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+h){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});
  window.scrollTo(0,0);
- if(h==='crew')renderCrew();if(h==='basecamp')renderCamp();if(h==='rsvp')renderRsvp();if(h==='guests')renderGuests();
+ if(h==='crew')renderCrew();if(h==='faq')renderCamp();if(toQ)setTimeout(()=>$('askq').scrollIntoView(),50);if(h==='rsvp')renderRsvp();if(h==='guests')renderGuests();
 }
 addEventListener('hashchange',route);
 
@@ -854,16 +854,17 @@ const ST=[
  {n:'Extension',d:'Apr 5–9 · 4 nights · optional',x:1,it:[['Amazon (Iquitos), flights + jungle tour + stays',300,650],['or Arequipa & Colca Canyon',300,600,1]]},
  {n:'After April 9',d:'1–2 nights in Lima before your flight',it:[['Hotel and food',40,200,1]]}];
 const r50=v=>Math.round(v/50)*50,eur=v=>bCur==='usd'?'$'+(Math.round(v*USD/10)*10).toLocaleString('en'):'€'+v.toLocaleString('en');let bCur='eur';const USD=1.07;
-const stTot=(st,h)=>st.x?st.it[0][h?2:1]:st.it.reduce((t,i)=>t+i[h?2:1],0);
-let hi=false;
+const bv=(lo,h,l)=>l===0?lo:l===2?h:Math.round((lo+(h-lo)*.4)/5)*5;
+const stTot=(st,l)=>st.x?bv(st.it[0][1],st.it[0][2],l):st.it.reduce((t,i)=>t+bv(i[1],i[2],l),0);
+let hi=1;
 function drawBudget(){
- $('b-low').setAttribute('aria-pressed',!hi);$('c-eur').setAttribute('aria-pressed',bCur==='eur');$('c-usd').setAttribute('aria-pressed',bCur==='usd');$('cnote').hidden=bCur!=='usd';$('b-high').setAttribute('aria-pressed',hi);
- const core=stTot(ST[2],hi),full=ST.slice(0,3).reduce((t,x)=>t+stTot(x,hi),0),ext=full+stTot(ST[3],hi),fl=hi?1000:700;
+ $('b-low').setAttribute('aria-pressed',hi===0);$('b-mid').setAttribute('aria-pressed',hi===1);$('c-eur').setAttribute('aria-pressed',bCur==='eur');$('c-usd').setAttribute('aria-pressed',bCur==='usd');$('cnote').hidden=bCur!=='usd';$('b-high').setAttribute('aria-pressed',hi===2);
+ const core=stTot(ST[2],hi),full=ST.slice(0,3).reduce((t,x)=>t+stTot(x,hi),0),ext=full+stTot(ST[3],hi),fl=[700,850,1000][hi];
  $('btot').innerHTML=`<div style="background:#b23a3f">Core Celebration only<b>≈ ${eur(r50(core))}</b><span class="small">Apr 1–5, plus your flights to Lima and back</span></div><div>Full Expedition<b>≈ ${eur(r50(full))}</b><span class="small">Mar 26–Apr 9 without the extension, plus your flight</span></div><div>Full Expedition + extension<b>≈ ${eur(r50(ext))}</b><span class="small">plus your flight</span></div><div style="background:#fff3ec;color:#962a36">Flights to Lima and back<b>≈ ${eur(fl)}</b><span class="small">It depends on where you fly from. From Paris: about ${eur(700)}–${eur(800)} with one stop, about ${eur(1000)} direct on Air France. A backpack is plenty.</span></div>`;
- const max=Math.max(...ST.map(x=>stTot(x,true)));
- $('brows').innerHTML=ST.map(x=>{const t=stTot(x,hi);return `<div class="card" style="margin-bottom:14px;${x.c?'background:#b23a3f;color:#fff;border:0':''}"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${x.n}</h3><span class="small">${x.d}</span></div><b style="font:900 34px 'Londrina Solid',sans-serif">${x.x?'≈ '+eur(t):'≈ '+eur(r50(t))}</b></div><div style="height:10px;border-radius:5px;margin:10px 0;background:${x.c?'#ec8579':'var(--mag)'};width:${Math.max(3,t/max*100)}%"></div>${x.it.map(([n,lo,h,v,note])=>`<div class="brow" style="grid-template-columns:minmax(0,1fr) auto;padding:6px 0;border-color:${x.c?'rgba(255,255,255,.2)':'var(--line)'}"><div>${n}${v?' <i class="small" style="opacity:.8">to verify</i>':''}</div><div class="amt">${note?note:eur(hi?h:lo)}<small style="color:inherit;opacity:.75">${note?'':eur(lo)+'–'+eur(h)}</small></div></div>`).join('')}</div>`}).join('');
+ const max=Math.max(...ST.map(x=>stTot(x,2)));
+ $('brows').innerHTML=ST.map(x=>{const t=stTot(x,hi);return `<div class="card" style="margin-bottom:14px;${x.c?'background:#b23a3f;color:#fff;border:0':''}"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${x.n}</h3><span class="small">${x.d}</span></div><b style="font:900 34px 'Londrina Solid',sans-serif">${x.x?'≈ '+eur(t):'≈ '+eur(r50(t))}</b></div><div style="height:10px;border-radius:5px;margin:10px 0;background:${x.c?'#ec8579':'var(--mag)'};width:${Math.max(3,t/max*100)}%"></div>${x.it.map(([n,lo,h,v,note])=>`<div class="brow" style="grid-template-columns:minmax(0,1fr) auto;padding:6px 0;border-color:${x.c?'rgba(255,255,255,.2)':'var(--line)'}"><div>${n}${v?' <i class="small" style="opacity:.8">to verify</i>':''}</div><div class="amt">${note?note:eur(bv(lo,h,hi))}<small style="color:inherit;opacity:.75">${note?'':eur(lo)+'–'+eur(h)}</small></div></div>`).join('')}</div>`}).join('');
 }
-$('c-eur').onclick=()=>{bCur='eur';drawBudget()};$('c-usd').onclick=()=>{bCur='usd';drawBudget()};$('b-low').onclick=()=>{hi=false;drawBudget()};$('b-high').onclick=()=>{hi=true;drawBudget()};drawBudget();
+$('c-eur').onclick=()=>{bCur='eur';drawBudget()};$('c-usd').onclick=()=>{bCur='usd';drawBudget()};$('b-low').onclick=()=>{hi=0;drawBudget()};$('b-mid').onclick=()=>{hi=1;drawBudget()};$('b-high').onclick=()=>{hi=2;drawBudget()};drawBudget();
 
 // ---------- food ----------
 const F=[
@@ -1041,8 +1042,8 @@ async function boot(){
  }catch(e){db=null}
  if(!db)return;
  db.collection('crew').onSnapshot(s=>{crew=s.docs.map(d=>({id:d.id,...d.data()}));window.__crew=crew;if(cur()==='crew')renderCrew()},()=>{});
- db.collection('posts').onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='basecamp')renderCamp()},()=>{});
- db.collection('replies').onSnapshot(s=>{replies=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='basecamp')renderCamp()},()=>{});
+ db.collection('posts').onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='faq')renderCamp()},()=>{});
+ db.collection('replies').onSnapshot(s=>{replies=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='faq')renderCamp()},()=>{});
  if(me)db.doc('rsvp/'+me).onSnapshot(s=>{mine=s.exists?s.data():null;fillMine()},()=>{});
  if(isOwner){db.collection('rsvp').onSnapshot(s=>{const g=s.docs.find(d=>d.id==='_guests');guests=g?g.data().list||[]:null;all=s.docs.filter(d=>d.id!=='_guests').map(d=>({id:d.id,...d.data()}));window.__all=all;renderAdmin();if(guests===null)guests=[];if(cur()==='guests')renderGuests()},()=>{});const a=document.createElement('a');a.href='#guests';a.textContent='Guest list';$('nav').append(a)}
  renderRsvp();
@@ -1292,13 +1293,13 @@ function renderCrew(){
 function renderCamp(){
  const el=$('campb');
  if(!unlocked())return gate(el,renderCamp);
- if(!db){el.innerHTML='<div class="note">Base Camp opens very soon.</div>';return}
+ if(!db){el.innerHTML='<div class="note">Questions open very soon.</div>';return}
  const focus=document.activeElement?.id;const draft={};el.querySelectorAll('textarea,input').forEach(i=>{if(i.id)draft[i.id]=i.value});
  const ps=posts.slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.t||0)-(a.t||0));
  const when=t=>t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
- el.innerHTML=`<form id="pf"><div class="two"><label>Your name<input id="p-name"></label></div><label>Your question, idea or tip<textarea id="p-msg"></textarea></label><div class="row"><button class="btn">Post to Base Camp</button><span id="pm" role="status"></span></div></form>
+ el.innerHTML=`<form id="pf"><div class="two"><label>Your name<input id="p-name"></label></div><label>Your question, idea or tip<textarea id="p-msg"></textarea></label><div class="row"><button class="btn">Send my question</button><span id="pm" role="status"></span></div></form>
  <div style="margin-top:28px">${ps.map(p=>{const rs=replies.filter(r=>r.post===p.id).sort((a,b)=>(a.t||0)-(b.t||0));return `<div class="post ${p.pinned?'pin':''}"><div class="meta">${p.pinned?'<span class="tag">Pinned</span> ':''}${p.answered?'<span class="tag prov">Answered</span> ':''}<b>${esc(p.name)}</b> · ${when(p.t)}</div><p style="margin:0;white-space:pre-wrap">${esc(p.msg)}</p>${rs.map(r=>`<div class="reply ${r.maya?'maya':''}"><div class="meta">${r.maya?'<b style="color:var(--mag)">From Maya</b>':'<b>'+esc(r.name)+'</b>'} · ${when(r.t)}</div><div style="white-space:pre-wrap">${esc(r.msg)}</div></div>`).join('')}
- <div class="row" style="margin-top:8px"><input id="rp-${p.id}" placeholder="Reply…" style="flex:1 1 200px"><button class="lnk" data-r="${p.id}">Reply</button>${isOwner?`<button class="lnk" data-pin="${p.id}">${p.pinned?'Unpin':'Pin'}</button><button class="lnk" data-ans="${p.id}">${p.answered?'Reopen':'Mark answered'}</button>`:''}</div></div>`}).join('')||'<p class="muted">No posts yet. Ask the first question!</p>'}</div>`;
+ <div class="row" style="margin-top:8px"><input id="rp-${p.id}" placeholder="Reply…" style="flex:1 1 200px"><button class="lnk" data-r="${p.id}">Reply</button>${isOwner?`<button class="lnk" data-pin="${p.id}">${p.pinned?'Unpin':'Pin'}</button><button class="lnk" data-ans="${p.id}">${p.answered?'Reopen':'Mark answered'}</button>`:''}</div></div>`}).join('')||'<p class="muted">No questions yet. Ask the first one!</p>'}</div>`;
  Object.entries(draft).forEach(([k,v])=>{if($(k))$(k).value=v});if(focus&&$(focus))$(focus).focus();
  if(!$('p-name').value)$('p-name').value=store.get('peru30-name')||(isOwner?'Maya':'');
  $('pf').onsubmit=async e=>{e.preventDefault();const n=$('p-name').value.trim(),m=$('p-msg').value.trim();if(!n||!m){$('pm').textContent='Add your name and a message.';return}store.set('peru30-name',n);$('pm').textContent='Posting…';try{await db.collection('posts').add({name:n,msg:m,t:Date.now(),pinned:false,answered:false,maya:isOwner});if(!isOwner)notifyMaya('post',{name:n,msg:m});$('p-msg').value='';$('pm').textContent=''}catch(x){$('pm').textContent='Couldn\'t post right now. Your access may not allow posting yet.'}};
@@ -1311,7 +1312,7 @@ function renderCamp(){
 
 // ---------- email alerts to Maya ----------
 window.notifyMaya=function(kind,d){if(!EMAILJS.service||!EMAILJS.key)return;
- const subject=kind==='rsvp'?`New RSVP: ${d.name} (${d.status})`:kind==='post'?`New Base Camp post from ${d.name}`:`Ma-IA couldn't answer a question`;
+ const subject=kind==='rsvp'?`New RSVP: ${d.name} (${d.status})`:kind==='post'?`New FAQ question from ${d.name}`:`Ma-IA couldn't answer a question`;
  const message=kind==='rsvp'?`${d.name} answered: ${d.status}.\nArrive: ${d.arrive||'?'} · Leave: ${d.depart||'?'}\nStages: ${(d.stages||[]).join(', ')}\nTicket booked: ${d.booked?'yes':'not yet'}\nSong: ${d.song||'-'}\nMessage: ${d.message||'-'}`:kind==='post'?`${d.name} asked in Base Camp:\n\n${d.msg}`:`Someone asked Ma-IA:\n\n"${d.question}"\n\nIt is now in Base Camp: reply there and Ma-IA will learn the answer.`;
  fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,template_params:{subject,title:subject,name:kind==='rsvp'?d.name:kind==='post'?d.name:'Ma-IA (site assistant)',email:'no-reply@30th-expedition-peru-maya.github.io',time:new Date().toLocaleString('en-GB'),message:message+'\n\n'+location.origin+location.pathname,link:location.origin+location.pathname}})}).catch(()=>{})};
 
@@ -1320,10 +1321,10 @@ let maiaAI=null;const maiaHist=[];
 const MJOKES=["Why did the llama get kicked out of the party? Too much drama. Llama drama 🦙","Why did the llama cross the road? To prove it wasn't chicken 🦙","How does a guinea pig say goodbye in Peru? Cuy-ao! 👋","Why don't alpacas ever get cold? They've got the best sweaters in town 🧶","What did the lime say to the ceviche? I'll always squeeze in time for you 🍋","Why did the condor fly over the Colca Canyon? Walking was way too much effort 🦅","Why is the potato a Peruvian superstar? With over 4,000 varieties it's allowed to show off 🥔"];
 function maiaKnowledge(){
  const skip=new Set(['p-rsvp','p-crew','p-basecamp']);let t='';
- document.querySelectorAll('section.page').forEach(sec=>{if(skip.has(sec.id))return;const c=sec.cloneNode(true);c.querySelectorAll('script,style,svg,form,.gate').forEach(e=>e.remove());if(sec.id==='p-guide'){c.querySelector('#g-main')?.remove();c.append(guideText())}t+='\n\n## PAGE '+sec.id.slice(2).toUpperCase()+'\n'+c.textContent.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n')});
+ document.querySelectorAll('section.page').forEach(sec=>{if(skip.has(sec.id))return;const c=sec.cloneNode(true);c.querySelectorAll('script,style,svg,form,.gate,#campb').forEach(e=>e.remove());if(sec.id==='p-guide'){c.querySelector('#g-main')?.remove();c.append(guideText())}t+='\n\n## PAGE '+sec.id.slice(2).toUpperCase()+'\n'+c.textContent.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n')});
  t=t.replace(/\+?\d[\d ()-]{7,}\d/g,'[number hidden]').replace(/\S+@\S+\.\S+/g,'[email hidden]');
  const qa=posts.map(p=>{const a=replies.filter(r=>r.post===p.id&&r.maya).map(r=>r.msg);return a.length?`Q: ${p.msg}\nMaya's answer: ${a.join(' ')}`:''}).filter(Boolean).join('\n\n');
- return t+(qa?'\n\n## QUESTIONS MAYA ALREADY ANSWERED (Base Camp)\n'+qa:'');
+ return t+(qa?'\n\n## QUESTIONS MAYA ALREADY ANSWERED (FAQ)\n'+qa:'');
 }
 function maiaSystem(){return `You are Ma-IA, the warm and friendly assistant of the invitation website for a group trip to Peru organised by Maya (Mariana) for her 30th birthday. Today is ${new Date().toDateString()}.
 STRICT RULES:
@@ -1342,12 +1343,12 @@ $('maiax').onclick=()=>{$('maia').hidden=true;maiaShow();$('maiab').setAttribute
 $('maiaf').onsubmit=async e=>{e.preventDefault();const q=$('maiai').value.trim();if(!q||!maiaAI)return;$('maiai').value='';maiaMsg(q,'me');const w=maiaMsg('Ma-IA is thinking…','bot wait');
  try{let a=(await maiaAI.ask(maiaSystem(),maiaHist.slice(-8),q)).trim();
   if(!a||/NO_ANSWER/.test(a)){
-   w.className='mm bot';w.textContent=MJOKES[Math.floor(Math.random()*MJOKES.length)]+"\n\nJokes aside, I don't know that one yet. I've put your question in Base Camp and Maya will answer it there ☀️";
+   w.className='mm bot';w.textContent=MJOKES[Math.floor(Math.random()*MJOKES.length)]+"\n\nJokes aside, I don't know that one yet. I've added your question to the FAQ and Maya will answer it there ☀️";
    try{await db.collection('posts').add({name:store.get('peru30-name')||'Asked via Ma-IA',msg:q,t:Date.now(),pinned:false,answered:false,maya:false,viaMaia:true});if(window.notifyMaya)notifyMaya('question',{question:q})}catch(x){w.textContent="I don't know that one yet. Please ask Maya in Base Camp, she'll answer there ☀️"}
    a="(I didn't know and passed the question to Maya.)"}
   else{w.className='mm bot';w.textContent=a}
   maiaHist.push({role:'user',text:q},{role:'model',text:a});
- }catch(x){w.className='mm bot';w.textContent='Sorry, I can\'t answer right now. Try again in a minute, or ask in Base Camp.'}};
+ }catch(x){w.className='mm bot';w.textContent='Sorry, I can\'t answer right now. Try again in a minute, or ask in the FAQ.'}};
 
 // ---------- playlist ----------
 if(SPOTIFY_URL&&$('spot'))$('spot').innerHTML=`<a class="btn sun" href="${SPOTIFY_URL}" target="_blank" rel="noopener">Open the playlist on Spotify</a>`;
