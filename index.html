@@ -430,6 +430,11 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
    <div class="flight"><div class="city">CDG</div><div class="mid">Air France AF500 · direct<br>Fri March 26</div><div class="city">LIM</div><div class="muted small">10:10</div><div></div><div class="muted small" style="text-align:right">16:55</div></div>
    <div class="flight"><div class="city">LIM</div><div class="mid">Air France AF501 · direct<br>Sun April 11 → Mon April 12</div><div class="city">CDG</div><div class="muted small">18:00</div><div></div><div class="muted small" style="text-align:right">13:40 +1</div></div>
   </div>
+  <div class="crewbox" style="margin-top:20px"><span class="tag" style="background:#551020;color:#f5c518">★ The Crew</span>
+   <h2>Everyone's flights</h2>
+   <div class="cbava"></div>
+   <p>Those are my flights. Who booked what, from where and when they land is all in The Crew. Have a look before you book so you can line up with the others.</p>
+   <a class="btn" href="#crew">★ See everyone's flights</a></div>
  </div></div>
  <div class="band"><div class="wrap">
   <h2>Pick your way in</h2>
@@ -1085,8 +1090,8 @@ if(!unlocked()){document.documentElement.classList.add('locked');$('lock').hidde
 $('lockf').onsubmit=e=>{e.preventDefault();if($('lockc').value.trim().toUpperCase()===CODE){store.set('peru30-code',CODE);musicStart();$('lock').hidden=true;document.documentElement.classList.remove('locked');drawRegions();route();if(typeof maiaShow==='function')maiaShow()}else $('lockm').textContent='That code doesn\'t match. Check Maya\'s message.'};
 const okId=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{8,80}$/.test(v);
 const imgSrc=v=>okId(v)?'/_blob/'+v:(typeof v==='string'&&v.length<300000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)?v:'');
-function drawCrewBox(){const el=$('cbava');if(!el)return;const L=withPlus(window.__crew||[]).filter(x=>x.status==='yes'||x.status==='maybe').sort((a,b)=>(imgSrc(b.photo)?1:0)-(imgSrc(a.photo)?1:0));const n=L.length,sh=L.slice(0,12);
- el.innerHTML=n?`<div class="cbstack">${sh.map(x=>avatar(x.photo,x.name)).join('')}${n>12?`<span class="ava none more">+${n-12}</span>`:''}</div><p class="small" style="margin:6px 0 0"><b>${L.filter(x=>x.status==='yes').length} coming</b>${L.some(x=>x.status==='maybe')?` · ${L.filter(x=>x.status==='maybe').length} maybe`:''} · ${sh.slice(0,4).map(x=>esc(x.name)).join(', ')}${n>4?' and more':''}</p>`:''}
+function drawCrewBox(){const els=document.querySelectorAll('.cbava');if(!els.length)return;const L=withPlus(window.__crew||[]).filter(x=>x.status==='yes'||x.status==='maybe').sort((a,b)=>(imgSrc(b.photo)?1:0)-(imgSrc(a.photo)?1:0));const n=L.length,sh=L.slice(0,12);
+ const html=n?`<div class="cbstack">${sh.map(x=>avatar(x.photo,x.name)).join('')}${n>12?`<span class="ava none more">+${n-12}</span>`:''}</div><p class="small" style="margin:6px 0 0"><b>${L.filter(x=>x.status==='yes').length} coming</b>${L.some(x=>x.status==='maybe')?` · ${L.filter(x=>x.status==='maybe').length} maybe`:''} · ${sh.slice(0,4).map(x=>esc(x.name)).join(', ')}${n>4?' and more':''}</p>`:'';els.forEach(el=>el.innerHTML=html)}
 const avatar=(id,name)=>imgSrc(id)?`<img class="ava" src="${imgSrc(id)}" alt="${esc(name)}">`:`<span class="ava none">${esc((name||'?').trim()[0]||'?')}</span>`;
 let assets=null,photoId=null;
 function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85);URL.revokeObjectURL(img.src)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
@@ -1114,7 +1119,7 @@ async function boot(){
   if(user){isOwner=(await user.isOwner().catch(()=>false))||false;canWrite=await user.can?.('data.write').catch(()=>null);me=await user.id?.().catch(()=>null)}
  }catch(e){db=null}
  if(!db)return;
- db.collection('crew').onSnapshot(s=>{crew=s.docs.map(d=>({id:d.id,...d.data()}));window.__crew=crew;if(cur()==='crew')renderCrew();if($('crewbox')&&!$('crewbox').hidden)drawCrewBox()},()=>{});
+ db.collection('crew').onSnapshot(s=>{crew=s.docs.map(d=>({id:d.id,...d.data()}));window.__crew=crew;if(cur()==='crew')renderCrew();drawCrewBox()},()=>{});
  db.collection('posts').onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='faq')renderCamp()},()=>{});
  db.collection('replies').onSnapshot(s=>{replies=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='faq')renderCamp()},()=>{});
  if(me)db.doc('rsvp/'+me).onSnapshot(s=>{mine=s.exists?s.data():null;fillMine()},()=>{});
