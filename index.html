@@ -1030,7 +1030,7 @@ function drawRegions(){renderGuide()}
 // ---------- guest list (Maya only, stored in rsvp/_guests) ----------
 let guests=null,glF='';
 const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-async function saveGuests(list){guests=list;try{await db.doc('rsvp/_guests').set({kind:'guests',list})}catch(x){}if(cur()==='guests')renderGuests()}
+async function saveGuests(list){guests=list;try{await db.doc('rsvp/_guests').set({kind:'guests',list})}catch(x){}if(cur()==='guests')renderGuests();renderAdmin()}
 function people(){const o=[];all.forEach(r=>{o.push(r);const p=r.plus;if(p&&(p.first||p.name))o.push({id:r.id+'+p',first:p.first||p.name||'',last:p.last||'',status:r.status,plusOf:r.first})});return o}
 function gMatch(g,P){P=P||people();if(g.rsvp)return P.find(r=>r.id===g.rsvp)||null;
  const keys=[g.a,g.n].filter(Boolean).map(x=>norm(x.split(' ')[0]));
@@ -1306,14 +1306,14 @@ function renderAdmin(){
   const b=e.target.closest('button[data-del]');if(!b)return;
   if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return}
   b.textContent='Deleting…';try{await db.doc('crew/'+b.dataset.del).delete();await db.doc('rsvp/'+b.dataset.del).delete()}catch(x){b.textContent='Could not delete'}};
-const all=withPlus(window.__all||[],true);
+const all=withPlus(window.__all||[],true).concat((guests||[]).filter(g=>g.said==='no'&&!gMatch(g)).map(g=>({id:'_g'+g.id,name:g.a||g.n,status:'no',told:true})));
  const hasP=r=>!!(r.plus&&(r.plus.name||r.plus.first));
  const shown=all.filter(r=>(!admF.st||r.status===admF.st)&&(!admF.pl||(admF.pl==='y')===hasP(r))&&(!admF.fm||r.format===admF.fm));
  const chip=(k,v,t)=>`<button data-af="${k}:${v}" aria-pressed="${admF[k]===v}">${t}</button>`;
  const allc=k=>`<button data-af="${k}:${admF[k]}" aria-pressed="${!admF[k]}" ${admF[k]?'':'disabled'}>All</button>`;
  const cnt=s=>all.filter(r=>r.status!=='no'&&(r.stages||[]).includes(s)).length;
  const by=s=>all.filter(r=>r.status===s);
- const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.format?' · '+FMT[r.format]:''}${r.booked?' · booked':''}</td><td>${r.arrive?fmtD(r.arrive)+' → '+fmtD(r.depart):(r.ain||r.aout?'~'+(r.ain||'?')+' → ~'+(r.aout||'?'):'')}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}${r.extOther?': '+esc(r.extOther):''}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)}${r.out?.from?' from '+esc(r.out.from):''} ${esc(r.ret?.flight)}${r.ret?.to?' to '+esc(r.ret.to):''}</td><td>${esc(r.passport)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td><td>${r.isPlus?'':`<button class="lnk" data-del="${esc(r.id)}">Delete</button>`}</td></tr>`;
+ const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.status)}${r.told?' (told you)':''}${r.format?' · '+FMT[r.format]:''}${r.booked?' · booked':''}</td><td>${r.arrive?fmtD(r.arrive)+' → '+fmtD(r.depart):(r.ain||r.aout?'~'+(r.ain||'?')+' → ~'+(r.aout||'?'):'')}</td><td>${(r.stages||[]).map(s=>STG[s]).join(', ')}</td><td>${esc(r.ext)}${r.extOther?': '+esc(r.extOther):''}</td><td>${esc(r.diet)}</td><td>${esc(r.out?.flight)}${r.out?.from?' from '+esc(r.out.from):''} ${esc(r.ret?.flight)}${r.ret?.to?' to '+esc(r.ret.to):''}</td><td>${esc(r.passport)}</td><td>${esc(r.song)}</td><td>${esc(r.message)}</td><td>${r.isPlus||r.told?'':`<button class="lnk" data-del="${esc(r.id)}">Delete</button>`}</td></tr>`;
  $('admin').innerHTML=`<h2>Maya's admin view</h2><p class="small muted">Only you see this.</p><p><a class="btn" href="#guests">👥 My guest list: who has the link</a></p><div class="agrp"><div class="ag"><h3>Answers</h3><div class="aans">${[['yes','Yes','#d81b6a'],['maybe','Maybe','#5b2a86'],['no','Sadly no','#7a5560']].map(([k,l,c])=>`<div data-af="st:${k}" role="button" tabindex="0" class="kf${admF.st===k?' on':''}" style="background:${c}"><b>${by(k).length}</b>${l}</div>`).join('')}</div><p class="small" style="margin:8px 0 0">Including ${all.filter(r=>r.isPlus).length} +1${all.filter(r=>r.isPlus).length===1?'':'s'}. Tap a box to filter the list.</p></div>
  <div class="ag"><h3>Flight tickets</h3>${(()=>{const y=by('yes').length,b=all.filter(r=>r.status==='yes'&&r.booked).length;return `<div class="abig"><b>${b}</b> of ${y} coming have booked</div><div class="abar"><span style="width:${y?Math.round(b/y*100):0}%"></span></div><p class="small" style="margin:8px 0 0">${y-b} still to book.</p>`})()}</div>
  <div class="ag"><h3>Which trip</h3>${(()=>{const n=k=>all.filter(r=>r.status!=='no'&&r.format===k).length,m=Math.max(1,...Object.keys(FMT).map(n));return Object.keys(FMT).map(k=>`<div data-af="fm:${k}" role="button" tabindex="0" class="arow kf${admF.fm===k?' on':''}"><span class="al">${FMT[k]}</span><span class="ab"><i style="width:${n(k)/m*100}%"></i></span><b>${n(k)}</b></div>`).join('')})()}</div>
