@@ -1148,8 +1148,8 @@ async function boot(){
  db.collection('posts').onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='faq')renderCamp()},()=>{});
  db.collection('replies').onSnapshot(s=>{replies=s.docs.map(d=>({id:d.id,...d.data()}));if(cur()==='faq')renderCamp()},()=>{});
  if(me)db.doc('rsvp/'+me).onSnapshot(s=>{mine=s.exists?s.data():null;fillMine()},()=>{});
- if(isOwner){try{const FX={'SQEklyDNjcMjG5F0UIel723ewDi2':{ret:{flight:'AF501',to:'Zurich - ZRH',dep:'2027-04-10T18:00',arr:'2027-04-11T18:45',via:{city:'Paris - CDG',flight:'AF1814',arr:'2027-04-11T13:40',dep:'2027-04-11T17:30'}}}};
-  Object.entries(FX).forEach(([u,f])=>db.doc('crew/'+u).get().then(d=>{const v=d&&d.data&&d.data();if(v&&v.ret&&v.ret.via?.flight!=='AF1814'){db.doc('crew/'+u).update(f);db.doc('rsvp/'+u).update(f)}}).catch(()=>{}))}catch(x){}
+ if(isOwner){try{const FX={'SQEklyDNjcMjG5F0UIel723ewDi2':{out:{flight:'KL743',from:'Zurich - ZRH',dep:'2027-03-26T06:50',arr:'2027-03-26T18:10',via:{city:'Amsterdam - AMS',flight:'KL1916',arr:'2027-03-26T08:25',dep:'2027-03-26T11:40'}},ret:{flight:'AF501',to:'Zurich - ZRH',dep:'2027-04-10T18:00',arr:'2027-04-11T18:45',via:{city:'Paris - CDG',flight:'AF1814',arr:'2027-04-11T13:40',dep:'2027-04-11T17:30'}}}};
+  Object.entries(FX).forEach(([u,f])=>db.doc('crew/'+u).get().then(d=>{const v=d&&d.data&&d.data();if(v&&(v.ret?.via?.flight!=='AF1814'||v.out?.via?.flight!=='KL1916')){db.doc('crew/'+u).update(f);db.doc('rsvp/'+u).update(f)}}).catch(()=>{}))}catch(x){}
  db.collection('rsvp').onSnapshot(s=>{const g=s.docs.find(d=>d.id==='_guests');guests=g?g.data().list||[]:null;all=s.docs.filter(d=>d.id!=='_guests').map(d=>({id:d.id,...d.data()}));window.__all=all;renderAdmin();if(guests===null)guests=[];if(cur()==='guests')renderGuests()},()=>{});const a=document.createElement('a');a.href='#guests';a.textContent='Guest list';$('nav').append(a)}
  renderRsvp();
  maiaAI=await window.claude?.use?.('ai').catch(()=>null);maiaShow();
