@@ -607,7 +607,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
 <section class="page" id="p-guests">
  <div class="band ind"><div class="wrap">
   <h1>My guest list</h1>
-  <p>Only you see this page. Everyone you've shared the link with is on the list. Answers fill in by themselves when they RSVP, and you can tick "Told me no" for those who told you directly.</p>
+  <p>Only you see this page. Everyone you've shared the link with is on the list. Answers fill in by themselves when they RSVP, and you can tick "Told me maybe" or "Told me no" for those who told you directly.</p>
  </div></div>
  <div class="band"><div class="wrap" id="gl-body"><div class="gate"><h2>Maya only</h2><p>Sign in with "Maya's login" at the bottom of the page to see your guest list.</p></div></div></div>
 </section>
@@ -1039,7 +1039,7 @@ function gMatch(g,P){P=P||people();if(g.rsvp)return P.find(r=>r.id===g.rsvp)||nu
  const keys=[g.a,g.n].filter(Boolean).map(x=>norm(x.split(' ')[0]));
  const m=P.filter(r=>keys.includes(norm(r.first)));return m.length===1?m[0]:null}
 const ANS={yes:['Coming','#17a673'],maybe:['Maybe','#d9731a'],no:["Can't come",'#962a36']};
-const gSt=(g,r)=>r?r.status:(g.said==='no'?'no':'');
+const gSt=(g,r)=>r?r.status:(g.said==='no'||g.said==='maybe'?g.said:'');
 function gName(g){const w=String(g.a||g.n||'').trim().split(/\s+/);return w[0]+(w.length>1?' '+w[w.length-1][0].toUpperCase()+'.':'')}
 async function gSync(g,r){const id='g_'+g.id,has=(window.__crew||[]).some(c=>c.id===id);
  try{if(has)await db.doc('crew/'+id).delete()}catch(x){}}
@@ -1048,14 +1048,14 @@ function renderGuests(){
  const P=people(),rows=guests.map(g=>({g,r:gMatch(g,P)}));
  const n=k=>rows.filter(k).length;
  (window.__crew||[]).filter(c=>/^g_/.test(c.id)).forEach(c=>db.doc('crew/'+c.id).delete().catch(()=>{}));
- const F={'':['Everyone',()=>1],wait:['No answer yet',x=>!gSt(x.g,x.r)],ans:['Answered',x=>gSt(x.g,x.r)],no:["Can't come",x=>gSt(x.g,x.r)==='no']};
+ const F={'':['Everyone',()=>1],wait:['No answer yet',x=>!gSt(x.g,x.r)],ans:['Answered',x=>gSt(x.g,x.r)],mb:['Maybe',x=>gSt(x.g,x.r)==='maybe'],no:["Can't come",x=>gSt(x.g,x.r)==='no']};
  const L=rows.filter(F[glF][1]);
  const used=new Set(rows.map(x=>x.r&&x.r.id).filter(Boolean));
  const extra=P.filter(r=>!used.has(r.id));
  el.innerHTML=`<div class="kpis"><div><b>${guests.length}</b>On the list</div><div><b>${n(x=>gSt(x.g,x.r))}</b>Answered</div><div><b>${n(x=>gSt(x.g,x.r)==='yes')}</b>Coming</div><div><b>${n(x=>gSt(x.g,x.r)==='maybe')}</b>Maybe</div><div><b>${n(x=>gSt(x.g,x.r)==='no')}</b>Can't come</div></div>
  <div class="chips" id="gl-f">${Object.entries(F).map(([k,[t]])=>`<button data-f="${k}" aria-pressed="${k===glF}">${t} (${n(F[k][1])})</button>`).join('')}</div>
  <div class="glist">${L.map(({g,r},i)=>`<div class="grow" data-id="${g.id}">
-  <div class="gn"><b>${esc(g.n)}</b>${g.a?`<span class="small muted"> · ${esc(g.a)}</span>`:''}${r?`<div class="small"><span class="pill" style="background:${ANS[r.status]?.[1]||'#551020'}">${ANS[r.status]?.[0]||r.status}</span> ${esc(r.first)} ${esc(r.last||'')}${r.plusOf?' · +1 of '+esc(r.plusOf):''}</div>`:g.said==='no'?`<div class="small"><span class="pill" style="background:${ANS.no[1]}">${ANS.no[0]}</span> told you</div>`:''}${r?'':`<label class="gt2 gno"><input type="checkbox" data-k="no" ${g.said==='no'?'checked':''}> Told me no</label>`}</div>
+  <div class="gn"><b>${esc(g.n)}</b>${g.a?`<span class="small muted"> · ${esc(g.a)}</span>`:''}${r?`<div class="small"><span class="pill" style="background:${ANS[r.status]?.[1]||'#551020'}">${ANS[r.status]?.[0]||r.status}</span> ${esc(r.first)} ${esc(r.last||'')}${r.plusOf?' · +1 of '+esc(r.plusOf):''}</div>`:ANS[g.said]&&g.said!=='yes'?`<div class="small"><span class="pill" style="background:${ANS[g.said][1]}">${ANS[g.said][0]}</span> told you</div>`:''}${r?'':`<label class="gt2 gno"><input type="checkbox" data-k="maybe" ${g.said==='maybe'?'checked':''}> Told me maybe</label><label class="gt2 gno"><input type="checkbox" data-k="no" ${g.said==='no'?'checked':''}> Told me no</label>`}</div>
   <div class="row" style="gap:6px"><a class="btn alt gwa" href="https://wa.me/?text=${encodeURIComponent(INVITE)}" target="_blank" rel="noopener" data-wa="1">WhatsApp</a>
   <select data-k="rsvp" aria-label="Link to an RSVP"><option value="">${r&&!g.rsvp?'Auto: '+esc(r.first):'Link to an RSVP…'}</option>${P.map(x=>`<option value="${x.id}" ${g.rsvp===x.id?'selected':''}>${esc(x.first)} ${esc(x.last||'')}${x.plusOf?' (+1 of '+esc(x.plusOf)+')':''}</option>`).join('')}</select>
   <button data-del="1" style="min-height:40px">Remove</button></div></div>`).join('')||'<p class="muted">Nobody here.</p>'}</div>
@@ -1066,7 +1066,7 @@ function renderGuests(){
 const INVITE="Hola! 🇵🇪 Here's the link for the Peru expedition: https://30th-expedition-peru-maya.github.io\nThe code is PISCO. Tell me if you're in!";
 $('gl-body').addEventListener('change',e=>{const i=e.target,row=i.closest('.grow');if(!row)return;const g=guests.find(x=>x.id===row.dataset.id);if(!g)return;
  if(i.dataset.k==='talked')g.talked=i.checked;
- if(i.dataset.k==='no'){g.said=i.checked?'no':'';gSync(g,null)}
+ if(i.dataset.k==='no'||i.dataset.k==='maybe'){g.said=i.checked?i.dataset.k:'';gSync(g,null)}
  if(i.dataset.k==='sent')g.sent=i.checked?new Date().toISOString().slice(0,10):'';
  if(i.dataset.k==='rsvp'){g.rsvp=i.value;gSync(g,gMatch(g))}
  saveGuests([...guests])});
@@ -1314,7 +1314,7 @@ function renderAdmin(){
   const b=e.target.closest('button[data-del]');if(!b)return;
   if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return}
   b.textContent='Deleting…';try{await db.doc('crew/'+b.dataset.del).delete();await db.doc('rsvp/'+b.dataset.del).delete()}catch(x){b.textContent='Could not delete'}};
-const all=withPlus(window.__all||[],true).concat((guests||[]).filter(g=>g.said==='no'&&!gMatch(g)).map(g=>({id:'_g'+g.id,name:g.a||g.n,status:'no',told:true})));
+const all=withPlus(window.__all||[],true).concat((guests||[]).filter(g=>(g.said==='no'||g.said==='maybe')&&!gMatch(g)).map(g=>({id:'_g'+g.id,name:g.a||g.n,status:g.said,told:true})));
  const hasP=r=>!!(r.plus&&(r.plus.name||r.plus.first));
  const shown=all.filter(r=>(!admF.st||r.status===admF.st)&&(!admF.pl||(admF.pl==='y')===hasP(r))&&(!admF.fm||r.format===admF.fm));
  const chip=(k,v,t)=>`<button data-af="${k}:${v}" aria-pressed="${admF[k]===v}">${t}</button>`;
