@@ -1066,7 +1066,7 @@ function renderGuests(){
 const INVITE="Hola! 🇵🇪 Here's the link for the Peru expedition: https://30th-expedition-peru-maya.github.io\nThe code is PISCO. Tell me if you're in!";
 $('gl-body').addEventListener('change',e=>{const i=e.target,row=i.closest('.grow');if(!row)return;const g=guests.find(x=>x.id===row.dataset.id);if(!g)return;
  if(i.dataset.k==='talked')g.talked=i.checked;
- if(i.dataset.k==='no'||i.dataset.k==='maybe'){g.said=i.checked?i.dataset.k:'';gSync(g,null)}
+ if(i.dataset.k==='no'||i.dataset.k==='maybe'){g.said=i.checked?i.dataset.k:'';i.closest('.grow').querySelectorAll('[data-k=no],[data-k=maybe]').forEach(x=>{if(x!==i)x.checked=false});gSync(g,null)}
  if(i.dataset.k==='sent')g.sent=i.checked?new Date().toISOString().slice(0,10):'';
  if(i.dataset.k==='rsvp'){g.rsvp=i.value;gSync(g,gMatch(g))}
  saveGuests([...guests])});
