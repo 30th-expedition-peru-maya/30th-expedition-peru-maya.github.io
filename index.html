@@ -1048,7 +1048,7 @@ function renderGuests(){
  const P=people(),rows=guests.map(g=>({g,r:gMatch(g,P)}));
  const n=k=>rows.filter(k).length;
  (window.__crew||[]).filter(c=>/^g_/.test(c.id)).forEach(c=>db.doc('crew/'+c.id).delete().catch(()=>{}));
- const F={'':['Everyone',()=>1],wait:['No answer yet',x=>!gSt(x.g,x.r)],ans:['Answered',x=>gSt(x.g,x.r)],mb:['Maybe',x=>gSt(x.g,x.r)==='maybe'],no:["Can't come",x=>gSt(x.g,x.r)==='no']};
+ const F={'':['Everyone',()=>1],wait:['No answer yet',x=>!gSt(x.g,x.r)],ans:['Answered',x=>gSt(x.g,x.r)],yes:['Coming',x=>gSt(x.g,x.r)==='yes'],mb:['Maybe',x=>gSt(x.g,x.r)==='maybe'],no:["Can't come",x=>gSt(x.g,x.r)==='no']};
  const L=rows.filter(F[glF][1]);
  const used=new Set(rows.map(x=>x.r&&x.r.id).filter(Boolean));
  const extra=P.filter(r=>!used.has(r.id));
