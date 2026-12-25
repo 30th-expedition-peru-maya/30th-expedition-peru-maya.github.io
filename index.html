@@ -1099,11 +1099,11 @@ $('phr').innerHTML=PHR.map(([s,e])=>`<div><b>${s}</b>${e}</div>`).join('');
 function unlocked(){return store.get('peru30-code')===CODE}
 // ---------- music ----------
 const bgm=$('bgm'),mus=$('mus');let musOn=false;
-function musUI(){mus.hidden=bgm.networkState===3;mus.setAttribute('aria-pressed',musOn);mus.firstElementChild.textContent=musOn?'🔊':'🔇';mus.setAttribute('aria-label',musOn?'Turn the music off':'Turn the music on')}
+let musErr=false;function musUI(){mus.hidden=musErr;mus.setAttribute('aria-pressed',musOn);mus.firstElementChild.textContent=musOn?'🔊':'🔇';mus.setAttribute('aria-label',musOn?'Turn the music off':'Turn the music on')}
 function musicStart(){if(store.get('peru30-music')==='off'){musUI();return}bgm.volume=0;musOn=true;musUI();bgm.play().then(()=>{let v=0;const f=setInterval(()=>{v+=.03;bgm.volume=Math.min(.35,v);if(v>=.35)clearInterval(f)},120)}).catch(()=>{musOn=false;musUI()})}
-bgm.querySelector('source').addEventListener('error',()=>{musOn=false;mus.hidden=true});
+bgm.querySelector('source').addEventListener('error',()=>{musOn=false;musErr=true;mus.hidden=true});
 mus.onclick=()=>{if(musOn){bgm.pause();musOn=false;store.set('peru30-music','off')}else{store.set('peru30-music','on');bgm.volume=.35;bgm.play().then(()=>{musOn=true;musUI()}).catch(()=>{});musOn=true}musUI()};
-if(store.get('peru30-code')===CODE){musUI();if(store.get('peru30-music')!=='off'){const first=()=>{removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!musOn&&store.get('peru30-music')!=='off')musicStart()};addEventListener('pointerdown',first,true);addEventListener('keydown',first,true)}}
+if(store.get('peru30-code')===CODE){musUI();if(store.get('peru30-music')!=='off'){const EV=['pointerdown','touchend','click','keydown'];const first=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#mus'))return;if(store.get('peru30-music')==='off'||!bgm.paused){EV.forEach(t=>removeEventListener(t,first,true));return}bgm.volume=.35;bgm.play().then(()=>{musOn=true;musUI();EV.forEach(t=>removeEventListener(t,first,true))}).catch(()=>{})};EV.forEach(t=>addEventListener(t,first,true))}}
 function gate(el,after){
  el.innerHTML=`<div class="gate"><h2>Explorers only</h2><p>Enter the access code Maya sent you.</p><form id="gf"><label>Access code<input id="gcode" autocomplete="off" autocapitalize="characters"></label><button class="btn">Unlock</button><p id="gm" role="status"></p></form></div>`;
  $('gf').onsubmit=e=>{e.preventDefault();if($('gcode').value.trim().toUpperCase()===CODE){store.set('peru30-code',CODE);drawRegions();after()}else $('gm').textContent='That code doesn\'t match. Check Maya\'s message.'};
