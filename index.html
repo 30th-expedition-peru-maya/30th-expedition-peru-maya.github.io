@@ -750,10 +750,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
     <label>Extension vote<select id="r-ext"><option value="none">No preference</option><option value="amazon">Amazon</option><option value="arequipa">Arequipa &amp; Colca</option><option value="other">Something else</option></select></label>
     <label id="r-exto-l" hidden>Which extension would you like? *<input id="r-exto" placeholder="e.g. Lake Titicaca, Huaraz, Máncora…" maxlength="80"></label>
    <label>Food allergies or diet<input id="r-diet"></label>
-   <fieldset><legend>Passport</legend>
-     <p class="small" style="margin:0 0 .5em">🔒 Only Maya sees this, never The Crew. Some bookings for tickets, sites and places ask for everyone's passport number, so it's easier to have them all here.</p>
-     <div class="two"><label>My passport number<input id="r-pass" autocomplete="off" maxlength="20"></label>
-     <label id="p-pass-l" hidden>My +1's passport number<input id="p-pass" autocomplete="off" maxlength="20"></label></div></fieldset>
+   <input type="hidden" id="r-pass"><span id="p-pass-l" hidden><input type="hidden" id="p-pass"></span>
    <fieldset id="pflights" hidden><legend>My +1's flights</legend>
      <label class="opt"><input type="checkbox" id="p-same" checked>Same flights as me</label>
      <div id="p-own" hidden><div class="two">
@@ -773,7 +770,7 @@ nav a[aria-current=page]{background:var(--navc,#ec8579)!important;color:var(--na
     <p>Everyone who's coming chats in <b>30th expedition in Peru</b>: plans, flights, questions and the countdown!</p>
     <a class="btn" href="https://chat.whatsapp.com/Fm7genixGlSCgb9Dqc9Dhl" target="_blank" rel="noopener">Open the group in WhatsApp</a></div>
   </div>
-  <p id="ppbox" class="ppline" hidden>🛂 <b>Check your passport!</b> It must be valid at least <b>6 months after the day you arrive in Peru</b>. If not, renew it now!</p>
+  <p id="ppbox" class="ppline" hidden>🛂 <b>Check your passport!</b> It must be valid at least <b>6 months after the day you arrive in Peru</b>. If not, renew it now! You'll need it for the trip and for some bookings too, like hotels and Machu Picchu.</p>
   <div id="flbox" class="flbox" hidden><div><span class="tag" style="background:#fff;color:#2a7a86">✈️ Step 2</span>
    <h2>Add my flights</h2>
    <p>Booked? Add your flights so the crew sees when you land! A screenshot of your booking fills it in by itself.</p></div>
